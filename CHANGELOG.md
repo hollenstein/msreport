@@ -4,6 +4,12 @@
 
 ### Added
 
+### Dependencies
+- (!) Dropped Python 3.11 support, now requires Python 3.12 or higher.
+- Raised the minimum dependency versions to pandas 2.1.1 and scikit-learn 1.3.1, the first releases that install on Python 3.12.
+- Raised the minimum required version of profasta to 0.2.0.
+- Removed the dependency on typing_extensions.
+
 ## [0.0.34] - 2026-02-05
 
 Hotfix: Multi-group LIMMA

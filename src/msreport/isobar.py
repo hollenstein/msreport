@@ -9,11 +9,11 @@ processed values, leaving the original table unchanged.
 """
 
 import functools
+from typing import Self
 
 import numpy as np
 import pandas as pd
 import scipy
-from typing_extensions import Self
 
 import msreport.helper
 from msreport.errors import NotFittedError

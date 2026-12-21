@@ -47,6 +47,5 @@ plugins:
           import:
             - url: https://docs.python.org/3/objects.inv
               domains: [py, std]
-            - url: https://typing-extensions.readthedocs.io/en/latest/objects.inv
   - roamlinks  # simplifies relative linking between documents by allowing [[roamlinks]]
   - search     # enable the built-in search plugin 

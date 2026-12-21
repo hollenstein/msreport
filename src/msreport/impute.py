@@ -7,11 +7,10 @@ transformation returns a new copy of the table with the imputed values, leaving 
 original table unchanged.
 """
 
-from typing import Any, Optional
+from typing import Any, Optional, Self
 
 import numpy as np
 import pandas as pd
-from typing_extensions import Self
 
 from msreport.errors import NotFittedError
 

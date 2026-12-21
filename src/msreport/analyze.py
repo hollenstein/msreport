@@ -6,13 +6,12 @@ values, and statistical testing, including integration with R's LIMMA package.
 """
 
 import warnings
-from typing import Iterable, Optional, Protocol, Sequence
+from typing import Iterable, Optional, Protocol, Self, Sequence
 
 import numpy as np
 import pandas as pd
 import scipy.stats
 import statsmodels.stats.multitest
-from typing_extensions import Self
 
 import msreport.normalize
 from msreport.errors import OptionalDependencyError

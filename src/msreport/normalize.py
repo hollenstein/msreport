@@ -12,12 +12,11 @@ The transformation returns a new copy of the table with the normalized/scaled va
 leaving the original table unchanged.
 """
 
-from typing import Callable, Iterable, Optional, Protocol
+from typing import Callable, Iterable, Optional, Protocol, Self
 
 import numpy as np
 import pandas as pd
 import statsmodels.nonparametric.smoothers_lowess
-from typing_extensions import Self
 
 import msreport.helper
 import msreport.helper.maxlfq as MAXLFQ

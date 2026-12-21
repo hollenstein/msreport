@@ -17,12 +17,11 @@ import copy
 import os
 import warnings
 from contextlib import contextmanager
-from typing import Any, Generator, Iterable, Optional
+from typing import Any, Generator, Iterable, Optional, Self
 
 import numpy as np
 import pandas as pd
 import yaml
-from typing_extensions import Self
 
 import msreport.helper as helper
 
