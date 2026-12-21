@@ -96,9 +96,21 @@ quote-style = "double"
 indent-style = "space"
 
 [tool.pytest.ini_options]
-addopts = "--doctest-modules"
+addopts = ["--strict-config", "--strict-markers", "--import-mode=importlib", "--doctest-modules"]
 doctest_optionflags = "NORMALIZE_WHITESPACE IGNORE_EXCEPTION_DETAIL"
-testpaths = [
-    "tests",
-    "src/msreport",
+testpaths = ["tests", "src/msreport"]
+markers = [
+    "unit: fast unit tests without external resources or network access",
+    "integration: tests covering multi-component workflows and cross-module behavior",
 ]
+
+[tool.coverage.run]
+branch = true
+source = ["msreport"]
+
+[tool.coverage.report]
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
+show_missing = true
