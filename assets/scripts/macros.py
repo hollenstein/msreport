@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 API_DIR = Path("docs/api")
-SRC_DIR = Path("msreport")
+SRC_DIR = Path("src/msreport")
 EXCLUDE_FILES = ["index.md"]
 
 
@@ -33,7 +33,7 @@ def define_env(env):
 
 
 def _get_module_docstring(filepath):
-    with open(filepath, "r", encoding="utf-8") as f:
+    with open(filepath, encoding="utf-8") as f:
         node = ast.parse(f.read())
     docstring = ast.get_docstring(node) or ""
     return docstring

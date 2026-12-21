@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,7 +27,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -1157,9 +1157,8 @@ conventions.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>msreport\export.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">39</span>
-<span class="normal">40</span>
+              <summary>Source code in <code>src\msreport\export.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">40</span>
 <span class="normal">41</span>
 <span class="normal">42</span>
 <span class="normal">43</span>
@@ -1210,58 +1209,59 @@ conventions.</p>
 <span class="normal">88</span>
 <span class="normal">89</span>
 <span class="normal">90</span>
-<span class="normal">91</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">contaminants_to_clipboard</span><span class="p">(</span><span class="n">qtable</span><span class="p">:</span> <span class="n">Qtable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Creates a contaminant table and writes it to the system clipboard.</span>
+<span class="normal">91</span>
+<span class="normal">92</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">contaminants_to_clipboard</span><span class="p">(</span><span class="n">qtable</span><span class="p">:</span> <span class="n">Qtable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Creates a contaminant table and writes it to the system clipboard.</span>
 
-<span class="sd">    The contaminant table contains &quot;iBAQ rank&quot;, &quot;riBAQ&quot;, &quot;iBAQ intensity&quot;, &quot;Intensity&quot;,</span>
-<span class="sd">    and &quot;Expression&quot; columns for each sample. Imputed values in the &quot;Expression&quot; columns</span>
+<span class="sd">    The contaminant table contains "iBAQ rank", "riBAQ", "iBAQ intensity", "Intensity",</span>
+<span class="sd">    and "Expression" columns for each sample. Imputed values in the "Expression" columns</span>
 <span class="sd">    are set to NaN.</span>
 
-<span class="sd">    The qtable must at least contain &quot;iBAQ intensity&quot; and &quot;Missing&quot; sample columns, and</span>
-<span class="sd">    a &quot;Potential contaminant&quot; column, expression columns must be set. For calculation</span>
-<span class="sd">    of iBAQ intensities refer to msreport.reader.add_ibaq_intensities(). &quot;Missing&quot;</span>
+<span class="sd">    The qtable must at least contain "iBAQ intensity" and "Missing" sample columns, and</span>
+<span class="sd">    a "Potential contaminant" column, expression columns must be set. For calculation</span>
+<span class="sd">    of iBAQ intensities refer to msreport.reader.add_ibaq_intensities(). "Missing"</span>
 <span class="sd">    sample columns can be added with msreport.analyze.analyze_missingness().</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        qtable: A Qtable instance. Requires that column names follow the MsReport</span>
 <span class="sd">            conventions.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s2">&quot;Representative protein&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;Protein entry name&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;Gene name&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;Fasta header&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;Protein length&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;Total peptides&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;iBAQ peptides&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;iBAQ intensity total&quot;</span><span class="p">,</span>
+        <span class="s2">"Representative protein"</span><span class="p">,</span>
+        <span class="s2">"Protein entry name"</span><span class="p">,</span>
+        <span class="s2">"Gene name"</span><span class="p">,</span>
+        <span class="s2">"Fasta header"</span><span class="p">,</span>
+        <span class="s2">"Protein length"</span><span class="p">,</span>
+        <span class="s2">"Total peptides"</span><span class="p">,</span>
+        <span class="s2">"iBAQ peptides"</span><span class="p">,</span>
+        <span class="s2">"iBAQ intensity total"</span><span class="p">,</span>
     <span class="p">]</span>
-    <span class="n">column_tags</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;iBAQ rank&quot;</span><span class="p">,</span> <span class="s2">&quot;riBAQ&quot;</span><span class="p">,</span> <span class="s2">&quot;iBAQ intensity&quot;</span><span class="p">,</span> <span class="s2">&quot;Intensity&quot;</span><span class="p">,</span> <span class="s2">&quot;Expression&quot;</span><span class="p">]</span>
+    <span class="n">column_tags</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"iBAQ rank"</span><span class="p">,</span> <span class="s2">"riBAQ"</span><span class="p">,</span> <span class="s2">"iBAQ intensity"</span><span class="p">,</span> <span class="s2">"Intensity"</span><span class="p">,</span> <span class="s2">"Expression"</span><span class="p">]</span>
 
     <span class="n">samples</span> <span class="o">=</span> <span class="n">qtable</span><span class="o">.</span><span class="n">get_samples</span><span class="p">()</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">qtable</span><span class="o">.</span><span class="n">get_data</span><span class="p">()</span>
 
-    <span class="n">data</span><span class="p">[</span><span class="s2">&quot;iBAQ intensity total&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nansum</span><span class="p">(</span>
-        <span class="n">data</span><span class="p">[[</span><span class="sa">f</span><span class="s2">&quot;iBAQ intensity </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
+    <span class="n">data</span><span class="p">[</span><span class="s2">"iBAQ intensity total"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nansum</span><span class="p">(</span>
+        <span class="n">data</span><span class="p">[[</span><span class="sa">f</span><span class="s2">"iBAQ intensity </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
     <span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">samples</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">sample</span> <span class="ow">in</span> <span class="n">samples</span><span class="p">:</span>
-        <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;Missing </span><span class="si">{</span><span class="n">sample</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">],</span> <span class="sa">f</span><span class="s2">&quot;Expression </span><span class="si">{</span><span class="n">sample</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="sa">f</span><span class="s2">"Missing </span><span class="si">{</span><span class="n">sample</span><span class="si">}</span><span class="s2">"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"Expression </span><span class="si">{</span><span class="n">sample</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
 
-        <span class="n">ibaq_values</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;iBAQ intensity </span><span class="si">{</span><span class="n">sample</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span>
+        <span class="n">ibaq_values</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="sa">f</span><span class="s2">"iBAQ intensity </span><span class="si">{</span><span class="n">sample</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
         <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">ibaq_values</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
         <span class="n">rank</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">ibaq_values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
         <span class="n">rank</span><span class="p">[</span><span class="n">order</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ibaq_values</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="n">data</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;iBAQ rank </span><span class="si">{</span><span class="n">sample</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">rank</span>
-        <span class="n">data</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;riBAQ </span><span class="si">{</span><span class="n">sample</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ibaq_values</span> <span class="o">/</span> <span class="n">ibaq_values</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span>
+        <span class="n">data</span><span class="p">[</span><span class="sa">f</span><span class="s2">"iBAQ rank </span><span class="si">{</span><span class="n">sample</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rank</span>
+        <span class="n">data</span><span class="p">[</span><span class="sa">f</span><span class="s2">"riBAQ </span><span class="si">{</span><span class="n">sample</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ibaq_values</span> <span class="o">/</span> <span class="n">ibaq_values</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span>
 
     <span class="k">for</span> <span class="n">column_tag</span> <span class="ow">in</span> <span class="n">column_tags</span><span class="p">:</span>
         <span class="n">columns</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">helper</span><span class="o">.</span><span class="n">find_sample_columns</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">column_tag</span><span class="p">,</span> <span class="n">samples</span><span class="p">))</span>
     <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
 
-    <span class="n">contaminants</span> <span class="o">=</span> <span class="n">qtable</span><span class="p">[</span><span class="s2">&quot;Potential contaminant&quot;</span><span class="p">]</span>
+    <span class="n">contaminants</span> <span class="o">=</span> <span class="n">qtable</span><span class="p">[</span><span class="s2">"Potential contaminant"</span><span class="p">]</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">contaminants</span><span class="p">,</span> <span class="n">columns</span><span class="p">]</span>
 
-    <span class="n">data</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;iBAQ intensity total&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">data</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"iBAQ intensity total"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">data</span><span class="o">.</span><span class="n">to_clipboard</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -1280,7 +1280,7 @@ conventions.</p>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">to_perseus_matrix</span><span class="p">(</span>
     <span class="n">qtable</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            Qtable (msreport.qtable.Qtable)" href="../qtable/#msreport.qtable.Qtable">Qtable</a></span><span class="p">,</span>
     <span class="n">directory</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="n"><span title="pathlib.Path">Path</span></span><span class="p">,</span>
-    <span class="n">table_name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s2">&quot;perseus_matrix.tsv&quot;</span><span class="p">,</span>
+    <span class="n">table_name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s2">"perseus_matrix.tsv"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 
@@ -1365,9 +1365,8 @@ T = Text</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>msreport\export.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 94</span>
-<span class="normal"> 95</span>
+              <summary>Source code in <code>src\msreport\export.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 95</span>
 <span class="normal"> 96</span>
 <span class="normal"> 97</span>
 <span class="normal"> 98</span>
@@ -1415,16 +1414,17 @@ T = Text</p>
 <span class="normal">140</span>
 <span class="normal">141</span>
 <span class="normal">142</span>
-<span class="normal">143</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_perseus_matrix</span><span class="p">(</span>
+<span class="normal">143</span>
+<span class="normal">144</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_perseus_matrix</span><span class="p">(</span>
     <span class="n">qtable</span><span class="p">:</span> <span class="n">Qtable</span><span class="p">,</span>
     <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">,</span>
-    <span class="n">table_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;perseus_matrix.tsv&quot;</span><span class="p">,</span>
+    <span class="n">table_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"perseus_matrix.tsv"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exports a qtable to a perseus matrix file in tsv format.</span>
+<span class="w">    </span><span class="sd">"""Exports a qtable to a perseus matrix file in tsv format.</span>
 
 <span class="sd">    The Perseus matrix file has a second header row that contains single-letter entries</span>
-<span class="sd">    for column annotations. The first entry starts with the string &quot;#!{Type}&quot; followed</span>
-<span class="sd">    by an annotation letter, such as &quot;#!{Type}E&quot;.</span>
+<span class="sd">    for column annotations. The first entry starts with the string "#!{Type}" followed</span>
+<span class="sd">    by an annotation letter, such as "#!{Type}E".</span>
 
 <span class="sd">    The annotation single letter code is:</span>
 <span class="sd">        E = Expression</span>
@@ -1436,35 +1436,35 @@ T = Text</p>
 <span class="sd">        qtable: A Qtable instance.</span>
 <span class="sd">        directory: Output path of the generated files.</span>
 <span class="sd">        table_name: Optional, filename of the perseus matrix file. Default is</span>
-<span class="sd">            &quot;perseus_matrix.tsv&quot;.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">            "perseus_matrix.tsv".</span>
+<span class="sd">    """</span>
     <span class="n">table</span> <span class="o">=</span> <span class="n">qtable</span><span class="o">.</span><span class="n">data</span>
-    <span class="n">default_category</span> <span class="o">=</span> <span class="s2">&quot;T&quot;</span>
-    <span class="n">annotation_row_prefix</span> <span class="o">=</span> <span class="s2">&quot;#!</span><span class="si">{Type}</span><span class="s2">&quot;</span>
-    <span class="n">categorical_tags</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Events&quot;</span><span class="p">,</span> <span class="s2">&quot;Missing&quot;</span><span class="p">]</span>
+    <span class="n">default_category</span> <span class="o">=</span> <span class="s2">"T"</span>
+    <span class="n">annotation_row_prefix</span> <span class="o">=</span> <span class="s2">"#!</span><span class="si">{Type}</span><span class="s2">"</span>
+    <span class="n">categorical_tags</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Events"</span><span class="p">,</span> <span class="s2">"Missing"</span><span class="p">]</span>
 
-    <span class="n">categorical_columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Potential contaminant&quot;</span><span class="p">,</span> <span class="s2">&quot;Valid&quot;</span><span class="p">]</span>
+    <span class="n">categorical_columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Potential contaminant"</span><span class="p">,</span> <span class="s2">"Valid"</span><span class="p">]</span>
     <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">categorical_tags</span><span class="p">:</span>
         <span class="n">categorical_columns</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">c</span><span class="p">])</span>
 
     <span class="n">expression_columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">qtable</span><span class="o">.</span><span class="n">get_expression_column</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">qtable</span><span class="o">.</span><span class="n">get_samples</span><span class="p">()]</span>
 
-    <span class="n">numeric_columns</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="s2">&quot;number&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="n">numeric_columns</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="s2">"number"</span><span class="p">)</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
     <span class="n">numeric_columns</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">numeric_columns</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">expression_columns</span><span class="p">)</span>
     <span class="n">numeric_columns</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">numeric_columns</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">categorical_columns</span><span class="p">)</span>
 
     <span class="n">column_categories</span><span class="p">:</span> <span class="n">ddict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">ddict</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">default_category</span><span class="p">)</span>
-    <span class="n">column_categories</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">numeric_columns</span><span class="p">,</span> <span class="s2">&quot;N&quot;</span><span class="p">))</span>
-    <span class="n">column_categories</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">categorical_columns</span><span class="p">,</span> <span class="s2">&quot;C&quot;</span><span class="p">))</span>
-    <span class="n">column_categories</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">expression_columns</span><span class="p">,</span> <span class="s2">&quot;E&quot;</span><span class="p">))</span>
+    <span class="n">column_categories</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">numeric_columns</span><span class="p">,</span> <span class="s2">"N"</span><span class="p">))</span>
+    <span class="n">column_categories</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">categorical_columns</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">))</span>
+    <span class="n">column_categories</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">expression_columns</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">))</span>
 
     <span class="n">column_annotation</span> <span class="o">=</span> <span class="p">[</span><span class="n">column_categories</span><span class="p">[</span><span class="n">column</span><span class="p">]</span> <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
-    <span class="n">column_annotation</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">annotation_row_prefix</span><span class="si">}{</span><span class="n">column_annotation</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">column_annotation</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">annotation_row_prefix</span><span class="si">}{</span><span class="n">column_annotation</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
     <span class="n">annotation_frame</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">table</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">[</span><span class="n">column_annotation</span><span class="p">])</span>
 
     <span class="n">perseus_matrix</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">annotation_frame</span><span class="p">,</span> <span class="n">table</span><span class="p">])</span>
     <span class="n">perseus_matrix_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">directory</span><span class="p">,</span> <span class="n">table_name</span><span class="p">)</span>
-    <span class="n">perseus_matrix</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">perseus_matrix_path</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">perseus_matrix</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">perseus_matrix_path</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1482,8 +1482,8 @@ T = Text</p>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">to_amica</span><span class="p">(</span>
     <span class="n">qtable</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            Qtable (msreport.qtable.Qtable)" href="../qtable/#msreport.qtable.Qtable">Qtable</a></span><span class="p">,</span>
     <span class="n">directory</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="n"><span title="pathlib.Path">Path</span></span><span class="p">,</span>
-    <span class="n">table_name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s2">&quot;amica_table.tsv&quot;</span><span class="p">,</span>
-    <span class="n">design_name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s2">&quot;amica_design.tsv&quot;</span><span class="p">,</span>
+    <span class="n">table_name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s2">"amica_table.tsv"</span><span class="p">,</span>
+    <span class="n">design_name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s2">"amica_design.tsv"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 
@@ -1577,9 +1577,8 @@ columns are included from samples that are present in the qtable design.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>msreport\export.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">146</span>
-<span class="normal">147</span>
+              <summary>Source code in <code>src\msreport\export.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">147</span>
 <span class="normal">148</span>
 <span class="normal">149</span>
 <span class="normal">150</span>
@@ -1604,13 +1603,14 @@ columns are included from samples that are present in the qtable design.</p>
 <span class="normal">169</span>
 <span class="normal">170</span>
 <span class="normal">171</span>
-<span class="normal">172</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_amica</span><span class="p">(</span>
+<span class="normal">172</span>
+<span class="normal">173</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_amica</span><span class="p">(</span>
     <span class="n">qtable</span><span class="p">:</span> <span class="n">Qtable</span><span class="p">,</span>
     <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">,</span>
-    <span class="n">table_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;amica_table.tsv&quot;</span><span class="p">,</span>
-    <span class="n">design_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;amica_design.tsv&quot;</span><span class="p">,</span>
+    <span class="n">table_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"amica_table.tsv"</span><span class="p">,</span>
+    <span class="n">design_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"amica_design.tsv"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exports a qtable to an amica protein table and design files.</span>
+<span class="w">    </span><span class="sd">"""Exports a qtable to an amica protein table and design files.</span>
 
 <span class="sd">    Note that amica expects the same number of columns for each group of intensity</span>
 <span class="sd">    columns (Intensity, LFQIntensity, ImputedIntensity, iBAQ), therefore only sample</span>
@@ -1620,17 +1620,17 @@ columns are included from samples that are present in the qtable design.</p>
 <span class="sd">        qtable: A Qtable instance.</span>
 <span class="sd">        directory: Output path of the generated files.</span>
 <span class="sd">        table_name: Optional, filename of the amica table file. Default is</span>
-<span class="sd">            &quot;amica_table.tsv&quot;.</span>
+<span class="sd">            "amica_table.tsv".</span>
 <span class="sd">        design_name: Optional, filename of the amica design file. Default is</span>
-<span class="sd">            &quot;amica_design.tsv&quot;.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">            "amica_design.tsv".</span>
+<span class="sd">    """</span>
     <span class="n">amica_table</span> <span class="o">=</span> <span class="n">_amica_table_from</span><span class="p">(</span><span class="n">qtable</span><span class="p">)</span>
     <span class="n">amica_table_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">directory</span><span class="p">,</span> <span class="n">table_name</span><span class="p">)</span>
-    <span class="n">amica_table</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">amica_table_path</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">amica_table</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">amica_table_path</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="n">amica_design</span> <span class="o">=</span> <span class="n">_amica_design_from</span><span class="p">(</span><span class="n">qtable</span><span class="p">)</span>
     <span class="n">amica_design_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">directory</span><span class="p">,</span> <span class="n">design_name</span><span class="p">)</span>
-    <span class="n">amica_design</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">amica_design_path</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">amica_design</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">amica_design_path</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1650,10 +1650,10 @@ columns are included from samples that are present in the qtable design.</p>
     <span class="n">protein_id</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span>
     <span class="n">peptide_table</span><span class="p">:</span> <span class="n"><span title="pandas.DataFrame">DataFrame</span></span><span class="p">,</span>
     <span class="n">protein_db</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="            ProteinDatabase (msreport.export.ProteinDatabase)" href="#msreport.export.ProteinDatabase">ProteinDatabase</a></span><span class="p">,</span>
-    <span class="n">displayed_name</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">coverage_color</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s2">&quot;#E73C40&quot;</span><span class="p">,</span>
-    <span class="n">highlight_positions</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="typing.Iterable">Iterable</span></span><span class="p">[</span><span class="n"><span title="int">int</span></span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">highlight_color</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s2">&quot;#1E90FF&quot;</span><span class="p">,</span>
+    <span class="n">displayed_name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">coverage_color</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s2">"#E73C40"</span><span class="p">,</span>
+    <span class="n">highlight_positions</span><span class="p">:</span> <span class="n"><span title="collections.abc.Iterable">Iterable</span></span><span class="p">[</span><span class="n"><span title="int">int</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">highlight_color</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s2">"#1E90FF"</span><span class="p">,</span>
     <span class="n">column_length</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
     <span class="n">row_length</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
 <span class="p">)</span>
@@ -1747,7 +1747,7 @@ files.</p>
                 <code>displayed_name</code>
             </td>
             <td>
-                  <code><span title="typing.Optional">Optional</span>[<span title="str">str</span>]</code>
+                  <code><span title="str">str</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1781,7 +1781,7 @@ covered regions from the coverage mask, for example "#FF0000" for red.</p>
                 <code>highlight_positions</code>
             </td>
             <td>
-                  <code><span title="typing.Optional">Optional</span>[<span title="typing.Iterable">Iterable</span>[<span title="int">int</span>]]</code>
+                  <code><span title="collections.abc.Iterable">Iterable</span>[<span title="int">int</span>] | None</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1849,9 +1849,8 @@ one-indexed, which means that the first amino acid positions is 1.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>msreport\export.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">175</span>
-<span class="normal">176</span>
+              <summary>Source code in <code>src\msreport\export.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">176</span>
 <span class="normal">177</span>
 <span class="normal">178</span>
 <span class="normal">179</span>
@@ -1937,19 +1936,20 @@ one-indexed, which means that the first amino acid positions is 1.</p>
 <span class="normal">259</span>
 <span class="normal">260</span>
 <span class="normal">261</span>
-<span class="normal">262</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">write_html_coverage_map</span><span class="p">(</span>
+<span class="normal">262</span>
+<span class="normal">263</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">write_html_coverage_map</span><span class="p">(</span>
     <span class="n">filepath</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">protein_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">peptide_table</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">protein_db</span><span class="p">:</span> <span class="n">ProteinDatabase</span><span class="p">,</span>
-    <span class="n">displayed_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">coverage_color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;#E73C40&quot;</span><span class="p">,</span>
-    <span class="n">highlight_positions</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">highlight_color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;#1E90FF&quot;</span><span class="p">,</span>
+    <span class="n">displayed_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">coverage_color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"#E73C40"</span><span class="p">,</span>
+    <span class="n">highlight_positions</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">highlight_color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"#1E90FF"</span><span class="p">,</span>
     <span class="n">column_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
     <span class="n">row_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generates an html file containing a protein coverage map.</span>
+<span class="w">    </span><span class="sd">"""Generates an html file containing a protein coverage map.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        filepath: The filepath where the generated html file will be saved.</span>
@@ -1962,20 +1962,20 @@ one-indexed, which means that the first amino acid positions is 1.</p>
 <span class="sd">        displayed_name: Allows specifying a custom displayed name. By default, the</span>
 <span class="sd">            protein name and protein id are shown.</span>
 <span class="sd">        coverage_color: Hex color code for highlighting amino acids that correspond to</span>
-<span class="sd">            covered regions from the coverage mask, for example &quot;#FF0000&quot; for red.</span>
+<span class="sd">            covered regions from the coverage mask, for example "#FF0000" for red.</span>
 <span class="sd">        highlight_positions: Optional, allows specifying a list of amino acid positions</span>
 <span class="sd">            that are highlighted in a different color. Note that positions specified</span>
 <span class="sd">            here will overwrite the coloring from the coverage mask. Positions are</span>
 <span class="sd">            one-indexed, which means that the first amino acid positions is 1.</span>
 <span class="sd">        highlight_color: Hex color code for highlighting amino acids specified with the</span>
-<span class="sd">            &#39;highlight_positions&#39; variable.</span>
+<span class="sd">            'highlight_positions' variable.</span>
 <span class="sd">        column_length: Number of amino acids after which a space is inserted.</span>
 <span class="sd">        row_length: Number of amino acids after which a new line is inserted.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
         <span class="p">(</span>
-            <span class="s2">&quot;`write_html_coverage_map` is still experimental, and the interface might &quot;</span>
-            <span class="s2">&quot;change in a future release.&quot;</span>
+            <span class="s2">"`write_html_coverage_map` is still experimental, and the interface might "</span>
+            <span class="s2">"change in a future release."</span>
         <span class="p">),</span>
         <span class="ne">FutureWarning</span><span class="p">,</span>
         <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
@@ -1992,13 +1992,13 @@ one-indexed, which means that the first amino acid positions is 1.</p>
         <span class="k">if</span> <span class="n">protein_name</span> <span class="o">==</span> <span class="n">protein_id</span><span class="p">:</span>
             <span class="n">displayed_name</span> <span class="o">=</span> <span class="n">protein_id</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">displayed_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">protein_name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">protein_id</span><span class="si">}</span><span class="s2">)&quot;</span>
+            <span class="n">displayed_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">protein_name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">protein_id</span><span class="si">}</span><span class="s2">)"</span>
 
     <span class="c1"># Generate coverage boundaries from a peptide table</span>
-    <span class="n">id_column</span> <span class="o">=</span> <span class="s2">&quot;Representative protein&quot;</span>
+    <span class="n">id_column</span> <span class="o">=</span> <span class="s2">"Representative protein"</span>
     <span class="n">peptide_group</span> <span class="o">=</span> <span class="n">peptide_table</span><span class="p">[</span><span class="n">peptide_table</span><span class="p">[</span><span class="n">id_column</span><span class="p">]</span> <span class="o">==</span> <span class="n">protein_id</span><span class="p">]</span>
     <span class="n">peptide_positions</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span>
-        <span class="nb">zip</span><span class="p">(</span><span class="n">peptide_group</span><span class="p">[</span><span class="s2">&quot;Start position&quot;</span><span class="p">],</span> <span class="n">peptide_group</span><span class="p">[</span><span class="s2">&quot;End position&quot;</span><span class="p">])</span>
+        <span class="nb">zip</span><span class="p">(</span><span class="n">peptide_group</span><span class="p">[</span><span class="s2">"Start position"</span><span class="p">],</span> <span class="n">peptide_group</span><span class="p">[</span><span class="s2">"End position"</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="p">)</span>
     <span class="n">coverage_mask</span> <span class="o">=</span> <span class="n">helper</span><span class="o">.</span><span class="n">make_coverage_mask</span><span class="p">(</span><span class="n">protein_length</span><span class="p">,</span> <span class="n">peptide_positions</span><span class="p">)</span>
     <span class="n">boundaries</span> <span class="o">=</span> <span class="n">_find_covered_region_boundaries</span><span class="p">(</span><span class="n">coverage_mask</span><span class="p">)</span>
@@ -2006,7 +2006,7 @@ one-indexed, which means that the first amino acid positions is 1.</p>
     <span class="c1"># Define highlight positions</span>
     <span class="n">highlight_positions</span> <span class="o">=</span> <span class="n">highlight_positions</span> <span class="k">if</span> <span class="n">highlight_positions</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">()</span>
     <span class="n">highlights</span> <span class="o">=</span> <span class="p">{</span><span class="n">pos</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span> <span class="n">highlight_color</span> <span class="k">for</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">highlight_positions</span><span class="p">}</span>
-    <span class="n">html_title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Coverage map: </span><span class="si">{</span><span class="n">displayed_name</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">html_title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Coverage map: </span><span class="si">{</span><span class="n">displayed_name</span><span class="si">}</span><span class="s2">"</span>
 
     <span class="c1"># Generate and save the html page</span>
     <span class="n">sequence_coverage</span> <span class="o">=</span> <span class="n">helper</span><span class="o">.</span><span class="n">calculate_sequence_coverage</span><span class="p">(</span>
@@ -2023,7 +2023,7 @@ one-indexed, which means that the first amino acid positions is 1.</p>
     <span class="n">html_text</span> <span class="o">=</span> <span class="n">_generate_html_coverage_map_page</span><span class="p">(</span>
         <span class="n">html_sequence_map</span><span class="p">,</span> <span class="n">sequence_coverage</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">html_title</span>
     <span class="p">)</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filepath</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">openfile</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filepath</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">openfile</span><span class="p">:</span>
         <span class="n">openfile</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">html_text</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -2133,10 +2133,10 @@ one-indexed, which means that the first amino acid positions is 1.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.top", "navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.top", "navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

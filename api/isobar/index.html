@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,7 +27,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -1052,10 +1052,10 @@ processed values, leaving the original table unchanged.</p>
 
 
                   <details class="mkdocstrings-source">
-                    <summary>Source code in <code>msreport\isobar.py</code></summary>
+                    <summary>Source code in <code>src\msreport\isobar.py</code></summary>
                     <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">25</span>
 <span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">_impurity_matrix</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">_impurity_matrix</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 </code></pre></div></td></tr></table></div>
                   </details>
 
@@ -1080,7 +1080,7 @@ processed values, leaving the original table unchanged.</p>
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">fit</span><span class="p">(</span><span class="n">impurity_matrix</span><span class="p">:</span> <span class="n"><span title="numpy.ndarray">ndarray</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="typing_extensions.Self">Self</span></span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">fit</span><span class="p">(</span><span class="n">impurity_matrix</span><span class="p">:</span> <span class="n"><span title="numpy.ndarray">ndarray</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="typing.Self">Self</span></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1134,7 +1134,7 @@ impurity matrix must have the same length.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="typing_extensions.Self">Self</span></code>
+                  <code><span title="typing.Self">Self</span></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1147,7 +1147,7 @@ impurity matrix must have the same length.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>msreport\isobar.py</code></summary>
+              <summary>Source code in <code>src\msreport\isobar.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">28</span>
 <span class="normal">29</span>
 <span class="normal">30</span>
@@ -1167,7 +1167,7 @@ impurity matrix must have the same length.</p>
 <span class="normal">44</span>
 <span class="normal">45</span>
 <span class="normal">46</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">impurity_matrix</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Fits the isotope impurity correcter to a given impurity matrix.</span>
+<span class="w">    </span><span class="sd">"""Fits the isotope impurity correcter to a given impurity matrix.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        impurity_matrix: A reporter isotope impurity matrix in a diagonal format,</span>
@@ -1178,11 +1178,11 @@ impurity matrix must have the same length.</p>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Returns the fitted class IsotopeImpurityCorrecter instance.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">impurity_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">impurity_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;The impurity matrix must be square.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The impurity matrix must be square."</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">impurity_matrix</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;The impurity matrix contains NaN values.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The impurity matrix contains NaN values."</span><span class="p">)</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">_impurity_matrix</span> <span class="o">=</span> <span class="n">impurity_matrix</span>
     <span class="k">return</span> <span class="bp">self</span>
 </code></pre></div></td></tr></table></div>
@@ -1208,11 +1208,11 @@ impurity matrix must have the same length.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>msreport\isobar.py</code></summary>
+              <summary>Source code in <code>src\msreport\isobar.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">48</span>
 <span class="normal">49</span>
 <span class="normal">50</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">is_fitted</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns True if the IsotopeImpurityCorrecter has been fitted.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Returns True if the IsotopeImpurityCorrecter has been fitted."""</span>
     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_impurity_matrix</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -1260,7 +1260,7 @@ impurity matrix must have the same length.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>msreport\isobar.py</code></summary>
+              <summary>Source code in <code>src\msreport\isobar.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">52</span>
 <span class="normal">53</span>
 <span class="normal">54</span>
@@ -1270,13 +1270,13 @@ impurity matrix must have the same length.</p>
 <span class="normal">58</span>
 <span class="normal">59</span>
 <span class="normal">60</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_fits</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns a copy of the fitted impurity matrix.</span>
+<span class="w">    </span><span class="sd">"""Returns a copy of the fitted impurity matrix.</span>
 
 <span class="sd">    returns:</span>
 <span class="sd">        A numpy array representing a diagonal impurity matrix.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_fitted</span><span class="p">():</span>
-        <span class="k">raise</span> <span class="n">NotFittedError</span><span class="p">(</span><span class="s2">&quot;The IsotopeImpurityCorrecter has not been fitted.&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_impurity_matrix</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">NotFittedError</span><span class="p">(</span><span class="s2">"The IsotopeImpurityCorrecter has not been fitted."</span><span class="p">)</span>
     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_impurity_matrix</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -1356,7 +1356,7 @@ the channels of the impurity matrix used for fitting.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>msreport\isobar.py</code></summary>
+              <summary>Source code in <code>src\msreport\isobar.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">62</span>
 <span class="normal">63</span>
 <span class="normal">64</span>
@@ -1380,9 +1380,8 @@ the channels of the impurity matrix used for fitting.</p>
 <span class="normal">82</span>
 <span class="normal">83</span>
 <span class="normal">84</span>
-<span class="normal">85</span>
-<span class="normal">86</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Applies isotope impurity correction to the values of the table.</span>
+<span class="normal">85</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Applies isotope impurity correction to the values of the table.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        table: The data to normalize. The columns of the table must correspond to</span>
@@ -1390,18 +1389,17 @@ the channels of the impurity matrix used for fitting.</p>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A copy of the table with isotope impurity corrected values.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_fitted</span><span class="p">():</span>
-        <span class="k">raise</span> <span class="n">NotFittedError</span><span class="p">(</span><span class="s2">&quot;The IsotopeImpurityCorrecter has not been fitted.&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">table</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_fits</span><span class="p">()</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+<span class="sd">    """</span>
+    <span class="n">impurity_matrix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_fits</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">table</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">impurity_matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;The number of columns in the table does not match the number &quot;</span>
-            <span class="s2">&quot;of channels in the impurity matrix.&quot;</span>
+            <span class="s2">"The number of columns in the table does not match the number "</span>
+            <span class="s2">"of channels in the impurity matrix."</span>
         <span class="p">)</span>
 
     <span class="n">corrected_values</span> <span class="o">=</span> <span class="n">correct_isobaric_reporter_impurities</span><span class="p">(</span>
         <span class="n">intensity_table</span><span class="o">=</span><span class="n">table</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
-        <span class="n">diagonal_impurity_matrix</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_impurity_matrix</span><span class="p">,</span>
+        <span class="n">diagonal_impurity_matrix</span><span class="o">=</span><span class="n">impurity_matrix</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">corrected_table</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">corrected_table</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">corrected_values</span>
@@ -1493,8 +1491,9 @@ reporter that is present in each channel.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>msreport\isobar.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 89</span>
+              <summary>Source code in <code>src\msreport\isobar.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 88</span>
+<span class="normal"> 89</span>
 <span class="normal"> 90</span>
 <span class="normal"> 91</span>
 <span class="normal"> 92</span>
@@ -1523,12 +1522,11 @@ reporter that is present in each channel.</p>
 <span class="normal">115</span>
 <span class="normal">116</span>
 <span class="normal">117</span>
-<span class="normal">118</span>
-<span class="normal">119</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">correct_isobaric_reporter_impurities</span><span class="p">(</span>
+<span class="normal">118</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">correct_isobaric_reporter_impurities</span><span class="p">(</span>
     <span class="n">intensity_table</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">diagonal_impurity_matrix</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Performs isotope impurity correction on isobaric reporter expression values.</span>
+<span class="w">    </span><span class="sd">"""Performs isotope impurity correction on isobaric reporter expression values.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        intensity_table: A two-dimenstional array with columns corresponding to isobaric</span>
@@ -1538,7 +1536,7 @@ reporter that is present in each channel.</p>
 <span class="sd">            format, where columns describe the isotope impurity of a specific channel,</span>
 <span class="sd">            and the values in each row indicate the percentage of signal from the</span>
 <span class="sd">            reporter that is present in each channel.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">apply_impurity_correction</span> <span class="o">=</span> <span class="n">functools</span><span class="o">.</span><span class="n">partial</span><span class="p">(</span>
         <span class="n">_correct_impurity_contamination</span><span class="p">,</span>
         <span class="n">impurity_matrix</span><span class="o">=</span><span class="n">diagonal_impurity_matrix</span><span class="p">,</span>
@@ -1663,10 +1661,10 @@ reporter that is present in each channel.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.top", "navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.top", "navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
