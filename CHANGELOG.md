@@ -7,11 +7,13 @@
 ### Changed
 - (!) `import_protein_database` now defaults to the `'uniprot_like'` header parser, matching `profasta` 0.2.0. The `'uniprot'` parser is now strict and rejects headers without `OS=` or with unknown, repeated, or invalid tags, so explicit `header_parser='uniprot'` calls can fail on headers that previously worked. Protein and gene names parsed with the default parser can also differ for non-standard headers. Malformed FASTA files rejected by `profasta` 0.2.0 (text before the first `>` other than `;` comments, or files that contain text but no FASTA entries) now raise `ValueError`.
 - `import_protein_database` now accepts `os.PathLike[str]` paths and `profasta` parser classes or instances for `header_parser`.
+- The placement of labels in `plot.sample_pca`, `plot.volcano_ma` and `plot.expression_comparison` can differ from previous versions, because of the switch to adjustText 1.x.
 
 ### Dependencies
 - (!) Dropped Python 3.11 support, now requires Python 3.12 or higher.
 - Raised the minimum dependency versions to pandas 2.1.1 and scikit-learn 1.3.1, the first releases that install on Python 3.12.
 - Raised the minimum required version of profasta to 0.2.0.
+- (!) Raised the minimum required version of adjustText to 1.3.0; versions below 1.0 are no longer supported.
 - Removed the dependency on typing_extensions.
 
 ## [0.0.34] - 2026-02-05

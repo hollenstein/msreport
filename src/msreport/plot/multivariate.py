@@ -1,3 +1,4 @@
+import contextlib
 from typing import Any
 
 import adjustText
@@ -162,13 +163,15 @@ def sample_pca(
             label=experiment,
         )
         texts.append(ax.text(data[pc_x], data[pc_y], label))
-    adjustText.adjust_text(
-        texts,
-        force_text=0.15,
-        expand_points=(1.4, 1.4),
-        lim=20,
-        ax=ax,
-    )
+    # adjustText 1.3.0 prints when labels are at the same position.
+    with contextlib.redirect_stdout(None):
+        adjustText.adjust_text(
+            texts,
+            force_text=0.15,
+            expand=(1.4, 1.4),
+            iter_lim=100,
+            ax=ax,
+        )
     ax.set_xlabel(f"{pc_x} ({variance_lookup[pc_x]:.1f}%)")
     ax.set_ylabel(f"{pc_y} ({variance_lookup[pc_y]:.1f}%)")
     ax.grid(axis="both", linestyle="dotted")

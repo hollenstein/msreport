@@ -1,3 +1,4 @@
+import contextlib
 from collections.abc import Iterable, Sequence
 from typing import Optional
 
@@ -29,8 +30,9 @@ def annotated_scatter(
             "color": scatter_kws["color"],
             "lw": 0.75,
             "alpha": 0.5,
+            "zorder": 2.5,  # Above the default points, below the highlighted ones
         },
-        "lim": 100,
+        "iter_lim": 100,
     }
 
     texts = []
@@ -38,8 +40,17 @@ def annotated_scatter(
         texts.append(ax.text(x, y, text, **text_kws))
 
     if texts:
-        adjustText.adjust_text(texts, ax=ax, **text_params)  # type: ignore
+        # Draw the points first, `adjust_text` needs the final axes limits.
         ax.scatter(x_values, y_values, **scatter_kws)
+        # Labels wider than the axes can't be kept inside, and adjustText would log a
+        # warning in every iteration.
+        axes_width = ax.get_window_extent().width
+        labels_fit = all(t.get_window_extent().width <= axes_width for t in texts)
+        # adjustText 1.3.0 prints when labels are at the same position.
+        with contextlib.redirect_stdout(None):
+            adjustText.adjust_text(
+                texts, ax=ax, ensure_inside_axes=labels_fit, **text_params
+            )
 
 
 @with_active_style

@@ -1,10 +1,12 @@
 import matplotlib
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pytest
 
 import msreport.plot
 import msreport.qtable
+from msreport.plot._partial_plots import annotated_scatter
 
 # Use the 'Agg' backend for plotting tests to prevent TclError in headless environments.
 matplotlib.use("Agg")
@@ -66,6 +68,19 @@ class TestExperimentRatios:
     def test_non_default_df_index_does_not_raise_error(self):
         self.qtable.data.index = range(2, len(self.qtable.data) + 2)
         fig, axes = msreport.plot.experiment_ratios(self.qtable)
+
+
+def test_sample_pca_labels_each_sample_with_its_replicate(example_qtable):
+    fig, axes = msreport.plot.sample_pca(example_qtable, exclude_invalid=False)
+    assert [text.get_text() for text in axes[0].texts] == ["1", "1", "1", "1"]
+
+
+def test_annotated_scatter_draws_labels_wider_than_the_axes_without_warnings(caplog):
+    labels = ["A label that is wider than the axes", "B"]
+    fig, ax = plt.subplots(figsize=(0.65, 3))
+    annotated_scatter([1, 2], [1, 2], labels, ax=ax, scatter_kws={"color": "red"})
+    assert [text.get_text() for text in ax.texts] == labels
+    assert not caplog.records
 
 
 class TestVolcanoMa:
