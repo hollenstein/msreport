@@ -374,6 +374,11 @@ def test_extract_modifications():
     assert modifications == expected_modifications
 
 
+def test_extract_modifications_raises_value_error_on_unmatched_closing_tag():
+    with pytest.raises(ValueError, match="PEP]T"):
+        msreport.helper.extract_modifications("PEP]T[mod]IDE", "[", "]")
+
+
 @pytest.mark.parametrize(
     "sequence, modifications, expected_mofified_sequence",
     [

@@ -97,6 +97,7 @@ def test_amica_table_from_replaces_dashes_in_column_names(amica_qtable):
         ([0, 0, 0, 0, 1, 1], [(4, 5)]),
         ([0, 0, 0, 0, 0, 0], []),
         ([1, 1, 1, 1, 1, 1], [(0, 5)]),
+        ([1], [(0, 0)]),
     ],
 )
 def test_intensities_in_logspace(coverage_mask, expected_boundaries):

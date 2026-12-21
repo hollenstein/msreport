@@ -184,8 +184,13 @@ def parse_modified_sequence(
         A tuple containing the plain sequence as a string and a sorted list of
         modification tuples, each containing the position and modification tag
         (excluding the tag_open and tag_close symbols).
+
+    Raises:
+        ValueError: If 'modified_sequence' contains a 'tag_close' symbol without a
+            preceding, matching 'tag_open' symbol.
     """
     start_counter = 0
+    start_position = 0
     tags = []
     plain_sequence = ""
     for position, char in enumerate(modified_sequence):
@@ -194,6 +199,12 @@ def parse_modified_sequence(
             if start_counter == 1:
                 start_position = position
         elif char == tag_close:
+            if start_counter == 0:
+                raise ValueError(
+                    f"Invalid modified sequence {modified_sequence!r}. The closing "
+                    f"symbol {tag_close!r} at position {position + 1} has no matching "
+                    f"opening symbol {tag_open!r}. Correct the modified sequence."
+                )
             start_counter -= 1
             if start_counter == 0:
                 tags.append((start_position, position))

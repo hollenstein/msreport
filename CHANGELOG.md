@@ -11,6 +11,9 @@
 
 ### Fixed
 - Mismatched inputs now raise a `ValueError` instead of being cut off: `analyze.apply_transformer` and `analyze.apply_category_transformer` when a sample has no column for the specified tag, and `helper.rename_mq_reporter_channels` when the number of channel names is wrong (previously an `AssertionError`).
+- `impute.FixedValueImputer` now raises a `ValueError` that names the allowed values when it is created with an unknown `strategy` (previously an `UnboundLocalError` in `fit`).
+- `peptidoform.Peptide`, `peptidoform.parse_modified_sequence` and `helper.extract_modifications` now raise a `ValueError` for a modified sequence with a closing symbol that has no matching opening symbol, for example `PEP]T[mod]IDE`. Previously, modifications were silently lost. The readers and the functions that extract localization probabilities also raise this error, because they use these functions.
+- Fix `export.write_html_coverage_map` failing with an `UnboundLocalError` for a covered protein sequence with only one amino acid.
 
 ### Dependencies
 - (!) Dropped Python 3.11 support, now requires Python 3.12 or higher.

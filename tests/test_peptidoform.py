@@ -129,6 +129,10 @@ class TestParseModifiedSequence:
         plain_sequence, _ = msreport.peptidoform.parse_modified_sequence(modified_sequence, "(", ")")
         assert plain_sequence == expected_plain_sequence
 
+    def test_unmatched_closing_tag_raises_value_error(self):
+        with pytest.raises(ValueError, match="PEP]T"):
+            msreport.peptidoform.parse_modified_sequence("PEP]T[mod]IDE", "[", "]")
+
 
 @pytest.mark.parametrize(
     "sequence, modifications, expected_mofified_sequence",

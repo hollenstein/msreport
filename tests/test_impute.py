@@ -52,6 +52,10 @@ class TestFixedValueImputer:
         for pos, col in self.imputed_positions:
             assert imputed_table.loc[pos, col] < minimal_array_value
 
+    def test_invalid_strategy_raises_value_error(self):
+        with pytest.raises(ValueError, match="median"):
+            msreport.impute.FixedValueImputer(strategy="median")
+
 
 class TestGaussianImputer:
     @pytest.fixture(autouse=True)

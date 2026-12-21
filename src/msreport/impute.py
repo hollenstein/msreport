@@ -43,7 +43,13 @@ class FixedValueImputer:
             column_wise: If True, imputation is performed independently for each column,
                 otherwise the whole dataframe is imputed togeter. Default True.
 
+        Raises:
+            ValueError: If 'strategy' is not "constant" or "below".
         """
+        if strategy not in ["constant", "below"]:
+            raise ValueError(
+                f"Invalid strategy {strategy!r}. Must be one of 'constant' or 'below'."
+            )
         self.strategy = strategy
         self.fill_value = fill_value
         self.column_wise = column_wise
@@ -57,17 +63,25 @@ class FixedValueImputer:
 
         Returns:
             Returns the fitted FixedValueImputer instance.
+
+        Raises:
+            ValueError: If the 'strategy' attribute was changed to an invalid value.
         """
+        fill_values: dict[str, float] = {}
         if self.strategy == "constant":
             fill_values = dict.fromkeys(table.columns, self.fill_value)
         elif self.strategy == "below":
             if self.column_wise:
-                fill_values = {}
                 for column in table.columns:
                     fill_values[column] = _calculate_integer_below_min(table[column])
             else:
                 int_below_min = _calculate_integer_below_min(table)
                 fill_values = dict.fromkeys(table.columns, int_below_min)
+        else:
+            raise ValueError(
+                f"Invalid strategy {self.strategy!r}. Must be one of 'constant' or "
+                "'below'."
+            )
         self._sample_fill_values = fill_values
         return self
 

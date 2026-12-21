@@ -13,8 +13,13 @@ def extract_modifications(
     Returns:
         A sorted list of modification tuples, containing position and modification
         string (excluding the tag_open and tag_close strings).
+
+    Raises:
+        ValueError: If 'peptide' contains a 'tag_close' symbol without a preceding,
+            matching 'tag_open' symbol.
     """
     start_counter = 0
+    start_position = 0
     tags = []
     for position, char in enumerate(peptide):
         if char == tag_open:
@@ -22,6 +27,12 @@ def extract_modifications(
             if start_counter == 1:
                 start_position = position
         elif char == tag_close:
+            if start_counter == 0:
+                raise ValueError(
+                    f"Invalid modified sequence {peptide!r}. The closing symbol "
+                    f"{tag_close!r} at position {position + 1} has no matching opening "
+                    f"symbol {tag_open!r}. Correct the modified sequence."
+                )
             start_counter -= 1
             if start_counter == 0:
                 tags.append((start_position, position))

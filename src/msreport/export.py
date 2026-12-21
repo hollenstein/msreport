@@ -526,5 +526,5 @@ def _find_covered_region_boundaries(
             stop.append(i - 1)
         previous_was_covered = is_covered
     if previous_was_covered:
-        stop.append(i)
+        stop.append(len(coverage_mask) - 1)
     return list(zip(start, stop, strict=True))
