@@ -1,23 +1,19 @@
 # Changelog
 
-----------------------------------------------------------------------------------------
-
-## Unreleased
+## [Unreleased]
 
 ### Added
 
-----------------------------------------------------------------------------------------
+## [0.0.34] - 2026-02-05
 
-## 0.0.34 - Hotfix: Multi-group LIMMA
-Released: 2026-02-05
+Hotfix: Multi-group LIMMA
 
 ### Fixed
 - Fix `analysis.calculate_multi_group_limma` output columns to correctly include comparison pairs (e.g., "P-value exp1 vs exp2") instead of generic metric names.
 
-----------------------------------------------------------------------------------------
+## [0.0.33] - 2026-02-05
 
-## 0.0.33 - Enhanced Statistics
-Released: 2026-02-05
+Enhanced Statistics
 
 ### Added
 - Add `analysis.calculate_anova_limma`, `analysis.calculate_anova` and `analysis.calculate_multi_group_ttest` functions to complete the existing LIMMA statistics suite.
@@ -45,10 +41,9 @@ Released: 2026-02-05
 - Update GitHub actions to use astral uv for building and testing.
 - Update uv lock file to use minimal supported versions for all dependencies.
 
-----------------------------------------------------------------------------------------
+## [0.0.32] - 2025-10-30
 
-## 0.0.32 - FragPipeReader PTM isobar support
-Released: 2025-10-30
+FragPipeReader PTM isobar support
 
 ### Added
 - Extract modification localization probabilities when importing psm evidence tables with `reader.FragPipeReader.import_psm_evidence`.
@@ -59,10 +54,9 @@ Released: 2025-10-30
 ### Fixed
 - Fixed and edge case that resulted in a different number of data points being plotted in `plot.volcano_ma` when some rows contained ratios but not p-values.
 
-----------------------------------------------------------------------------------------
+## [0.0.31] - 2025-08-01
 
-## 0.0.31 - Transformer and Normalizer update
-Released: 2025-08-01
+Transformer and Normalizer update
 
 ### Added
 - Add the `normalize.Log2Transformer` class
@@ -74,10 +68,9 @@ Released: 2025-08-01
 ### Fixed
 - Handle edge cases when importing the FragPipe manifest file in `reader.FragPipeReader.import_design`, such as when the "Experiment" column is empty or no replicates have been specified.
 
-----------------------------------------------------------------------------------------
+## [0.0.30] - 2025-06-17
 
-## 0.0.30 - FragPipeReader updates
-Released: 2025-06-17
+FragPipeReader updates
 
 ### Added
 - Added `import_design` method to `reader.FragPipeReader` for importing experimental design tables from FragPipe manifest files.
@@ -95,10 +88,9 @@ Released: 2025-06-17
 ### Dependencies
 - Restricted the `rpy2` dependency to versions `<3.5.13` for Windows compatibility, as  `rpy2 > 3.5.12 < 3.6.0` caused build errors on Windows and `rpy2 >= 3.6.0` requires `sh` and `make`, which are not available on Windows by default.
 
-----------------------------------------------------------------------------------------
+## [0.0.29] - 2025-04-30
 
-## 0.0.29 - Optional R dependencies and Ion ID support
-Released: 2025-04-30
+Optional R dependencies and Ion ID support
 
 ### Added
 - Added `reader.FragPipeReader.import_psm_evidence()` to concatenate all PSM tables from a FragPipe result folder into a single table.
@@ -116,10 +108,9 @@ Released: 2025-04-30
 - Improved README structure, documentation of features, and installation instructions
 - Added release dates to CHANGELOG entries
 
-----------------------------------------------------------------------------------------
+## [0.0.28] - 2025-04-25
 
-## 0.0.28 - Improved visual consistency of plots and Qtable QOL features 
-Released: 2025-04-25
+Improved visual consistency of plots and Qtable QOL features
 
 ### Added
 - Added a new plot function, `plot.sample_correlation`, to display a heatmap of pairwise sample correlations based on expression values.
@@ -163,10 +154,9 @@ Released: 2025-04-25
 - Fixed (most) wrong or missing type hints using `mypy`.
 - Restructured `plot` module into submodules for better organization.
 
-----------------------------------------------------------------------------------------
+## [0.0.27] - 2024-11-22
 
-## 0.0.27 - PercentageScaler, minor features and fixes
-Released: 2024-11-22
+PercentageScaler, minor features and fixes
 
 ### Added
 - Added a new normalizer, `normalize.PercentageScaler`, which scales the data to transform the values to percentages of the sum of the values in each column. This is useful for calculating relative iBAQ values.
@@ -178,10 +168,9 @@ Released: 2024-11-22
 - Fixed a rare issue with the `mode` calculation function, which caused it to not return a local maximum instead of the global maximum.
 - Improved error messages for `analyze.calculate_multi_group_limma`
 
-----------------------------------------------------------------------------------------
+## [0.0.26] - 2024-09-02
 
-## 0.0.26 - Minor fixes
-Released: 2024-09-02
+Minor fixes
 
 ### Changed
 - `msreport.helper.table.find_sample_columns` now returns the list of sample columns in the same order as in the sample argument.
@@ -190,10 +179,9 @@ Released: 2024-09-02
 
 - Fixed issue of wrong column selection with `msreport.helper.table.find_sample_columns` when samples contain a substring of another sample name.
 
-----------------------------------------------------------------------------------------
+## [0.0.25] - 2024-07-24
 
-## 0.0.25 - Minor fixes
-Released: 2024-07-24
+Minor fixes
 
 ### Fixed
 
@@ -202,10 +190,9 @@ Released: 2024-07-24
 - Fixed issue of wrong column renaming when calling `Qtable.make_sample_table` with `samples_as_columns=True` when the design contained sample names that are substrings of other sample names.
 - Fixed faulty modification site probability extraction for peptides with multiple modifications from FragPipe results, which was caused by a change in the site localization format in FragPipe version 22.0
 
-----------------------------------------------------------------------------------------
+## [0.0.24] - 2024-02-16
 
-## 0.0.24 - Removed msreport_scripts and dependency updates
-Released: 2024-02-16
+Removed msreport_scripts and dependency updates
 
 ### Changed
 
@@ -229,20 +216,18 @@ Released: 2024-02-16
 - Fixed non-breaking issues with seaborn version >= 0.13.0
 - Fixed future warnings caused by using pandas >= 2.0.0 and >= 2.2.0
 
-----------------------------------------------------------------------------------------
+## [0.0.23] - 2023-10-19
 
-## 0.0.23 - iBAQ transformer and zscore scaler
-Released: 2023-10-19
+iBAQ transformer and zscore scaler
 
 ### Added
 
 - Added `analyze.create_ibaq_transformer` function that creates a `CategoricalNormalizer` object for converting protein intensity values to iBAQ values. The created normalizer can be passed to `analyze.normalize_expression_by_category` together with a `Qtable` to apply the iBAQ transformation on the expression values.
 - Added a new normalizer, `normalize.ZscoreScaler`, to apply z-score transformation to a table. As other normalizer, it can be passed to `analyze.normalize_expression` to apply the normalization to the expression values in a `Qtable`.
 
-----------------------------------------------------------------------------------------
+## [0.0.22] - 2023-10-09
 
-## 0.0.22 - Isotope impurity correction
-Released: 2023-10-09
+Isotope impurity correction
 
 ### Added
 
@@ -250,10 +235,9 @@ Released: 2023-10-09
 - Added an `IsotopeImpurityCorrecter` transformer to the `isobar` module that can be used together with `analyze.normalize_expression` to perform reporter isotope impurity correction.
 - Added an `import_ion_evidence` method to the `reader.SpectronautReader` for reading ion evidence files in long format. Note that modified sequence and modification localization probabilities are currently not processed.
 
-----------------------------------------------------------------------------------------
+## [0.0.21] - 2023-09-27
 
-## 0.0.21 - Generation of quantified protein sites table
-Released: 2023-09-27
+Generation of quantified protein sites table
 
 ### Added
 
@@ -273,10 +257,9 @@ Released: 2023-09-27
 - Resolved an issue in the `import_design` method of `reader.SpectronautReader`. This problem occurred when the "Run Label" column of the Spectronaut ConditionSetup file contained only numeric values. Now `import_design` converts all columns to string.
 - Resolved an issue in the `import_protein` method of `reader.FragPipeReader` that was caused by an empty "Indistinguishable Proteins" column in the "combined_protein.tsv" file.
 
-----------------------------------------------------------------------------------------
+## [0.0.20] - 2023-08-25
 
-## 0.0.20 - Minor fixes and tweaks
-Released: 2023-08-25
+Minor fixes and tweaks
 
 ### Added
 
@@ -290,10 +273,9 @@ Released: 2023-08-25
 
 - Resolved an issue in the `import_design` method of `reader.SpectronautReader`. This problem occurred when the "Condition" column of the Spectronaut ConditionSetup file contained only numeric values.
 
-----------------------------------------------------------------------------------------
+## [0.0.19] - 2023-08-10
 
-## 0.0.19 - Spectral counts per sample for protein sites table
-Released: 2023-08-10
+Spectral counts per sample for protein sites table
 
 ### Added
 
@@ -304,10 +286,9 @@ Released: 2023-08-10
 - During the import of tables with the `reader.MaxQuantReader` the "Experiment" column is now renamed to "Sample" to comply with the MsReport conventions.
 - Renamed "Spectral count" to "Total spectral count" in the aggregated site id table.
 
-----------------------------------------------------------------------------------------
+## [0.0.18] - 2023-08-07
 
-## 0.0.18 - Identified protein sites table from MaxQuant
-Released: 2023-08-07
+Identified protein sites table from MaxQuant
 
 ### Added
 
@@ -324,10 +305,9 @@ Released: 2023-08-07
 
 - The "filename" argument was not used when calling the `import_ion_evidence` method of the `reader.MaxQuantReader`.
 
-----------------------------------------------------------------------------------------
+## [0.0.17] - 2023-07-27
 
-## 0.0.17 - Generation of identified protein sites table
-Released: 2023-07-27
+Generation of identified protein sites table
 
 ### Added
 
@@ -343,18 +323,16 @@ Released: 2023-07-27
 
 - Updated the `import_ion_evidence` method of the `reader.FragPipeReader` to add a column containing standardized localization probabilities strings. 
 
-----------------------------------------------------------------------------------------
+## [0.0.16] - 2023-06-14
 
-## 0.0.16 - Minimal peptide import from Spectronaut
-Released: 2023-06-14
+Minimal peptide import from Spectronaut
 
 ### Added
 - Added a method for importing peptide tables to the `SpectronautReader`. Note that currently no processing of peptide entries is performed and the imported peptide table is mainly used for protein sequence coverage calculation.
 
-----------------------------------------------------------------------------------------
+## [0.0.15] - 2023-06-09
 
-## 0.0.15 - Improved html coverage map
-Released: 2023-06-09
+Improved html coverage map
 
 ### Changed
 
@@ -367,10 +345,9 @@ Released: 2023-06-09
 - In some situations protein entries were not properly parsed when importing ion tables with `FragPipeReader.import_ions`
 - Calling `msreport.export.write_html_coverage_map` caused an error when the covered regions started after the first row of the protein sequence was already written.
 
-----------------------------------------------------------------------------------------
+## [0.0.14] - 2023-04-28
 
-## 0.0.14 - Adding color
-Released: 2023-04-28
+Adding color
 
 ### Changed
 
@@ -388,10 +365,9 @@ Released: 2023-04-28
 
 - Fixed an error when using `msreport.plot.replicate_ratios()` with only one experiment present in the design table.
 
-----------------------------------------------------------------------------------------
+## [0.0.13] - 2023-04-21
 
-## 0.0.13 - The export update
-Released: 2023-04-21
+The export update
 
 ### Added
 
@@ -407,10 +383,9 @@ Released: 2023-04-21
 
 - The `Qtable.to_tsv` method will be removed in the future, use `Qtable.save` insted.
 
-----------------------------------------------------------------------------------------
+## [0.0.12] - 2023-04-20
 
-## 0.0.12 - Methods for data aggregation and MaxLFQ
-Released: 2023-04-20
+Methods for data aggregation and MaxLFQ
 
 ### Added
 
@@ -434,10 +409,9 @@ Released: 2023-04-20
 
 - Removed deprecated `msreport.helper.calc.solve_ratio_matrix`, which functionality is now contained in the `msreport.helper.maxlfq` module
 
-----------------------------------------------------------------------------------------
+## [0.0.11] - 2023-04-19
 
-## 0.0.11 - New imputation and normalization interface
-Released: 2023-04-19
+New imputation and normalization interface
 
 ### Added
 
@@ -461,10 +435,9 @@ Released: 2023-04-19
   - This also fixes the issue of all iBAQ intensities being zero when calling `add_ibaq_intensities` with `normlize=True` in the presence of negative iBAQ peptide entries.
 - The scitkit learn requirement was wrongly specified as sklearn, and was now replaced with Replaced wrong "sklearn" requirement with "scikit-learn>=1.0.0"
 
-----------------------------------------------------------------------------------------
+## [0.0.10] - 2023-03-09
 
-## 0.0.10 - Fix annotated scatter plot issues
-Released: 2023-03-09
+Fix annotated scatter plot issues
 
 ### Changed
 
@@ -476,10 +449,9 @@ Released: 2023-03-09
 - Add missing y-label in the expression comparison plot
 - Annotation of wrong data points in scatter plots when using seaborn version < 0.12.0 
 
-----------------------------------------------------------------------------------------
+## [0.0.9] - 2023-02-24
 
-## 0.0.9 - SpectronautReader for LFQ protein reports
-Released: 2023-02-24
+SpectronautReader for LFQ protein reports
 
 ### Added
 - A prototype reader for Spectronaut has been added. The `reader.SpectronautReader` class currently supports import of DIA LFQ protein reports and Spectronaut "ConditionSetup" files.
@@ -502,10 +474,9 @@ Released: 2023-02-24
 
 - `helper.importProteinDatabase()` will be removed in the future.
 
-----------------------------------------------------------------------------------------
+## [0.0.8] - 2023-02-20
 
-## 0.0.8 - Analyze functions exclude invalid by default
-Released: 2023-02-20
+Analyze functions exclude invalid by default
 
 ### Added
 
@@ -517,10 +488,9 @@ Released: 2023-02-20
 - Default behavior of `analyze.impute_missing_values()` is now to impute missing values only for valid rows.
 - Default behavior of `analyze.two_group_comparison()` is now to calculate values only for valid rows.
 
-----------------------------------------------------------------------------------------
+## [0.0.7] - 2023-02-06
 
-## 0.0.7 - More and better plots
-Released: 2023-02-06
+More and better plots
 
 ### Added
 
@@ -547,10 +517,9 @@ Released: 2023-02-06
 - Corrected wrong type hints for arguments and return values.
 - Corrected docstring typos.
 
-----------------------------------------------------------------------------------------
+## [0.0.6] - 2023-01-27
 
-## 0.0.6 - Minor API changes, small extensions and bug fixes
-Released: 2023-01-27
+Minor API changes, small extensions and bug fixes
 
 ### Added
 
@@ -589,10 +558,9 @@ Released: 2023-01-27
 - Calling `reader.add_sequence_coverage()` with protein length as float instead of integer values does no longer raise an error.
 - The replicate labels in `plot.replicate_ratios()` and `plot.sample_pca()` were previously extracted from sample names. Now they are read from the qtable.design.
 
-----------------------------------------------------------------------------------------
+## [0.0.5] - 2023-01-04
 
-## 0.0.5 - Overhaul sorting of leading proteins
-Released: 2023-01-04
+Overhaul sorting of leading proteins
 
 - Reader module
   - Leading proteins are no longer sorted during the protein import. Protein sorting is now done by a dedicated function, `reader.sort_leading_proteins`.
@@ -604,10 +572,9 @@ Released: 2023-01-04
   - Replaced `reader.add_protein_annotations` with `reader.add_protein_annotation`
   - `reader.add_peptide_positions`, now requires a protein database instead of a fasta path.
 
-----------------------------------------------------------------------------------------
+## [0.0.4] - 2022-11-18
 
-## 0.0.4 - Errors and Optional arguments
-Released: 2022-11-18
+Errors and Optional arguments
 
 - Analyze module
   - Added several additional arguments to `impute_missing_values()`, which allow specifying a seed for the random number generator, performing imputation column wise or in total, specifying the median downshift and standard deviation width for calculation of the normal distribution parameters.
@@ -626,10 +593,9 @@ Released: 2022-11-18
 - Reader module
   - Added arguments to `add_protein_annotations()` for specifying whether "Protein length" and "iBAQ peptides" should be added or not.
 
-----------------------------------------------------------------------------------------
+## [0.0.3] - 2022-11-02
 
-## 0.0.3 - Multi group limma and small extensions
-Released: 2022-11-02
+Multi group limma and small extensions
 
 - Reader module
   - Added function for converting peptide sites from the "Modifications" column to protein sites, and adding them to the "Protein modifications" column.
@@ -651,10 +617,9 @@ Released: 2022-11-02
   - Fixed inconsistent y-axis labelling of plots generated with plot.expression_comparison().
   - Fixed issue with exported amica tables being incompatible with amica.
 
-----------------------------------------------------------------------------------------
+## [0.0.2] - 2022-10-03
 
-## 0.0.2 - Extended plotting and import functionality
-Released: 2022-10-03
+Extended plotting and import functionality
 
 - Plot module
   - Plot for Comparing expression values between replicates of each experiments.
@@ -669,10 +634,9 @@ Released: 2022-10-03
   - Added a benchmark plotting script that allows comparing ground truth data sets analyzed with different software, settings or methods.
   - Added a excel protein report script that uses the XlsxReport library to write a formatted excel protein report from a Qtable.
 
-----------------------------------------------------------------------------------------
+## [0.0.1] - 2022-09-27
 
-## 0.0.1 - initial release
-Released: 2022-09-27
+initial release
 
 - Initial unstable release of MsReport
 
