@@ -47,9 +47,16 @@ changelog = "https://github.com/hollenstein/msreport/blob/main/CHANGELOG.md"
 R = [
     "rpy2>=3.5.3,<3.5.13",
 ]
+
+[dependency-groups]
 dev = [
-    "mypy>=1.15.0",
-    "pytest>=8.3.5",
+    "pandas-stubs==2.3.3.260113",
+    "pyrefly==1.2.0",
+    "pytest==9.1.1",
+    "pytest-cov==7.1.0",
+    "ruff==0.16.1",
+    "scipy-stubs==1.17.1.5",
+    "types-seaborn==0.13.2.20261204",
 ]
 docs = [
     "mkdocs-awesome-nav>=3.1.2",
@@ -57,11 +64,14 @@ docs = [
     "mkdocs-material>=9.6.15",
     "mkdocs-roamlinks-plugin>=0.3.2",
     "mkdocstrings-python>=1.16.12",
-    "ruff>=0.12.2",
 ]
-test = [
-    "pytest>=8.3.5",
-]
+
+[tool.uv]
+exclude-newer = "7 days"
+
+[tool.uv.exclude-newer-package]
+# Own package: exempt from the 7-day cooldown.
+profasta = false
 
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]
@@ -86,21 +96,6 @@ unfixable = ["F401"]  # Disable fix for unused imports (`F401`).
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
-
-[[tool.mypy.overrides]]
-module = [
-  "adjustText.*",
-  "numpy.*",
-  "pandas.*",
-  "profasta.*",
-  "pyteomics.*",
-  "scipy.*",
-  "seaborn.*",
-  "sklearn.*",
-  "statsmodels.*",
-  "yaml.*",
-]
-follow_untyped_imports = true
 
 [tool.pytest.ini_options]
 addopts = "--doctest-modules"
