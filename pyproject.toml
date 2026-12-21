@@ -67,11 +67,11 @@ requires = ["hatchling>=1.27.0"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["msreport"]
+packages = ["src/msreport"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "msreport",
+    "src/msreport",
     "tests",
     "CHANGELOG.md",
     "README.md",
@@ -79,7 +79,7 @@ include = [
 ]
 
 [tool.hatch.version]
-path = "msreport/__init__.py"
+path = "src/msreport/__init__.py"
 
 [tool.ruff]
 line-length = 88
@@ -115,5 +115,5 @@ addopts = "--doctest-modules"
 doctest_optionflags = "NORMALIZE_WHITESPACE IGNORE_EXCEPTION_DETAIL"
 testpaths = [
     "tests",
-    "msreport",
+    "src/msreport",
 ]

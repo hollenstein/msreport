@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 API_DIR = Path("docs/api")
-SRC_DIR = Path("msreport")
+SRC_DIR = Path("src/msreport")
 EXCLUDE_FILES = ["index.md"]
 
 

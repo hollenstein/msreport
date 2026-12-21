@@ -26,7 +26,7 @@ plugins:
   - mkdocstrings:
       handlers:
         python:
-          paths: [msreport]
+          paths: [src]
           options:
             # Headings
             show_root_toc_entry: false
