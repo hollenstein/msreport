@@ -74,7 +74,7 @@ class TestGaussianImputer:
         imputed_table = imputer.transform(self.table)
 
         assert _all_values_imputed(imputed_table)
-        for expected, (pos, col) in zip(expected_random_values, self.imputed_positions):
+        for expected, (pos, col) in zip(expected_random_values, self.imputed_positions, strict=True):
             observed = imputed_table.loc[pos, col]
             assert observed == expected
 

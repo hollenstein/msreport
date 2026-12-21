@@ -234,7 +234,7 @@ def write_html_coverage_map(
     id_column = "Representative protein"
     peptide_group = peptide_table[peptide_table[id_column] == protein_id]
     peptide_positions = list(
-        zip(peptide_group["Start position"], peptide_group["End position"])
+        zip(peptide_group["Start position"], peptide_group["End position"], strict=True)
     )
     coverage_mask = helper.make_coverage_mask(protein_length, peptide_positions)
     boundaries = _find_covered_region_boundaries(coverage_mask)
@@ -433,7 +433,7 @@ def _generate_html_sequence_map(
         A string containing the html code of the sequence coverage map.
     """
     if covered_regions:
-        coverage_start_idx, coverage_stop_idx = list(zip(*covered_regions))
+        coverage_start_idx, coverage_stop_idx = list(zip(*covered_regions, strict=True))
     else:
         coverage_start_idx, coverage_stop_idx = (), ()
     highlights = highlights if highlights is not None else {}
@@ -527,4 +527,4 @@ def _find_covered_region_boundaries(
         previous_was_covered = is_covered
     if previous_was_covered:
         stop.append(i)
-    return list(zip(start, stop))
+    return list(zip(start, stop, strict=True))

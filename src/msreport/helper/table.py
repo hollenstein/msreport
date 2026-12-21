@@ -113,14 +113,17 @@ def rename_mq_reporter_channels(
 
     NOTE: This might not work for the peptides.txt table, as there are columns present
     with the experiment name and also without it.
+
+    Raises:
+        ValueError: If the number of 'channel_names' differs from the number of reporter
+            channels in the 'table'.
     """
     pattern = re.compile("Reporter intensity [0-9]+")
     reporter_columns = list(filter(pattern.match, table.columns.tolist()))
-    assert len(reporter_columns) == len(channel_names)
 
     column_mapping = {}
     base_name = "Reporter intensity "
-    for column, channel_name in zip(reporter_columns, channel_names):
+    for column, channel_name in zip(reporter_columns, channel_names, strict=True):
         for tag in ["", "count ", "corrected "]:
             old_column = column.replace(f"{base_name}", f"{base_name}{tag}")
             new_column = f"{base_name}{tag}{channel_name}"

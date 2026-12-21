@@ -89,7 +89,6 @@ src = ["src"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
-ignore = ["B905"]  # Temporary, until every `zip` call has an explicit `strict`.
 
 [tool.ruff.lint.isort]
 known-first-party = ["msreport"]

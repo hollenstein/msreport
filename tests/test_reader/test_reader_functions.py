@@ -101,7 +101,9 @@ class TestSortLeadingProteins:
     def observed_protein_order_after_sorting(self, sorted_table) -> list[list[int]]:
         """Returns the observed leading protein sorting order in sorted_table."""
         observed_orders = []
-        for entry_before, entry_after in zip(self.input_table["Leading proteins"], sorted_table["Leading proteins"]):
+        for entry_before, entry_after in zip(
+            self.input_table["Leading proteins"], sorted_table["Leading proteins"], strict=True
+        ):
             proteins_before = entry_before.split(";")
             proteins_after = entry_after.split(";")
             observed_orders.append([proteins_before.index(protein) for protein in proteins_after])

@@ -185,6 +185,10 @@ def apply_transformer(
         remove_invalid: Remove invalid values from the table after the transformation.
         new_tag: Optional, if specified than the tag is replaced with this value in the
             column names and the transformed data is stored to these new columns.
+
+    Raises:
+        ValueError: If no sample columns are found for the specified tag, or if a sample
+            from the design has no matching column.
     """
     valid = qtable.data["Valid"]
     samples = qtable.get_samples()
@@ -195,7 +199,7 @@ def apply_transformer(
 
     if new_tag is not None:
         sample_columns = [c.replace(tag, new_tag) for c in sample_columns]
-    column_mapping = dict(zip(samples, sample_columns))
+    column_mapping = dict(zip(samples, sample_columns, strict=True))
 
     data_table = qtable.make_sample_table(tag, samples_as_columns=True)
 
@@ -233,7 +237,8 @@ def apply_category_transformer(
     Raises:
         KeyError: If the category column of the `transformer` is not found in the
             `qtable.data`.
-        ValueError: If no sample columns are found for the specified tag.
+        ValueError: If no sample columns are found for the specified tag, or if a sample
+            from the design has no matching column.
     """
     category_column = transformer.get_category_column()
     if category_column not in qtable.data.columns:
@@ -251,7 +256,7 @@ def apply_category_transformer(
 
     if new_tag is not None:
         sample_columns = [c.replace(tag, new_tag) for c in sample_columns]
-    column_mapping = dict(zip(samples, sample_columns))
+    column_mapping = dict(zip(samples, sample_columns, strict=True))
 
     data_table = qtable.make_sample_table(tag, samples_as_columns=True)
     data_table[category_column] = qtable.data[category_column]
@@ -451,7 +456,7 @@ def impute_missing_values(
 
     imputed_data = imputer.transform(raw_data)
     imputed_data.rename(
-        columns=dict(zip(sample_columns, expression_columns)), inplace=True
+        columns=dict(zip(sample_columns, expression_columns, strict=True)), inplace=True
     )
     qtable.data.loc[valid_mask, expression_columns] = imputed_data
 

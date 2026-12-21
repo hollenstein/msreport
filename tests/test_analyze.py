@@ -155,6 +155,11 @@ class TestApplyTransformer:
         new_column_samples = example_qtable.make_sample_table("New", samples_as_columns=True).columns.tolist()
         assert new_column_samples == example_qtable.get_samples()
 
+    def test_raises_value_error_when_a_sample_has_no_column(self, example_qtable):
+        example_qtable.data = example_qtable.data.drop(columns="Intensity Sample_B2")
+        with pytest.raises(ValueError):
+            msreport.analyze.apply_transformer(example_qtable, self.transformer, "Intensity", False, False)
+
 
 class TestApplyCategoryTransformer:
     @pytest.fixture(autouse=True)
@@ -218,6 +223,11 @@ class TestApplyCategoryTransformer:
         table = example_qtable.make_expression_table()
         assert table.loc[0, :].isna().all()
         assert table.loc[1:, :].eq(-1).all().all()
+
+    def test_raises_value_error_when_a_sample_has_no_column(self, example_qtable):
+        example_qtable.data = example_qtable.data.drop(columns="Intensity Sample_B2")
+        with pytest.raises(ValueError):
+            msreport.analyze.apply_category_transformer(example_qtable, self.transformer, "Intensity", False, False)
 
 
 class TestNormalizeExpression:

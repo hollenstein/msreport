@@ -276,6 +276,13 @@ def test_rename_mq_reporter_channels_with_count_and_corrected():
     assert table.columns.tolist() == expected_columns
 
 
+@pytest.mark.parametrize("channel_names", [["Channel 1"], ["Channel 1", "Channel 2", "Channel 3"]])
+def test_rename_mq_reporter_channels_raises_value_error_on_wrong_number_of_names(channel_names):
+    table = pd.DataFrame(columns=["Reporter intensity 1", "Reporter intensity 2"])
+    with pytest.raises(ValueError):
+        msreport.helper.rename_mq_reporter_channels(table, channel_names)
+
+
 class TestRenameSampleColumns:
     @pytest.fixture(autouse=True)
     def _init_table(self):

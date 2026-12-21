@@ -559,7 +559,7 @@ class Qtable:
 
         self._reset_expression()
         new_column_names = [f"Expression {sample}" for sample in samples]
-        new_sample_mapping = dict(zip(new_column_names, samples))
+        new_sample_mapping = dict(zip(new_column_names, samples, strict=True))
 
         self._expression_columns = new_column_names
         self._expression_sample_mapping = new_sample_mapping

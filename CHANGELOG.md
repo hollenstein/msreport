@@ -9,6 +9,9 @@
 - `import_protein_database` now accepts `os.PathLike[str]` paths and `profasta` parser classes or instances for `header_parser`.
 - The placement of labels in `plot.sample_pca`, `plot.volcano_ma` and `plot.expression_comparison` can differ from previous versions, because of the switch to adjustText 1.x.
 
+### Fixed
+- Mismatched inputs now raise a `ValueError` instead of being cut off: `analyze.apply_transformer` and `analyze.apply_category_transformer` when a sample has no column for the specified tag, and `helper.rename_mq_reporter_channels` when the number of channel names is wrong (previously an `AssertionError`).
+
 ### Dependencies
 - (!) Dropped Python 3.11 support, now requires Python 3.12 or higher.
 - Raised the minimum dependency versions to pandas 2.1.1 and scikit-learn 1.3.1, the first releases that install on Python 3.12.

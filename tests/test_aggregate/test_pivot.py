@@ -48,7 +48,7 @@ class TestPivotColumn:
             group_by="Sample",
             values="Quant",
         )
-        unique_ids = set(zip(long_table["ID_1"], long_table["ID_2"]))
+        unique_ids = set(zip(long_table["ID_1"], long_table["ID_2"], strict=True))
         assert len(pivot_table.index) == len(unique_ids)
         assert set(pivot_table.index) == unique_ids
 

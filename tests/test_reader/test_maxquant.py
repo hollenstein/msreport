@@ -34,11 +34,11 @@ class TestMaxQuantReader:
     def test_collect_leading_protein_entries(self):
         table = pd.DataFrame(
             {
-                "Majority protein IDs": ["B;A;C", "D", "E;F", "G;H;I"],
-                "Peptide counts (all)": ["5;5;3", "3", "6;3", "6;6;6"],
+                "Majority protein IDs": ["B;A;C", "D", "E;F", "G;H;I", "J;K"],
+                "Peptide counts (all)": ["5;5;3", "3", "6;3", "6;6;6", "6;6;2"],
             }
         )
-        expected = [["B", "A"], ["D"], ["E"], ["G", "H", "I"]]
+        expected = [["B", "A"], ["D"], ["E"], ["G", "H", "I"], ["J", "K"]]
         leading_proteins = self.reader._collect_leading_protein_entries(table)
         assert leading_proteins == expected
 

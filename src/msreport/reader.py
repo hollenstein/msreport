@@ -440,13 +440,15 @@ class MaxQuantReader(ResultReader):
         """
         leading_protein_entries = []
         for majority_ids_entry, count_entry in zip(
-            df["Majority protein IDs"], df["Peptide counts (all)"]
+            df["Majority protein IDs"], df["Peptide counts (all)"], strict=True
         ):
             proteins = majority_ids_entry.split(";")
             counts = [int(i) for i in count_entry.split(";")]
             highest_count = max(counts)
+            # The counts refer to "Protein IDs", which can contain additional proteins
+            # after those listed in "Majority protein IDs".
             protein_entries = [
-                f for f, c in zip(proteins, counts) if c >= highest_count
+                f for f, c in zip(proteins, counts, strict=False) if c >= highest_count
             ]
             leading_protein_entries.append(protein_entries)
         return leading_protein_entries
@@ -1182,7 +1184,9 @@ class FragPipeReader(ResultReader):
 
         leading_protein_entries = []
         for protein_entry, indist_protein_entry in zip(
-            df["Protein"], df["Indistinguishable Proteins"].fillna("").astype(str)
+            df["Protein"],
+            df["Indistinguishable Proteins"].fillna("").astype(str),
+            strict=True,
         ):
             protein_entries = [protein_entry]
             if indist_protein_entry:
@@ -1320,7 +1324,7 @@ class FragPipeReader(ResultReader):
         for mod_localization_column in mod_localization_columns:
             modification = mod_localization_column.split(":")[1]
             for modification_probabilities, probability_sequence in zip(
-                row_mod_probabilities, df[mod_localization_column]
+                row_mod_probabilities, df[mod_localization_column], strict=True
             ):
                 if not probability_sequence:
                     continue
@@ -2070,7 +2074,7 @@ def add_protein_site_annotation(
         "Modified residue": [],
         "Sequence window": [],
     }
-    for protein, site in zip(table[protein_column], table[site_column]):
+    for protein, site in zip(table[protein_column], table[site_column], strict=True):
         protein_sequence = protein_db[protein].sequence
 
         modified_residue = protein_sequence[site - 1]
@@ -2211,6 +2215,7 @@ def add_protein_site_identifiers(
         table["Representative protein"],
         table[site_column].astype(str),
         table[protein_name_column],
+        strict=True,
     ):
         protein_sequence = protein_db[accession].sequence
         protein_identifier = name if name else accession
@@ -2247,13 +2252,17 @@ def add_sequence_coverage(
     peptide_positions = {}
     for protein_id, peptide_group in peptide_table.groupby(by=id_column):
         positions = list(
-            zip(peptide_group["Start position"], peptide_group["End position"])
+            zip(
+                peptide_group["Start position"],
+                peptide_group["End position"],
+                strict=True,
+            )
         )
         peptide_positions[protein_id] = sorted(positions)
 
     sequence_coverages = []
     for protein_id, protein_length in zip(
-        protein_table[id_column], protein_table["Protein length"]
+        protein_table[id_column], protein_table["Protein length"], strict=True
     ):
         can_calculate_coverage = True
         if protein_id not in peptide_positions:
@@ -2339,7 +2348,9 @@ def add_peptide_positions(
     # not tested #
     peptide_positions: dict[str, list[int]] = {"Start position": [], "End position": []}
     proteins_not_in_db = []
-    for peptide, protein_id in zip(table[peptide_column], table[protein_column]):
+    for peptide, protein_id in zip(
+        table[peptide_column], table[protein_column], strict=True
+    ):
         if protein_id in protein_db:
             sequence = protein_db[protein_id].sequence
             start = sequence.find(peptide) + 1
@@ -2373,7 +2384,9 @@ def add_protein_modifications(table: pd.DataFrame):
         table: Dataframe to which the "Protein modifications" column is added.
     """
     protein_modification_entries = []
-    for mod_entry, start_pos in zip(table["Modifications"], table["Start position"]):
+    for mod_entry, start_pos in zip(
+        table["Modifications"], table["Start position"], strict=True
+    ):
         if mod_entry:
             protein_mods = []
             for peptide_site, mod in [m.split(":") for m in mod_entry.split(";")]:
@@ -2405,6 +2418,7 @@ def propagate_representative_protein(
     for old, new in zip(
         source_table["Protein reported by software"],
         source_table["Representative protein"],
+        strict=True,
     ):
         protein_lookup[old] = new
 
@@ -2452,7 +2466,7 @@ def _rearrange_column_tag(df: pd.DataFrame, tag: str, prefix: bool) -> pd.DataFr
         else:
             new_column_name = " ".join([column_name, tag]).strip()
         new_columns.append(new_column_name)
-    column_lookup = dict(zip(old_columns, new_columns))
+    column_lookup = dict(zip(old_columns, new_columns, strict=True))
     df = df.rename(columns=column_lookup, inplace=False)
     return df
 
@@ -2617,7 +2631,7 @@ def _generate_modification_entries(
     # TODO: not tested
     modified_sequence_entries = []
     modification_entries = []
-    for sequence, modified_sequence in zip(sequences, modified_sequences):
+    for sequence, modified_sequence in zip(sequences, modified_sequences, strict=True):
         modifications = helper.extract_modifications(
             modified_sequence, tag_start, tag_close
         )
@@ -2638,7 +2652,9 @@ def _generate_modification_entries_from_assigned_modifications(
 ) -> dict[str, list[str]]:
     modified_sequence_entries = []
     modification_entries = []
-    for sequence, modifications_entry in zip(sequences, assigned_modifications):
+    for sequence, modifications_entry in zip(
+        sequences, assigned_modifications, strict=True
+    ):
         modifications = _extract_fragpipe_assigned_modifications(
             modifications_entry, sequence
         )

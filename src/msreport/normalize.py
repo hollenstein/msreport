@@ -137,7 +137,7 @@ class FixedValueNormalizer:
         )
         coef_matrix, ratio_array, _ = MAXLFQ.prepare_coefficient_matrix(ratio_matrix)
         profile = MAXLFQ.log_profiles_by_lstsq(coef_matrix, ratio_array)
-        self._sample_fits = dict(zip(samples, profile))
+        self._sample_fits = dict(zip(samples, profile, strict=True))
 
     def _fit_with_pseudo_reference(self, table: pd.DataFrame) -> None:
         """Fits the FixedValueNormalizer by comparing columns to a pseudo-reference.
@@ -231,7 +231,9 @@ class ValueDependentNormalizer:
             mask = np.isfinite(column_data)
 
             sample_fit = self._sample_fits[column]
-            fit_values, fit_deviations = [np.array(i) for i in zip(*sample_fit)]
+            fit_values, fit_deviations = [
+                np.array(i) for i in zip(*sample_fit, strict=True)
+            ]
             column_data[mask] = column_data[mask] - np.interp(
                 column_data[mask], fit_values, fit_deviations
             )
