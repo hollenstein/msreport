@@ -1,8 +1,10 @@
 [project]
 name = "msreport"
+version = "0.0.34"
 description = "Post processing and analysis of quantitative proteomics data"
 readme = "README.md"
 license = "Apache-2.0"
+license-files = ["LICENSE.txt"]
 authors = [
   { name = "David M. Hollenstein", email = "hollenstein.david@gmail.com" },
 ]
@@ -35,7 +37,6 @@ dependencies = [
   "statsmodels >= 0.14.0",
   "typing_extensions >= 4.4.0",
 ]
-dynamic = ["version"]
 
 [project.urls]
 homepage = "https://github.com/hollenstein/msreport"
@@ -63,23 +64,14 @@ test = [
 ]
 
 [build-system]
-requires = ["hatchling>=1.27.0"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/msreport"]
-
-[tool.hatch.build.targets.sdist]
-include = [
-    "src/msreport",
-    "tests",
+[tool.uv.build-backend]
+source-include = [
+    "tests/**",
     "CHANGELOG.md",
-    "README.md",
-    "LICENSE.txt",
 ]
-
-[tool.hatch.version]
-path = "src/msreport/__init__.py"
 
 [tool.ruff]
 line-length = 88
