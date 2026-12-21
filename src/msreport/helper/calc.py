@@ -31,7 +31,7 @@ def mode(values: Sequence) -> float:
     min_slice, max_sclice = np.percentile(finite_values, (2, 98))
     slice_step = 0.2
     brute_optimize_result = scipy.optimize.brute(
-        _minimum_function, [slice(min_slice, max_sclice + slice_step, slice_step)]
+        _minimum_function, (slice(min_slice, max_sclice + slice_step, slice_step),)
     )
     rough_minimum = brute_optimize_result[0]
 

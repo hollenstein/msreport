@@ -23,7 +23,7 @@ class IsotopeImpurityCorrecter:
     """Corrects isotope impurity interference in isobaric reporter expression values."""
 
     def __init__(self):
-        self._impurity_matrix = None
+        self._impurity_matrix: np.ndarray | None = None
 
     def fit(self, impurity_matrix: np.ndarray) -> Self:
         """Fits the isotope impurity correcter to a given impurity matrix.
@@ -55,7 +55,7 @@ class IsotopeImpurityCorrecter:
         returns:
             A numpy array representing a diagonal impurity matrix.
         """
-        if not self.is_fitted():
+        if self._impurity_matrix is None:
             raise NotFittedError("The IsotopeImpurityCorrecter has not been fitted.")
         return self._impurity_matrix.copy()
 
@@ -69,9 +69,8 @@ class IsotopeImpurityCorrecter:
         Returns:
             A copy of the table with isotope impurity corrected values.
         """
-        if not self.is_fitted():
-            raise NotFittedError("The IsotopeImpurityCorrecter has not been fitted.")
-        if table.shape[1] != self.get_fits().shape[1]:
+        impurity_matrix = self.get_fits()
+        if table.shape[1] != impurity_matrix.shape[1]:
             raise ValueError(
                 "The number of columns in the table does not match the number "
                 "of channels in the impurity matrix."
@@ -79,7 +78,7 @@ class IsotopeImpurityCorrecter:
 
         corrected_values = correct_isobaric_reporter_impurities(
             intensity_table=table.to_numpy(),
-            diagonal_impurity_matrix=self._impurity_matrix,
+            diagonal_impurity_matrix=impurity_matrix,
         )
         corrected_table = table.copy()
         corrected_table[:] = corrected_values

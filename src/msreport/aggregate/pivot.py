@@ -107,7 +107,7 @@ def pivot_column(
 
 
 def join_unique(
-    table: pd.DataFrame, index: str | Iterable[str], values: str
+    table: pd.DataFrame, index: str | list[str], values: str
 ) -> pd.DataFrame:
     """Returns a new dataframe with unique values from a column and grouped by 'index'.
 

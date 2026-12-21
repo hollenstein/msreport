@@ -17,7 +17,7 @@ def replicate_ratios(
     qtable: Qtable,
     exclude_invalid: bool = True,
     xlim: Iterable[float] = (-2, 2),
-) -> tuple[plt.Figure, list[plt.Axes]]:
+) -> tuple[plt.Figure, np.ndarray]:
     """Figure to compare the similarity of expression values between replicates.
 
     Displays the distribution of pair-wise log2 ratios between samples of the same
@@ -32,7 +32,8 @@ def replicate_ratios(
             is from -2 to 2.
 
     Returns:
-        A matplotlib Figure and a list of Axes objects, containing the comparison plots.
+        A matplotlib Figure and an array of Axes objects, containing the comparison
+        plots.
     """
     tag: str = "Expression"
     table = qtable.make_sample_table(
@@ -125,10 +126,10 @@ def replicate_ratios(
 @with_active_style
 def experiment_ratios(
     qtable: Qtable,
-    experiments: str | None = None,
+    experiments: Sequence[str] | None = None,
     exclude_invalid: bool = True,
     ylim: Sequence[float] = (-2, 2),
-) -> tuple[plt.Figure, list[plt.Axes]]:
+) -> tuple[plt.Figure, np.ndarray]:
     """Figure to compare the similarity of expression values between experiments.
 
     Intended to evaluate the bulk distribution of expression values after normalization.
@@ -156,7 +157,8 @@ def experiment_ratios(
             or if the specified experiments are not present in the qtable design.
 
     Returns:
-        A matplotlib Figure and a list of Axes objects, containing the comparison plots.
+        A matplotlib Figure and an array of Axes objects, containing the comparison
+        plots.
     """
     tag: str = "Expression"
 

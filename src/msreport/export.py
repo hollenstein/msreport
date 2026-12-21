@@ -492,7 +492,7 @@ def _generate_html_sequence_map(
 
 
 def _find_covered_region_boundaries(
-    coverage_mask: Sequence[bool],
+    coverage_mask: Sequence[bool] | np.ndarray,
 ) -> list[tuple[int, int]]:
     """Returns a list of boundaries from continuously covered regions in a protein.
 

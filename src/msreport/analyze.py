@@ -1001,13 +1001,13 @@ def calculate_multi_group_ttest(
             insufficient_values = num_values < min_required_values
             group_expressions[i].loc[insufficient_values, :] = np.nan
 
-        _, pvalues = scipy.stats.ttest_ind(
+        pvalues: np.ndarray = scipy.stats.ttest_ind(  # pyrefly: ignore[bad-assignment]
             group_expressions[0],
             group_expressions[1],
             axis=1,
             equal_var=equal_var,
             nan_policy="omit",
-        )
+        ).pvalue
 
         finite_pvalues = pvalues[np.isfinite(pvalues)]
         _, finite_adjusted_pvalues, _, _ = statsmodels.stats.multitest.multipletests(

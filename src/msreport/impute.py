@@ -287,7 +287,7 @@ def _confirm_is_fitted(imputer: Any, msg: str | None = None) -> None:
         raise NotFittedError(msg % {"name": type(imputer).__name__})
 
 
-def _calculate_integer_below_min(table: pd.DataFrame) -> int:
+def _calculate_integer_below_min(table: pd.DataFrame | pd.Series) -> int:
     minimal_value = np.nanmin(table.to_numpy().flatten())
     below_minimal = np.floor(minimal_value)
     if minimal_value <= below_minimal:

@@ -12,7 +12,7 @@ The transformation returns a new copy of the table with the normalized/scaled va
 leaving the original table unchanged.
 """
 
-from collections.abc import Callable, Iterable
+from collections.abc import Callable
 from typing import Protocol, Self
 
 import numpy as np
@@ -25,7 +25,7 @@ from msreport.errors import NotFittedError
 
 
 class AbstractTransformer(Protocol):
-    def fit(self, table: pd.DataFrame) -> Self:
+    def fit(self, table: pd.DataFrame, /) -> Self:
         """Fits the Transformer and returns a fitted Transformer instance."""
 
     def is_fitted(self) -> bool:
@@ -168,7 +168,7 @@ class ValueDependentNormalizer:
     Expects log transformed intensity values.
     """
 
-    def __init__(self, fit_function: Callable[[Iterable, Iterable], np.ndarray]):
+    def __init__(self, fit_function: Callable[[pd.Series, pd.Series], np.ndarray]):
         """Initializes the ValueDependentNormalizer.
 
         Args:
@@ -568,8 +568,8 @@ def _confirm_is_fitted(normalizer: AbstractTransformer, msg: str | None = None) 
 
 
 def _value_dependent_fit_lowess(
-    values: np.ndarray,
-    reference_values: np.ndarray,
+    values: pd.Series,
+    reference_values: pd.Series,
     delta_span_percentage: float = 0.05,
     iterations: int = 5,
 ) -> np.ndarray:

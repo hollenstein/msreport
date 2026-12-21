@@ -97,6 +97,13 @@ known-first-party = ["msreport"]
 quote-style = "double"
 indent-style = "space"
 
+[tool.pyrefly]
+preset = "default"
+python-version = "3.12"
+project-includes = ["src/**/*.py"]
+project-excludes = ["src/msreport/rinterface/**"]
+search-path = ["src"]
+
 [tool.pytest.ini_options]
 addopts = ["--strict-config", "--strict-markers", "--import-mode=importlib", "--doctest-modules"]
 doctest_optionflags = "NORMALIZE_WHITESPACE IGNORE_EXCEPTION_DETAIL"

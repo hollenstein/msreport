@@ -3,6 +3,7 @@ from collections.abc import Iterable, Sequence
 
 import adjustText
 import matplotlib.pyplot as plt
+import numpy as np
 import seaborn as sns
 
 from .style import with_active_style
@@ -59,7 +60,7 @@ def box_and_bars(
     group_names: Sequence[str],
     colors: Sequence[str] | None = None,
     edge_colors: Sequence[str] | None = None,
-) -> tuple[plt.Figure, list[plt.Axes]]:
+) -> tuple[plt.Figure, np.ndarray]:
     """Generates a figure with horizontally aligned box and bar subplots.
 
     In the top subplot the 'box_values' are displayed as box plots, in lower subplot the
@@ -86,7 +87,8 @@ def box_and_bars(
             same or if the length of colors is not the same as group_names.
 
     Returns:
-        A matplotlib Figure and a list of Axes objects containing the box and bar plots.
+        A matplotlib Figure and an array of Axes objects containing the box and bar
+        plots.
     """
     if not (len(box_values) == len(bar_values) == len(group_names)):
         raise ValueError(

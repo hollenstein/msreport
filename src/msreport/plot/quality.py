@@ -17,7 +17,7 @@ from .style import ColorWheelDict, with_active_style
 def missing_values_vertical(
     qtable: Qtable,
     exclude_invalid: bool = True,
-) -> tuple[plt.Figure, list[plt.Axes]]:
+) -> tuple[plt.Figure, np.ndarray]:
     """Vertical bar plot to analyze the completeness of quantification.
 
     Requires the columns "Missing experiment_name" and "Events experiment_name", which
@@ -29,7 +29,7 @@ def missing_values_vertical(
             the "Valid" column.
 
     Returns:
-        A matplotlib Figure and a list of Axes objects containing the missing values
+        A matplotlib Figure and an array of Axes objects containing the missing values
         plots.
     """
     # add a deprecation warning here
@@ -199,7 +199,7 @@ def contaminants(
 
     relative_intensity = data / data.sum() * 100
     contaminants = qtable["Potential contaminant"]
-    samples = data.columns.to_list()
+    samples = data.columns.to_list()  # pyrefly: ignore[missing-attribute]
 
     color_wheel = ColorWheelDict()
     colors = [color_wheel[exp] for exp in qtable.get_experiments(samples)]
@@ -255,7 +255,7 @@ def contaminants(
 @with_active_style
 def sample_intensities(
     qtable: Qtable, tag: str = "Intensity", exclude_invalid: bool = True
-) -> tuple[plt.Figure, list[plt.Axes]]:
+) -> tuple[plt.Figure, np.ndarray]:
     """Figure to compare the overall quantitative similarity of samples.
 
     Generates two subplots to compare the intensities of multiple samples. For the top
@@ -277,7 +277,8 @@ def sample_intensities(
             the "Valid" column.
 
     Returns:
-        A matplotlib Figure and a list of Axes objects, containing the intensity plots.
+        A matplotlib Figure and an array of Axes objects, containing the intensity
+        plots.
     """
     table = qtable.make_sample_table(
         tag, samples_as_columns=True, exclude_invalid=exclude_invalid
@@ -289,8 +290,9 @@ def sample_intensities(
         table = np.power(2, log2_table)
     else:
         log2_table = np.log2(table)
-    samples = table.columns.tolist()
+    samples = table.columns.tolist()  # pyrefly: ignore[missing-attribute]
 
+    # pyrefly: ignore[missing-attribute]
     finite_values = log2_table.isna().sum(axis=1) == 0
     pseudo_ref = np.nanmean(log2_table[finite_values], axis=1)
     log2_ratios = log2_table[finite_values].subtract(pseudo_ref, axis=0)
@@ -315,7 +317,7 @@ def sample_intensities(
 @with_active_style
 def sample_correlation(
     qtable: Qtable, exclude_invalid: bool = True, labels: bool = False
-) -> tuple[plt.Figure, list[plt.Axes]]:
+) -> tuple[plt.Figure, np.ndarray]:
     """Generates a pair-wise correlation matrix of samples 'Expression' values.
 
     Correlation values are calculated using the Pearson method and the "Expression"
@@ -331,7 +333,7 @@ def sample_correlation(
         ValueError: If less than two samples are present in the qtable.
 
     Returns:
-        A matplotlib Figure and a list of Axes objects, containing the correlation
+        A matplotlib Figure and an array of Axes objects, containing the correlation
         matrix plot and the color bar
     """
     num_samples = qtable.design.shape[0]

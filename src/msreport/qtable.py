@@ -18,7 +18,7 @@ import os
 import warnings
 from collections.abc import Generator, Iterable
 from contextlib import contextmanager
-from typing import Any, Self
+from typing import Any, Self, overload
 
 import numpy as np
 import pandas as pd
@@ -95,7 +95,11 @@ class Qtable:
         self._expression_features: list[str] = []
         self._expression_sample_mapping: dict[str, str] = {}
 
-    def __getitem__(self, key: Any) -> pd.DataFrame:
+    @overload
+    def __getitem__(self, key: str) -> pd.Series: ...
+    @overload
+    def __getitem__(self, key: Any) -> pd.DataFrame: ...
+    def __getitem__(self, key: Any) -> pd.Series | pd.DataFrame:
         """Evaluation of self.data[key]"""
         return self.data[key]
 
@@ -670,4 +674,5 @@ def _read_csv_str_safe(filepath: str, dtypes: dict[str, str], **kwargs):
             converters[column] = lambda x: "" if x == "" else x
         else:
             dtypes_used[column] = dtype
+    # pyrefly: ignore[no-matching-overload]
     return pd.read_csv(filepath, dtype=dtypes_used, converters=converters, **kwargs)

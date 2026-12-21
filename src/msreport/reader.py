@@ -83,6 +83,7 @@ class ResultReader:
             filename = which
         filepath = os.path.join(self.data_directory, filename)
         df = pd.read_csv(filepath, sep=sep, low_memory=False)
+        # pyrefly: ignore[no-matching-overload]
         str_cols = df.select_dtypes(include=["object"]).columns
         df.loc[:, str_cols] = df.loc[:, str_cols].fillna("")
         return df
@@ -1032,6 +1033,7 @@ class FragPipeReader(ResultReader):
         ion_tables = []
         for filepath in ion_table_paths:
             table = pd.read_csv(filepath, sep="\t", low_memory=False)
+            # pyrefly: ignore[no-matching-overload]
             str_cols = table.select_dtypes(include=["object"]).columns
             table.loc[:, str_cols] = table.loc[:, str_cols].fillna("")
 
@@ -1089,6 +1091,7 @@ class FragPipeReader(ResultReader):
         psm_tables = []
         for filepath in psm_table_paths:
             table = pd.read_csv(filepath, sep="\t", low_memory=False)
+            # pyrefly: ignore[no-matching-overload]
             str_cols = table.select_dtypes(include=["object"]).columns
             table.loc[:, str_cols] = table.loc[:, str_cols].fillna("")
 
@@ -1886,8 +1889,8 @@ def sort_leading_proteins(
     contaminants_present = "Leading potential contaminants" in table
     db_origins_present = "Leading proteins database origin" in table
 
+    database_encoding: dict[str, int] = defaultdict(lambda: 999)
     if database_order is not None:
-        database_encoding: dict[str, int] = defaultdict(lambda: 999)
         database_encoding.update({db: i for i, db in enumerate(database_order)})
     if penalize_contaminants is not None:
         contaminant_encoding = {"False": 0, "True": 1, False: 0, True: 1}
@@ -2791,7 +2794,7 @@ def extract_spectronaut_localization_probabilities(localization_entry: str) -> d
     return modification_probabilities
 
 
-def _extract_protein_ids(entries: list[str]) -> list[str]:
+def _extract_protein_ids(entries: Iterable[str]) -> list[str]:
     """Returns a list of protein IDs, extracted from protein entries.
 
     If a protein entry contains two "|" it is considered a FASTA header and the string

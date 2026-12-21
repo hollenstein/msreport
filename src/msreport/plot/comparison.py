@@ -24,7 +24,7 @@ def volcano_ma(
     special_proteins: list[str] | None = None,
     annotation_column: str = "Gene name",
     exclude_invalid: bool = True,
-) -> tuple[plt.Figure, list[plt.Axes]]:
+) -> tuple[plt.Figure, np.ndarray]:
     """Generates a volcano and an MA plot for the comparison of two experiments.
 
     Args:
@@ -49,8 +49,8 @@ def volcano_ma(
             is missing in the Qtable for the specified experiment_pair.
 
     Returns:
-        A matplotlib Figure object and a list of two Axes objects containing the volcano
-        and the MA plot.
+        A matplotlib Figure object and an array of two Axes objects containing the
+        volcano and the MA plot.
     """
     ratio_tag = "Ratio [log2]"
     expression_tag = "Average expression"
@@ -169,7 +169,7 @@ def expression_comparison(
     special_proteins: list[str] | None = None,
     annotation_column: str = "Gene name",
     exclude_invalid: bool = True,
-) -> tuple[plt.Figure, list[plt.Axes]]:
+) -> tuple[plt.Figure, np.ndarray]:
     """Generates an expression comparison plot for two experiments.
 
     The subplot in the middle displays the average expression of the two experiments on
@@ -198,7 +198,7 @@ def expression_comparison(
             experiments are missing in the Qtable.
 
     Returns:
-        A matplotlib Figure objects and a list of three Axes objects containing the
+        A matplotlib Figure object and an array of three Axes objects containing the
         expression comparison plots.
     """
     missing_columns = []
@@ -368,7 +368,7 @@ def pvalue_histogram(
     comparison_tag: str = " vs ",
     experiment_pairs: Sequence[Iterable[str]] | None = None,
     exclude_invalid: bool = True,
-) -> tuple[plt.Figure, list[plt.Axes]]:
+) -> tuple[plt.Figure, np.ndarray]:
     """Generates p-value histograms for one or multiple experiment comparisons.
 
     Histograms are generated with 20 bins of size 0.05. The p-value distribution of each
@@ -393,7 +393,7 @@ def pvalue_histogram(
             does not exist in the Qtable.
 
     Returns:
-        A matplotlib Figure and a list of Axes objects, containing the p-value plots.
+        A matplotlib Figure and an array of Axes objects, containing the p-value plots.
     """
     data = qtable.get_data(exclude_invalid=exclude_invalid)
 

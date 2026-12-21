@@ -85,12 +85,12 @@ class ColorWheelDict(UserDict):
         self._color_wheel.append(color)
         return color
 
-    def __setitem__(self, key, value):
-        is_hexcolor = re.search(r"^#(?:[0-9a-fA-F]{3}){1,2}$", value)
+    def __setitem__(self, key, item):
+        is_hexcolor = re.search(r"^#(?:[0-9a-fA-F]{3}){1,2}$", item)
         if is_hexcolor:
-            self.data[key] = value
+            self.data[key] = item
         else:
-            raise ValueError(f"the specified value {value} is not a hexcolor.")
+            raise ValueError(f"the specified value {item} is not a hexcolor.")
 
     def __getitem__(self, key):
         if key not in self.data:

@@ -23,7 +23,7 @@ def sample_pca(
     pc_y: str = "PC2",
     exclude_invalid: bool = True,
     exclude_missing: bool = False,
-) -> tuple[plt.Figure, list[plt.Axes]]:
+) -> tuple[plt.Figure, np.ndarray]:
     """Figure to compare sample similarities with a principle component analysis.
 
     On the left subplots two PCA components of log2 transformed, mean centered intensity
@@ -49,7 +49,7 @@ def sample_pca(
         exclude_missing: If True, only rows without any missing values are used.
 
     Returns:
-        A matplotlib Figure and a list of Axes objects, containing the PCA plots.
+        A matplotlib Figure and an array of Axes objects, containing the PCA plots.
     """
     design = qtable.get_design()
     samples = qtable.get_samples()
@@ -85,7 +85,7 @@ def sample_pca(
     table = table[np.isfinite(table).sum(axis=1) > 0]
     if not msreport.helper.intensities_in_logspace(table):
         table = np.log2(table)
-    table = table.fillna(0)
+    table = table.fillna(0)  # pyrefly: ignore[missing-attribute]
 
     table = table.transpose()
     sample_index = table.index.tolist()
@@ -342,21 +342,23 @@ def expression_clustermap(
     )
     # Reloacte clustermap axes to create a consistent layout
     grid.figure.suptitle(f'Hierarchically-clustered heatmap of "{tag}" values', y=1)
-    grid.figure.delaxes(grid.ax_row_colors)
+    grid.figure.delaxes(grid.ax_row_colors)  # pyrefly: ignore[bad-argument-type]
     grid.figure.delaxes(grid.ax_row_dendrogram)
     grid.ax_heatmap.set_position(
-        [heatmap_x0, heatmap_y0, heatmap_width, heatmap_height]
+        (heatmap_x0, heatmap_y0, heatmap_width, heatmap_height)
     )
-    grid.ax_col_colors.set_position(
-        [heatmap_x0, col_colors_y0, heatmap_width, col_colors_height]
+    grid.ax_col_colors.set_position(  # pyrefly: ignore[missing-attribute]
+        (heatmap_x0, col_colors_y0, heatmap_width, col_colors_height)
     )
     grid.ax_col_dendrogram.set_position(
-        [heatmap_x0, col_dendrogram_y0, heatmap_width, col_dendrogram_height]
+        (heatmap_x0, col_dendrogram_y0, heatmap_width, col_dendrogram_height)
     )
-    grid.ax_cbar.set_position([cbar_x0, cbar_y0, cbar_widh, cbar_height])
+    # pyrefly: ignore[missing-attribute]
+    grid.ax_cbar.set_position((cbar_x0, cbar_y0, cbar_widh, cbar_height))
 
     # manually set xticks to guarantee that all samples are displayed
     if cluster_samples:
+        # pyrefly: ignore[missing-attribute]
         sample_order = [samples[i] for i in grid.dendrogram_col.reordered_ind]
     else:
         sample_order = samples
@@ -372,5 +374,5 @@ def expression_clustermap(
     for ax in [grid.ax_heatmap, grid.ax_cbar, grid.ax_col_colors]:
         sns.despine(top=False, right=False, left=False, bottom=False, ax=ax)
         for spine in ["top", "right", "left", "bottom"]:
-            ax.spines[spine].set_linewidth(0.75)
+            ax.spines[spine].set_linewidth(0.75)  # pyrefly: ignore[missing-attribute]
     return grid
