@@ -1,0 +1,126 @@
+name: CI
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint and type-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+    - uses: actions/checkout@v6
+    - name: Install uv
+      uses: astral-sh/setup-uv@v7
+      with:
+        enable-cache: true
+        python-version: "3.12"
+    - name: Install dependencies
+      run: uv sync --locked
+    - name: Ruff lint
+      run: uv run ruff check .
+    - name: Ruff format
+      run: uv run ruff format --check .
+    - name: Pyrefly
+      run: uv run pyrefly check
+
+  test:
+    name: Test (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    env:
+      # Keep `uv run` from replacing the installed wheel with an editable install of src/.
+      UV_NO_SYNC: "1"
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.12", "3.13", "3.14"]
+        exclude:
+        # macOS runners are often unavailable, so test only the latest Python there.
+        - os: macos-latest
+          python-version: "3.12"
+        - os: macos-latest
+          python-version: "3.13"
+    steps:
+    - uses: actions/checkout@v6
+    # The R interface is tested only on Linux.
+    - name: Set up R
+      if: runner.os == 'Linux'
+      uses: r-lib/actions/setup-r@v2
+      with:
+        r-version: "4.2"
+        use-public-rspm: true
+    - name: Install uv
+      uses: astral-sh/setup-uv@v7
+      with:
+        enable-cache: true
+        python-version: ${{ matrix.python-version }}
+    # Test the built wheel instead of src/, so that files missing from the wheel fail the tests.
+    - name: Install dependencies without the project
+      if: runner.os != 'Linux'
+      run: uv sync --locked --no-install-project
+    - name: Install dependencies and rpy2 without the project
+      if: runner.os == 'Linux'
+      run: uv sync --locked --no-install-project --extra R
+    - name: Build the sdist and the wheel from it
+      run: uv build
+    - name: Install the wheel
+      shell: bash
+      run: uv pip install dist/*.whl
+    - name: Check that the installed wheel is imported, not src/
+      run: >-
+        uv run python -c "import pathlib, msreport;
+        path = pathlib.Path(msreport.__file__).resolve();
+        assert not path.is_relative_to(pathlib.Path('src').resolve()), path;
+        print(path)"
+    # The doctests are collected from src/, but run against the wheel, because the tests in
+    # tests/ are collected first and import the installed modules. Without rpy2, collecting
+    # the rinterface module fails.
+    - name: Run tests
+      if: runner.os != 'Linux'
+      run: uv run pytest --cov --cov-report=term --ignore=src/msreport/rinterface
+    - name: Run tests, including the R interface
+      if: runner.os == 'Linux'
+      run: uv run pytest --cov --cov-report=term
+
+  # If a version does not install or fails here, raise the minimum in pyproject.toml.
+  test-lowest:
+    name: Test with the lowest direct dependency versions
+    runs-on: windows-latest
+    env:
+      UV_NO_SYNC: "1"
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@v6
+    - name: Install uv
+      uses: astral-sh/setup-uv@v7
+      with:
+        enable-cache: true
+        python-version: "3.12"
+    - name: Install the lowest direct dependency versions without the project
+      run: uv sync --resolution lowest-direct --no-install-project
+    - name: Build the sdist and the wheel from it
+      run: uv build
+    - name: Install the wheel
+      shell: bash
+      run: uv pip install dist/*.whl
+    - name: Check that the installed wheel is imported, not src/
+      run: >-
+        uv run python -c "import pathlib, msreport;
+        path = pathlib.Path(msreport.__file__).resolve();
+        assert not path.is_relative_to(pathlib.Path('src').resolve()), path;
+        print(path)"
+    - name: Run tests
+      run: uv run pytest --cov --cov-report=term --ignore=src/msreport/rinterface
