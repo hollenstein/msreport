@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [0.0.35] - 2026-12-21
+
+Python 3.12, stricter input checks and project modernization
 
 ### Changed
 - (!) `import_protein_database` now defaults to the `'uniprot_like'` header parser, matching `profasta` 0.2.0. The `'uniprot'` parser is now strict and rejects headers without `OS=` or with unknown, repeated, or invalid tags, so explicit `header_parser='uniprot'` calls can fail on headers that previously worked. Protein and gene names parsed with the default parser can also differ for non-standard headers. Malformed FASTA files rejected by `profasta` 0.2.0 (text before the first `>` other than `;` comments, or files that contain text but no FASTA entries) now raise `ValueError`.
