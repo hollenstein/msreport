@@ -17,8 +17,6 @@ class TestExtractSpectronautLocalizationProbabilities:
         assert localization == expected
 
     def test_empty_localization_string_returns_empty_dict(self):
-        localization = msreport.reader.extract_spectronaut_localization_probabilities(
-            ""
-        )
+        localization = msreport.reader.extract_spectronaut_localization_probabilities("")
         expected = {}
         assert localization == expected

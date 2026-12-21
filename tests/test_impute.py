@@ -24,9 +24,7 @@ class TestFixedValueImputer:
 
     def test_impute_with_constant_strategy(self):
         fill_value = 1
-        imputer = msreport.impute.FixedValueImputer(
-            strategy="constant", fill_value=fill_value
-        )
+        imputer = msreport.impute.FixedValueImputer(strategy="constant", fill_value=fill_value)
         imputer.fit(self.table)
         imputed_table = imputer.transform(self.table)
 

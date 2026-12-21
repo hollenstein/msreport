@@ -192,9 +192,7 @@ class TestPrepareCoefficientMatrix:
     def test_correct_coef_matrix_shape_from_single_row_ratio_matrix(self, ratio_matrix):
         coef_matrix, ratio_array, initial_rows = MAXLFQ.prepare_coefficient_matrix(ratio_matrix)  # fmt: skip
         ratio_matrix_shape = ratio_matrix.shape
-        coefficient_combinations = len(
-            list(itertools.combinations(range(ratio_matrix_shape[-1]), 2))
-        )
+        coefficient_combinations = len(list(itertools.combinations(range(ratio_matrix_shape[-1]), 2)))
         expected_coefficient_rows = coefficient_combinations
 
         assert coef_matrix.shape[0] == expected_coefficient_rows
@@ -218,9 +216,7 @@ class TestPrepareCoefficientMatrix:
     def test_correct_coef_matrix_shape_from_multi_row_ratio_matrix(self, ratio_matrix):
         coef_matrix, ratio_array, initial_rows = MAXLFQ.prepare_coefficient_matrix(ratio_matrix)  # fmt: skip
         ratio_matrix_shape = ratio_matrix.shape
-        coefficient_combinations = len(
-            list(itertools.combinations(range(ratio_matrix_shape[-1]), 2))
-        )
+        coefficient_combinations = len(list(itertools.combinations(range(ratio_matrix_shape[-1]), 2)))
         num_inner_ratio_matrices = ratio_matrix_shape[0]
         expected_coefficient_rows = coefficient_combinations * num_inner_ratio_matrices
 
@@ -230,9 +226,7 @@ class TestPrepareCoefficientMatrix:
         assert initial_rows.shape == (expected_coefficient_rows,)
 
     def test_correct_coef_matrix_prepared_from_single_row_ratio_matrix(self, single_row_ratio_matrix):  # fmt: skip
-        coef_matrix, ratio_array, initial_rows = MAXLFQ.prepare_coefficient_matrix(
-            single_row_ratio_matrix
-        )
+        coef_matrix, ratio_array, initial_rows = MAXLFQ.prepare_coefficient_matrix(single_row_ratio_matrix)
         for coefs, ratio, row in zip(coef_matrix, ratio_array, initial_rows):
             coef_1_column = np.where(coefs == 1)
             coef_2_column = np.where(coefs == -1)
@@ -240,9 +234,7 @@ class TestPrepareCoefficientMatrix:
             np.testing.assert_equal(ratio, expected_ratio)
 
     def test_correct_coef_matrix_prepared_from_multi_row_ratio_matrix(self, multi_row_ratio_matrix):  # fmt: skip
-        coef_matrix, ratio_array, initial_rows = MAXLFQ.prepare_coefficient_matrix(
-            multi_row_ratio_matrix
-        )
+        coef_matrix, ratio_array, initial_rows = MAXLFQ.prepare_coefficient_matrix(multi_row_ratio_matrix)
         for coefs, ratio, row in zip(coef_matrix, ratio_array, initial_rows):
             ratio_matrix = multi_row_ratio_matrix[row]
             coef_1_column = np.where(coefs == 1)
@@ -289,9 +281,7 @@ class TestLogProfilesByLastsq:
 
         expected_profile = np.array([0, 0.27272727, 0.96969697])
         observed_profile = log_profiles - np.nanmin(log_profiles)
-        np.testing.assert_allclose(
-            observed_profile, expected_profile, atol=1e-08, equal_nan=True
-        )
+        np.testing.assert_allclose(observed_profile, expected_profile, atol=1e-08, equal_nan=True)
 
     def test_empty_matrix_returns_all_nans(self):
         coef_matrix = np.array(

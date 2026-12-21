@@ -70,9 +70,7 @@ class TestSumColumns:
             input_tag="Quant",
             is_sorted=False,
         )
-        expected_result = pd.DataFrame(
-            data={"Quant S1": [2, 1, 4.5], "Quant S2": [4, 2, 6]}, index=["A", "B", "C"]
-        )
+        expected_result = pd.DataFrame(data={"Quant S1": [2, 1, 4.5], "Quant S2": [4, 2, 6]}, index=["A", "B", "C"])
         pd.testing.assert_frame_equal(summed_columns, expected_result, check_dtype=False)  # fmt: skip
 
     def test_with_output_tag(self):
@@ -102,9 +100,7 @@ class TestSumColumnsMaxlfq:
             input_tag="Quant",
             is_sorted=False,
         )
-        expected_result = pd.DataFrame(
-            data={"Quant S1": [2, 1, 3.5], "Quant S2": [4, 2, 7]}, index=["A", "B", "C"]
-        )
+        expected_result = pd.DataFrame(data={"Quant S1": [2, 1, 3.5], "Quant S2": [4, 2, 7]}, index=["A", "B", "C"])
         pd.testing.assert_frame_equal(summed_columns, expected_result, check_exact=False, check_dtype=False)  # fmt: skip
 
     def test_with_output_tag(self):
@@ -131,9 +127,7 @@ class TestApplyAggregationToUniqueGroups:
         )
         self.column1_group_sums = np.array([2, 1, 3])
         self.column2_group_sums = np.array([4, 2, 6])
-        self.both_column_group_sums = np.array(
-            [self.column1_group_sums, self.column2_group_sums]
-        ).transpose()
+        self.both_column_group_sums = np.array([self.column1_group_sums, self.column2_group_sums]).transpose()
         self.group_by = "ID"
 
     def test_aggregation_with_single_column(self):

@@ -40,23 +40,19 @@ class TestFixedValueNormalizer:
 
     def test_fitting_with_pseudo_reference(self):
         center_func = np.mean
-        normalizer = msreport.normalize.FixedValueNormalizer(
-            center_function=center_func, comparison="reference"
-        ).fit(self.table)
-        expected_fits = {
-            c: center_func(self.table[c] - self.table.mean(axis=1)) for c in self.table
-        }
+        normalizer = msreport.normalize.FixedValueNormalizer(center_function=center_func, comparison="reference").fit(
+            self.table
+        )
+        expected_fits = {c: center_func(self.table[c] - self.table.mean(axis=1)) for c in self.table}
         assert normalizer.get_fits() == expected_fits
 
     def test_fitting_with_paired_samples(self):
         center_func = np.mean
-        normalizer = msreport.normalize.FixedValueNormalizer(
-            center_function=center_func, comparison="paired"
-        ).fit(self.table)
-
-        expected_fits = np.array(
-            [center_func(self.table[c] - self.table.mean(axis=1)) for c in self.table]
+        normalizer = msreport.normalize.FixedValueNormalizer(center_function=center_func, comparison="paired").fit(
+            self.table
         )
+
+        expected_fits = np.array([center_func(self.table[c] - self.table.mean(axis=1)) for c in self.table])
         observed_fits = np.array([normalizer.get_fits()[c] for c in self.table])
 
         np.testing.assert_allclose(observed_fits, expected_fits, rtol=1e-07, atol=1e-07)
@@ -101,9 +97,7 @@ class TestValueDependentNormalizer:
         normalizer = msreport.normalize.ValueDependentNormalizer(
             fit_function=center_func,
         ).fit(self.table)
-        expected_fits = {
-            c: center_func(self.table[c], self.table.mean(axis=1)) for c in self.table
-        }
+        expected_fits = {c: center_func(self.table[c], self.table.mean(axis=1)) for c in self.table}
         observed_fits = normalizer.get_fits()
         for column in self.table:
             np.testing.assert_array_equal(observed_fits[column], expected_fits[column])  # fmt: skip
@@ -206,19 +200,13 @@ class TestZscoreScaler:
 
     def test_nan_values_are_ignored_during_scaling(self):
         scaler = msreport.normalize.ZscoreScaler()
-        table = pd.DataFrame(
-            {"A": [11, np.nan], "B": [11, np.nan], "C": [12, 11], "D": [12, 12]}
-        )
+        table = pd.DataFrame({"A": [11, np.nan], "B": [11, np.nan], "C": [12, 11], "D": [12, 12]})
         table_scaled = scaler.transform(table)
         assert np.allclose(table_scaled.mean(axis=1), 0)
         assert np.allclose(table_scaled.std(axis=1, ddof=0), 1)
         # Check explicitly that NaN values are ignored and preserved
-        assert np.allclose(
-            table_scaled["A"].to_numpy(), np.array([-1.0, np.nan]), equal_nan=True
-        )
-        assert np.allclose(
-            table_scaled["D"].to_numpy(), np.array([1.0, 1.0]), equal_nan=True
-        )
+        assert np.allclose(table_scaled["A"].to_numpy(), np.array([-1.0, np.nan]), equal_nan=True)
+        assert np.allclose(table_scaled["D"].to_numpy(), np.array([1.0, 1.0]), equal_nan=True)
 
 
 class TestLog2Transformer:

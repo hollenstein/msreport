@@ -60,9 +60,7 @@ class TestFittingOfNormalizer:
     def test_fitting_calculates_correct_fits(self, reference_table):
         normalizer = CategoricalNormalizer("Category")
         normalizer.fit(reference_table)
-        pd.testing.assert_frame_equal(
-            normalizer.get_fits(), reference_table.set_index("Category")
-        )
+        pd.testing.assert_frame_equal(normalizer.get_fits(), reference_table.set_index("Category"))
 
     def test_fitting_raises_key_error_when_input_table_does_not_contain_the_category_column(self, reference_table):  # fmt: skip
         normalizer = CategoricalNormalizer("Not present column")
@@ -111,9 +109,7 @@ class TestNormalizerTransform:
         transformed_table = normalizer.transform(reference_table)
 
         sample_columns = [col for col in reference_table.columns if col != "Category"]
-        np.testing.assert_allclose(
-            transformed_table[sample_columns[0]], transformed_table[sample_columns[1]]
-        )
+        np.testing.assert_allclose(transformed_table[sample_columns[0]], transformed_table[sample_columns[1]])
 
     def test_transform_correctly_applied_to_sample_table(self, reference_table, sample_table, transformed_sample_table):  # fmt: skip
         # This also tests that the transform is correctly applied to a table with only a subset of the categories
@@ -138,7 +134,5 @@ class TestNormalizerTransform:
         transformed_table = normalizer.transform(sample_table)
 
         transformed_table.set_index("Category", inplace=True)
-        all_missing_category_values_are_nan = (
-            transformed_table.loc["Missing category"].isna().values.all()
-        )
+        all_missing_category_values_are_nan = transformed_table.loc["Missing category"].isna().values.all()
         assert all_missing_category_values_are_nan

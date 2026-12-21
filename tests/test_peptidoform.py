@@ -46,9 +46,7 @@ class TestPeptide:
         modified_sites = modified_peptide.list_modified_protein_sites("mod1")
         assert modified_sites == [2]
 
-    @pytest.mark.parametrize(
-        "site, expected_probability", [(4, 0.8), (6, 0.2), (2, None), (1, None)]
-    )
+    @pytest.mark.parametrize("site, expected_probability", [(4, 0.8), (6, 0.2), (2, None), (1, None)])
     def test_get_peptide_site_probability(self, site, expected_probability):
         modified_peptide = msreport.peptidoform.Peptide(
             "PE[mod1]PT[mod2]ID[mod2]ESR",
@@ -62,9 +60,7 @@ class TestPeptide:
         probability = modified_peptide.get_peptide_site_probability(2)
         assert probability is None
 
-    @pytest.mark.parametrize(
-        "site, expected_probability", [(13, 0.8), (15, 0.2), (2, None)]
-    )
+    @pytest.mark.parametrize("site, expected_probability", [(13, 0.8), (15, 0.2), (2, None)])
     def test_get_protein_site_probability(self, site, expected_probability):
         modified_peptide = msreport.peptidoform.Peptide(
             "PE[mod1]PT[mod2]ID[mod2]ESR",
@@ -130,9 +126,7 @@ class TestParseModifiedSequence:
         ],
     )
     def test_correct_sequence_extracted(self, modified_sequence, expected_plain_sequence):  # fmt: skip
-        plain_sequence, _ = msreport.peptidoform.parse_modified_sequence(
-            modified_sequence, "(", ")"
-        )
+        plain_sequence, _ = msreport.peptidoform.parse_modified_sequence(modified_sequence, "(", ")")
         assert plain_sequence == expected_plain_sequence
 
 
@@ -167,9 +161,7 @@ class TestMakeLocalizationString:
         modification_localization_probabilities = {"15.9949": {11: 1.000}}
         expected_string = "15.9949@11:1.000"
 
-        localization_string = msreport.peptidoform.make_localization_string(
-            modification_localization_probabilities
-        )
+        localization_string = msreport.peptidoform.make_localization_string(modification_localization_probabilities)
         assert localization_string == expected_string
 
     def test_with_multiple_modifications(self):
@@ -179,43 +171,33 @@ class TestMakeLocalizationString:
         }
         expected_string = "15.9949@11:1.000;79.9663@3:0.080,4:0.219,5:0.840,13:0.860"
 
-        localization_string = msreport.peptidoform.make_localization_string(
-            modification_localization_probabilities
-        )
+        localization_string = msreport.peptidoform.make_localization_string(modification_localization_probabilities)
         assert localization_string == expected_string
 
     def test_with_no_probabilities_in_input_dictionary(self):
         modification_localization_probabilities = {}
         expected_string = ""
 
-        localization_string = msreport.peptidoform.make_localization_string(
-            modification_localization_probabilities
-        )
+        localization_string = msreport.peptidoform.make_localization_string(modification_localization_probabilities)
         assert localization_string == expected_string
 
 
 class TestReadLocalizationString:
     def test_with_multiple_modifications(self):
-        localization_string = (
-            "15.9949@11:1.000;79.9663@3:0.080,4:0.219,5:0.840,13:0.860"
-        )
+        localization_string = "15.9949@11:1.000;79.9663@3:0.080,4:0.219,5:0.840,13:0.860"
         expected_localization = {
             "15.9949": {11: 1.000},
             "79.9663": {3: 0.080, 4: 0.219, 5: 0.840, 13: 0.860},
         }
 
-        localization = msreport.peptidoform.read_localization_string(
-            localization_string
-        )
+        localization = msreport.peptidoform.read_localization_string(localization_string)
         assert localization == expected_localization
 
     def test_with_empty_localization_string(self):
         localization_string = ""
         expected_localization = {}
 
-        localization = msreport.peptidoform.read_localization_string(
-            localization_string
-        )
+        localization = msreport.peptidoform.read_localization_string(localization_string)
         assert localization == expected_localization
 
 

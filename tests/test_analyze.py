@@ -100,13 +100,9 @@ class TestValidateProteins:
         data_columns = self.qtable.data.columns.to_list()
         assert "Valid" in data_columns
 
-    @pytest.mark.parametrize(
-        "min_peptides, expected_valid", [(0, 3), (1, 3), (2, 2), (3, 0)]
-    )
+    @pytest.mark.parametrize("min_peptides, expected_valid", [(0, 3), (1, 3), (2, 2), (3, 0)])
     def test_validate_with_min_peptides(self, min_peptides, expected_valid):
-        msreport.analyze.validate_proteins(
-            self.qtable, remove_contaminants=False, min_peptides=min_peptides
-        )
+        msreport.analyze.validate_proteins(self.qtable, remove_contaminants=False, min_peptides=min_peptides)
         assert expected_valid == self.qtable.data["Valid"].sum()
 
 
@@ -173,25 +169,19 @@ class TestApplyCategoryTransformer:
         self.transformer = MockCategoryTransformer()
 
     def test_applies_transformation_to_all_samples(self, example_qtable):
-        msreport.analyze.apply_category_transformer(
-            example_qtable, self.transformer, "Expression", False, False
-        )
+        msreport.analyze.apply_category_transformer(example_qtable, self.transformer, "Expression", False, False)
         table = example_qtable.make_expression_table()
         assert (table == -1).all().all()
 
     def test_category_column_is_preserved(self, example_qtable):
-        msreport.analyze.apply_category_transformer(
-            example_qtable, self.transformer, "Expression", False, False
-        )
+        msreport.analyze.apply_category_transformer(example_qtable, self.transformer, "Expression", False, False)
         assert "Representative protein" in example_qtable.data.columns
 
     def test_new_tag_creates_new_columns(self, example_qtable):
         msreport.analyze.apply_category_transformer(
             example_qtable, self.transformer, "Expression", False, False, "Transformed"
         )
-        new_table = example_qtable.make_sample_table(
-            "Transformed", samples_as_columns=True
-        )
+        new_table = example_qtable.make_sample_table("Transformed", samples_as_columns=True)
         assert (new_table == -1).all().all()
         assert new_table.columns.tolist() == example_qtable.get_samples()
 
@@ -230,37 +220,27 @@ class TestNormalizeExpression:
 
         expr_before = example_qtable.make_expression_table()
 
-        msreport.analyze.normalize_expression(
-            example_qtable, normalizer, exclude_invalid=False
-        )
+        msreport.analyze.normalize_expression(example_qtable, normalizer, exclude_invalid=False)
         expr_after = example_qtable.make_expression_table()
         np.testing.assert_array_equal(expr_after, expr_before + shift)
 
-    def test_correct_fitting_with_not_fitted_normalizer_and_exclude_invalid_false(
-        self, example_qtable
-    ):
+    def test_correct_fitting_with_not_fitted_normalizer_and_exclude_invalid_false(self, example_qtable):
         invalid_mask = example_qtable.data["Representative protein"] == "C"
         example_qtable.data.loc[invalid_mask, "Valid"] = False
 
         expr_table = example_qtable.make_expression_table()
         normalizer = MockNormalizer()
-        msreport.analyze.normalize_expression(
-            example_qtable, normalizer, exclude_invalid=False
-        )
+        msreport.analyze.normalize_expression(example_qtable, normalizer, exclude_invalid=False)
 
         assert normalizer.shift == np.nanmean(expr_table)
 
-    def test_correct_fitting_with_not_fitted_normalizer_and_exclude_invalid_True(
-        self, example_qtable
-    ):
+    def test_correct_fitting_with_not_fitted_normalizer_and_exclude_invalid_True(self, example_qtable):
         invalid_mask = example_qtable.data["Representative protein"] == "C"
         example_qtable.data.loc[invalid_mask, "Valid"] = False
 
         expr_table = example_qtable.make_expression_table()
         normalizer = MockNormalizer()
-        msreport.analyze.normalize_expression(
-            example_qtable, normalizer, exclude_invalid=True
-        )
+        msreport.analyze.normalize_expression(example_qtable, normalizer, exclude_invalid=True)
 
         assert normalizer.shift == np.nanmean(expr_table[example_qtable["Valid"]])
 
@@ -274,9 +254,7 @@ class TestImputeMissingValues:
         invalid_mask = example_qtable.data["Representative protein"] == "C"
         example_qtable.data.loc[invalid_mask, "Valid"] = False
 
-        msreport.analyze.impute_missing_values(
-            example_qtable, self.imputer, exclude_invalid=False
-        )
+        msreport.analyze.impute_missing_values(example_qtable, self.imputer, exclude_invalid=False)
 
         expr_table = example_qtable.make_expression_table()
         number_missing_values = expr_table.isna().sum().sum()
@@ -286,9 +264,7 @@ class TestImputeMissingValues:
         invalid_mask = example_qtable.data["Representative protein"] == "C"
         example_qtable.data.loc[invalid_mask, "Valid"] = False
 
-        msreport.analyze.impute_missing_values(
-            example_qtable, self.imputer, exclude_invalid=False
-        )
+        msreport.analyze.impute_missing_values(example_qtable, self.imputer, exclude_invalid=False)
         expr_table = example_qtable.make_expression_table(exclude_invalid=True)
 
         number_missing_values = expr_table.isna().sum().sum()
@@ -299,14 +275,10 @@ class TestImputeMissingValues:
         example_qtable.data.loc[invalid_mask, "Valid"] = False
 
         table_before = example_qtable.make_expression_table(features=["Valid"])
-        number_missing_values_of_invalid_before_imputation = (
-            table_before[invalid_mask].isna().sum().sum()
-        )
+        number_missing_values_of_invalid_before_imputation = table_before[invalid_mask].isna().sum().sum()
         assert number_missing_values_of_invalid_before_imputation > 0
 
-        msreport.analyze.impute_missing_values(
-            example_qtable, self.imputer, exclude_invalid=True
-        )
+        msreport.analyze.impute_missing_values(example_qtable, self.imputer, exclude_invalid=True)
         table_after = example_qtable.make_expression_table(features=["Valid"])
 
         expr_cols = table_before.columns.drop("Valid")
@@ -321,9 +293,7 @@ def test_calculate_experiment_means(example_data, example_qtable):
     experiments = example_qtable.get_experiments()
     qtable_columns = example_qtable.data.columns.to_list()
     assert all(f"Expression {e}" in qtable_columns for e in experiments)
-    assert all(
-        f"Expression {e}" in example_qtable._expression_features for e in experiments
-    )
+    assert all(f"Expression {e}" in example_qtable._expression_features for e in experiments)
     assert np.allclose(
         example_qtable.data["Expression Experiment_B"],
         example_data["data"]["Mean Experiment_B"],
@@ -334,9 +304,7 @@ def test_calculate_experiment_means(example_data, example_qtable):
 class TestCalculateMultiGroupComparison:
     def test_with_one_group(self, example_data, example_qtable):
         experiment_pairs = [("Experiment_A", "Experiment_B")]
-        msreport.analyze.calculate_multi_group_comparison(
-            example_qtable, experiment_pairs, exclude_invalid=False
-        )
+        msreport.analyze.calculate_multi_group_comparison(example_qtable, experiment_pairs, exclude_invalid=False)
 
         exp1, exp2 = experiment_pairs[0]
         qtable_columns = example_qtable.data.columns.to_list()

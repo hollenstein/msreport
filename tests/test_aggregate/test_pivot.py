@@ -112,9 +112,7 @@ class TestJoinUnique:
 
     def test_column_values_as_expected_with_multi_index(self, example_data):
         long_table = example_data["complex_table"]
-        output_table = PIVOT.join_unique(
-            long_table, index=["ID_1", "ID_2"], values="Annotation"
-        )
+        output_table = PIVOT.join_unique(long_table, index=["ID_1", "ID_2"], values="Annotation")
         expected_table = pd.DataFrame(
             data={
                 "ID_1": ["A", "A", "B"],

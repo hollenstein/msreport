@@ -57,9 +57,7 @@ def test_extract_sample_names():
     ],
 )
 def test_rearrange_column_tag(tag, prefixed, columns, rearranged_columns):
-    df = msreport.reader._rearrange_column_tag(
-        pd.DataFrame(columns=columns), tag, prefixed
-    )
+    df = msreport.reader._rearrange_column_tag(pd.DataFrame(columns=columns), tag, prefixed)
     assert df.columns.tolist() == rearranged_columns
 
 
@@ -103,14 +101,10 @@ class TestSortLeadingProteins:
     def observed_protein_order_after_sorting(self, sorted_table) -> list[list[int]]:
         """Returns the observed leading protein sorting order in sorted_table."""
         observed_orders = []
-        for entry_before, entry_after in zip(
-            self.input_table["Leading proteins"], sorted_table["Leading proteins"]
-        ):
+        for entry_before, entry_after in zip(self.input_table["Leading proteins"], sorted_table["Leading proteins"]):
             proteins_before = entry_before.split(";")
             proteins_after = entry_after.split(";")
-            observed_orders.append(
-                [proteins_before.index(protein) for protein in proteins_after]
-            )
+            observed_orders.append([proteins_before.index(protein) for protein in proteins_after])
         return observed_orders
 
     def test_alhpanumeric_sorting(self):
@@ -217,9 +211,7 @@ def test_process_protein_entries():
         ],
     }
 
-    table = msreport.reader._process_protein_entries(
-        leading_protein_entries, contaminant_tag
-    )
+    table = msreport.reader._process_protein_entries(leading_protein_entries, contaminant_tag)
     for column, expected_values in expected.items():
         assert table[column].tolist() == expected_values
 
@@ -262,9 +254,7 @@ class TestAddProteinSiteIdentifiers:
 
         assert self.table["Protein site identifier"].tolist() == expected_identifiers
 
-    def test_fall_back_to_protein_accesssion_if_protein_name_missing(
-        self, example_protein_db
-    ):
+    def test_fall_back_to_protein_accesssion_if_protein_name_missing(self, example_protein_db):
         self.table["Gene name"] = ""
         msreport.reader.add_protein_site_identifiers(
             self.table, example_protein_db, site_column="Site", protein_name_column="Gene name"
@@ -276,41 +266,29 @@ class TestAddProteinSiteIdentifiers:
 
 class TestAddSequenceCoverage:
     def test_calculate_correct_coverage(self):
-        peptide_table = pd.DataFrame(
-            {"Start position": [1, 1], "End position": [10, 10], "ID": ["A", "B"]}
-        )
+        peptide_table = pd.DataFrame({"Start position": [1, 1], "End position": [10, 10], "ID": ["A", "B"]})
         protein_table = pd.DataFrame({"ID": ["A", "B"], "Protein length": [10, 20]})
         expected_coverage = np.array([100, 50])
 
-        msreport.reader.add_sequence_coverage(
-            protein_table, peptide_table, id_column="ID"
-        )
+        msreport.reader.add_sequence_coverage(protein_table, peptide_table, id_column="ID")
         observed_coverage = protein_table["Sequence coverage"].to_numpy()
         assert np.array_equal(observed_coverage, expected_coverage, equal_nan=True)
 
     def test_absent_peptide_entries_returns_nan_coverage(self):
-        peptide_table = pd.DataFrame(
-            {"Start position": [1], "End position": [10], "ID": ["A"]}
-        )
+        peptide_table = pd.DataFrame({"Start position": [1], "End position": [10], "ID": ["A"]})
         protein_table = pd.DataFrame({"ID": ["A", "B"], "Protein length": [10, 20]})
         expected_coverage = np.array([100, np.nan])
 
-        msreport.reader.add_sequence_coverage(
-            protein_table, peptide_table, id_column="ID"
-        )
+        msreport.reader.add_sequence_coverage(protein_table, peptide_table, id_column="ID")
         observed_coverage = protein_table["Sequence coverage"].to_numpy()
         assert np.array_equal(observed_coverage, expected_coverage, equal_nan=True)
 
     def test_negative_protein_length_returns_nan_coverage(self):
-        peptide_table = pd.DataFrame(
-            {"Start position": [1], "End position": [10], "ID": ["A"]}
-        )
+        peptide_table = pd.DataFrame({"Start position": [1], "End position": [10], "ID": ["A"]})
         protein_table = pd.DataFrame({"ID": ["A"], "Protein length": [-1]})
         expected_coverage = np.array([np.nan])
 
-        msreport.reader.add_sequence_coverage(
-            protein_table, peptide_table, id_column="ID"
-        )
+        msreport.reader.add_sequence_coverage(protein_table, peptide_table, id_column="ID")
         observed_coverage = protein_table["Sequence coverage"].to_numpy()
         assert np.array_equal(observed_coverage, expected_coverage, equal_nan=True)
 
@@ -353,9 +331,7 @@ class TestAddIbaqIntensities:
             ([150, 150], True),
         ],
     )
-    def test_correct_calculation_of_ibaq_intensities(
-        self, expected_ibaq, normalize_intensity
-    ):
+    def test_correct_calculation_of_ibaq_intensities(self, expected_ibaq, normalize_intensity):
         msreport.reader.add_ibaq_intensities(
             self.table,
             normalize=normalize_intensity,
@@ -372,9 +348,7 @@ class TestAddIbaqIntensities:
             ([150, 150, np.nan, np.nan], True),
         ],
     )
-    def test_calculation_with_invalid_ibaq_peptides(
-        self, expected_ibaq, normalize_intensity
-    ):
+    def test_calculation_with_invalid_ibaq_peptides(self, expected_ibaq, normalize_intensity):
         table = pd.DataFrame(
             {
                 "ibaq_petides": [2, 4, 0, -1],
@@ -512,9 +486,7 @@ class TestAddProteinAnnotation:
     def test_proteins_not_in_db_warning(self, example_protein_db):
         with pytest.warns(msreport.errors.ProteinsNotInFastaWarning):
             protein_table = pd.DataFrame({"Representative protein": ["Missing"]})
-            msreport.reader.add_protein_annotation(
-                protein_table, example_protein_db, fasta_header=True
-            )
+            msreport.reader.add_protein_annotation(protein_table, example_protein_db, fasta_header=True)
 
 
 class TestAddLeadingProteinsAnnotation:
@@ -527,9 +499,7 @@ class TestAddLeadingProteinsAnnotation:
             "Leading proteins fasta header",
             "Leading proteins iBAQ peptides",
         ]
-        protein_table = pd.DataFrame(
-            {"Representative protein": ["P60709"], "Leading proteins": ["P60709"]}
-        )
+        protein_table = pd.DataFrame({"Representative protein": ["P60709"], "Leading proteins": ["P60709"]})
         msreport.reader.add_leading_proteins_annotation(
             protein_table,
             example_protein_db,
@@ -552,6 +522,4 @@ class TestAddLeadingProteinsAnnotation:
                     "Leading proteins": ["P60709;Missing"],
                 }
             )
-            msreport.reader.add_leading_proteins_annotation(
-                protein_table, example_protein_db, fasta_header=True
-            )
+            msreport.reader.add_leading_proteins_annotation(protein_table, example_protein_db, fasta_header=True)

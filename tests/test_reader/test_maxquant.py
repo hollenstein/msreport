@@ -26,9 +26,7 @@ class TestMaxQuantReader:
 
     def test_drop_idbysite(self):
         table = self.reader._read_file("proteins")
-        ids_by_site = table["Majority protein IDs"][
-            table["Only identified by site"] == "+"
-        ]
+        ids_by_site = table["Majority protein IDs"][table["Only identified by site"] == "+"]
 
         table = self.reader._drop_idbysite(table)
         assert not ids_by_site.isin(table["Majority protein IDs"]).any()
@@ -94,9 +92,7 @@ class TestMaxQuantReader:
 
 class TestExtractMaxquantLocalizationProbabilities:
     def test_extract_normal_entry(self):
-        localization = msreport.reader.extract_maxquant_localization_probabilities(
-            "IRT(0.989)AMNS(0.011)IER"
-        )
+        localization = msreport.reader.extract_maxquant_localization_probabilities("IRT(0.989)AMNS(0.011)IER")
         expected = {3: 0.989, 7: 0.011}
         assert localization == expected
 

@@ -61,10 +61,7 @@ class TestFragPipeReader:
         table = test_reader._add_protein_entries(table)
         assert table["Leading proteins"].tolist() == leading_proteins
         assert table["Representative protein"].tolist() == representative_protein
-        assert (
-            table["Protein reported by software"].tolist()
-            == protein_reported_by_software
-        )
+        assert table["Protein reported by software"].tolist() == protein_reported_by_software
 
     def test_collect_mapped_proteins(self):
         reader = msreport.reader.FragPipeReader("")
@@ -316,9 +313,7 @@ def test_add_modification_localization_string_to_psm_evidence(test_reader):
         "15.9949@1:1.000",
         "",
     ]
-    updated_table = test_reader._add_modification_localization_string_to_psm_evidence(
-        psm_table
-    )
+    updated_table = test_reader._add_modification_localization_string_to_psm_evidence(psm_table)
     assert updated_table["Modification localization string"].tolist() == expected_localization_strings  # fmt: skip
 
 
@@ -363,9 +358,7 @@ class TestExtractFragpipeLocalizationProbabilities:
         ("", "AAAAAAAC", []),
     ],
 )
-def test_extract_fragpipe_assigned_modifications(
-    modifications_entry, sequence, expected_modifications
-):
+def test_extract_fragpipe_assigned_modifications(modifications_entry, sequence, expected_modifications):
     extracted_modifications = msreport.reader._extract_fragpipe_assigned_modifications(
         modifications_entry, sequence
     )  # fmt: skip

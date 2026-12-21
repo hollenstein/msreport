@@ -60,9 +60,7 @@ class TestKeepRowsByPartialMatch:
         )
         matching_values = ["A"]
         matching_column = "Col2"
-        filtered = msreport.helper.keep_rows_by_partial_match(
-            table, matching_column, matching_values
-        )
+        filtered = msreport.helper.keep_rows_by_partial_match(table, matching_column, matching_values)
         assert filtered["Col2"].tolist() == ["A", "CA"]
 
     def test_entries_partially_matched_to_multiple_values_are_kept(self):
@@ -74,9 +72,7 @@ class TestKeepRowsByPartialMatch:
         )
         matching_values = ["B", "C"]
         matching_column = "Col2"
-        filtered = msreport.helper.keep_rows_by_partial_match(
-            table, matching_column, matching_values
-        )
+        filtered = msreport.helper.keep_rows_by_partial_match(table, matching_column, matching_values)
         assert filtered["Col2"].tolist() == ["B", "CA"]
 
 
@@ -90,9 +86,7 @@ class TestRemoveRowsByPartialMatch:
         )
         matching_values = ["A"]
         matching_column = "Col2"
-        filtered = msreport.helper.remove_rows_by_partial_match(
-            table, matching_column, matching_values
-        )
+        filtered = msreport.helper.remove_rows_by_partial_match(table, matching_column, matching_values)
         assert filtered["Col2"].tolist() == ["B"]
 
     def test_entries_partially_matched_to_multiple_values_are_removed(self):
@@ -104,9 +98,7 @@ class TestRemoveRowsByPartialMatch:
         )
         matching_values = ["B", "C"]
         matching_column = "Col2"
-        filtered = msreport.helper.remove_rows_by_partial_match(
-            table, matching_column, matching_values
-        )
+        filtered = msreport.helper.remove_rows_by_partial_match(table, matching_column, matching_values)
         assert filtered["Col2"].tolist() == ["A"]
 
 
@@ -116,9 +108,7 @@ class TestJoinTables:
             pd.DataFrame({"Column 1": [1, 2, 3]}, index=["A", "B", "C"]),
             pd.DataFrame({"Column 2": [6, 5, 4]}, index=["C", "B", "A"]),
         ]
-        expected = pd.DataFrame(
-            {"Column 1": [1, 2, 3], "Column 2": [4, 5, 6]}, index=["A", "B", "C"]
-        )
+        expected = pd.DataFrame({"Column 1": [1, 2, 3], "Column 2": [4, 5, 6]}, index=["A", "B", "C"])
         joined = msreport.helper.join_tables(tables, reset_index=False)
         assert joined.equals(expected)
 
@@ -217,9 +207,7 @@ class TestJoinTables:
             pd.DataFrame({"Column 1": [1, 2, 3]}, index=["A", "B", "C"]),
             pd.DataFrame({"Column 2": [6, 5, 4]}, index=["C", "B", "A"]),
         ]
-        expected = pd.DataFrame(
-            {"index": ["A", "B", "C"], "Column 1": [1, 2, 3], "Column 2": [4, 5, 6]}
-        )
+        expected = pd.DataFrame({"index": ["A", "B", "C"], "Column 1": [1, 2, 3], "Column 2": [4, 5, 6]})
         joined = msreport.helper.join_tables(tables, reset_index=True)
         assert joined.equals(expected)
 
@@ -527,9 +515,7 @@ def test_calculate_tryptic_ibaq_peptides():
     min_len = 7
     max_len = 30
     protein_sequence = "".join(peptides)
-    expected_ibaq_peptides = sum(
-        [len(p) >= min_len and len(p) <= max_len for p in peptides]
-    )
+    expected_ibaq_peptides = sum([len(p) >= min_len and len(p) <= max_len for p in peptides])
     ibaq_peptides = msreport.helper.calculate_tryptic_ibaq_peptides(protein_sequence)
     assert ibaq_peptides == expected_ibaq_peptides
 
@@ -563,10 +549,6 @@ def test_make_coverage_mask(length, expected_coverage, peptide_positions):
         (15, round(7 / 15 * 100, 10), 10, [(1, 7)]),
     ],
 )
-def test_calculate_sequence_coverage(
-    length, expected_coverage, ndigits, peptide_positions
-):
-    calculated_coverage = msreport.helper.calculate_sequence_coverage(
-        length, peptide_positions, ndigits=ndigits
-    )
+def test_calculate_sequence_coverage(length, expected_coverage, ndigits, peptide_positions):
+    calculated_coverage = msreport.helper.calculate_sequence_coverage(length, peptide_positions, ndigits=ndigits)
     assert calculated_coverage == expected_coverage

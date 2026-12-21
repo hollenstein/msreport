@@ -278,9 +278,7 @@ class TestQtableResetExpression:
 
         self.qtable._reset_expression()
         data_columns = self.qtable.data.columns
-        all_expression_columns_absent_in_data = not any(
-            c in data_columns for c in example_data["expression_columns"]
-        )
+        all_expression_columns_absent_in_data = not any(c in data_columns for c in example_data["expression_columns"])
         assert all_expression_columns_absent_in_data
 
     def test_reset_of_expression_features(self, example_data):
@@ -303,15 +301,10 @@ class TestQtableSetExpression:
         self.qtable._set_expression(example_data["intensity_cols_to_samples"])
 
         assert self.qtable._expression_columns == example_data["expression_columns"]
-        assert (
-            self.qtable._expression_sample_mapping
-            == example_data["expr_cols_to_samples"]
-        )
+        assert self.qtable._expression_sample_mapping == example_data["expr_cols_to_samples"]
 
     def test_with_zerotonan_false(self, example_data):
-        self.qtable._set_expression(
-            example_data["intensity_cols_to_samples"], zerotonan=False
-        )
+        self.qtable._set_expression(example_data["intensity_cols_to_samples"], zerotonan=False)
 
         expr_table = self.qtable.data[example_data["expression_columns"]]
         num_zero = (expr_table == 0).sum().sum()
@@ -320,9 +313,7 @@ class TestQtableSetExpression:
         assert num_nan == 4
 
     def test_with_zerotonan_true(self, example_data):
-        self.qtable._set_expression(
-            example_data["intensity_cols_to_samples"], zerotonan=True
-        )
+        self.qtable._set_expression(example_data["intensity_cols_to_samples"], zerotonan=True)
 
         expr_table = self.qtable.data[example_data["expression_columns"]]
         num_zero = (expr_table == 0).sum().sum()
@@ -331,16 +322,12 @@ class TestQtableSetExpression:
         assert num_nan == 5
 
     def test_with_log2_true(self, example_data):
-        self.qtable._set_expression(
-            example_data["intensity_cols_to_samples"], log2=True
-        )
+        self.qtable._set_expression(example_data["intensity_cols_to_samples"], log2=True)
 
         expr_table = self.qtable.data[example_data["expression_columns"]]
         expected = example_data["data"][example_data["intensity_columns"]]
         expected = np.log2(expected.replace({0: np.nan}))
-        assert np.array_equal(
-            expr_table.to_numpy(), expected.to_numpy(), equal_nan=True
-        )
+        assert np.array_equal(expr_table.to_numpy(), expected.to_numpy(), equal_nan=True)
 
     def test_error_raised_when_column_mapping_empty(self, example_data):
         column_mapping = {}
@@ -375,15 +362,10 @@ class TestQtableSetExpressionByTag:
         self.qtable.set_expression_by_tag(example_data["expression_tag"])
 
         assert self.qtable._expression_columns == example_data["expression_columns"]
-        assert (
-            self.qtable._expression_sample_mapping
-            == example_data["expr_cols_to_samples"]
-        )
+        assert self.qtable._expression_sample_mapping == example_data["expr_cols_to_samples"]
 
     def test_with_zerotonan(self, example_data):
-        self.qtable.set_expression_by_tag(
-            example_data["expression_tag"], zerotonan=True
-        )
+        self.qtable.set_expression_by_tag(example_data["expression_tag"], zerotonan=True)
 
         expr_table = self.qtable.data[example_data["expression_columns"]]
         num_zero = (expr_table == 0).sum().sum()
@@ -395,9 +377,7 @@ class TestQtableSetExpressionByTag:
         expr_table = self.qtable.data[example_data["expression_columns"]]
         expected = example_data["data"][example_data["intensity_columns"]]
         expected = np.log2(expected.replace({0: np.nan}))
-        assert np.array_equal(
-            expr_table.to_numpy(), expected.to_numpy(), equal_nan=True
-        )
+        assert np.array_equal(expr_table.to_numpy(), expected.to_numpy(), equal_nan=True)
 
 
 class TestQtableSetExpressionByColumn:
@@ -408,31 +388,22 @@ class TestQtableSetExpressionByColumn:
     def test_set_expression_by_column(self, example_data):
         self.qtable.set_expression_by_column(example_data["intensity_cols_to_samples"])
         assert self.qtable._expression_columns == example_data["expression_columns"]
-        assert (
-            self.qtable._expression_sample_mapping
-            == example_data["expr_cols_to_samples"]
-        )
+        assert self.qtable._expression_sample_mapping == example_data["expr_cols_to_samples"]
 
     def test_with_zerotonan(self, example_data):
-        self.qtable.set_expression_by_column(
-            example_data["intensity_cols_to_samples"], zerotonan=True
-        )
+        self.qtable.set_expression_by_column(example_data["intensity_cols_to_samples"], zerotonan=True)
 
         expr_table = self.qtable.data[example_data["expression_columns"]]
         num_zero = (expr_table == 0).sum().sum()
         assert num_zero == 0
 
     def test_with_log2(self, example_data):
-        self.qtable.set_expression_by_column(
-            example_data["intensity_cols_to_samples"], log2=True
-        )
+        self.qtable.set_expression_by_column(example_data["intensity_cols_to_samples"], log2=True)
 
         expr_table = self.qtable.data[example_data["expression_columns"]]
         expected = example_data["data"][example_data["intensity_columns"]]
         expected = np.log2(expected.replace({0: np.nan}))
-        assert np.array_equal(
-            expr_table.to_numpy(), expected.to_numpy(), equal_nan=True
-        )
+        assert np.array_equal(expr_table.to_numpy(), expected.to_numpy(), equal_nan=True)
 
 
 class TestQtableAddExpressionFeature:
@@ -489,9 +460,7 @@ class TestQtableMakeSampleTable:
         tag = example_data["expression_tag"]
 
         expr_table = self.qtable.make_sample_table(tag)
-        assert np.array_equal(
-            expr_table.to_numpy(), expected.to_numpy(), equal_nan=True
-        )
+        assert np.array_equal(expr_table.to_numpy(), expected.to_numpy(), equal_nan=True)
 
     def test_with_samples_as_columns(self, example_data):
         sample_names = example_data["design"]["Sample"].tolist()
@@ -512,9 +481,7 @@ class TestQtableMakeExpressionTable:
 
         # Test for correct values in dataframe
         expr_table = self.qtable.make_expression_table()
-        assert np.array_equal(
-            expr_table.to_numpy(), expected.to_numpy(), equal_nan=True
-        )
+        assert np.array_equal(expr_table.to_numpy(), expected.to_numpy(), equal_nan=True)
 
     def test_with_samples_as_columns(self, example_data):
         expr_table = self.qtable.make_expression_table(samples_as_columns=True)
@@ -529,9 +496,7 @@ class TestQtableMakeExpressionTable:
         assert example_data["data"]["id"].equals(expr_table["id"])
 
     def test_with_all_arguments(self, example_data):
-        expr_table_by_qtable = self.qtable.make_expression_table(
-            features=["id"], samples_as_columns=True
-        )
+        expr_table_by_qtable = self.qtable.make_expression_table(features=["id"], samples_as_columns=True)
         assert isinstance(expr_table_by_qtable, pd.DataFrame)
 
 
