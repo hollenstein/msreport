@@ -2,18 +2,18 @@
 
 ## [Unreleased]
 
-### Added
-
 ### Changed
 - (!) `import_protein_database` now defaults to the `'uniprot_like'` header parser, matching `profasta` 0.2.0. The `'uniprot'` parser is now strict and rejects headers without `OS=` or with unknown, repeated, or invalid tags, so explicit `header_parser='uniprot'` calls can fail on headers that previously worked. Protein and gene names parsed with the default parser can also differ for non-standard headers. Malformed FASTA files rejected by `profasta` 0.2.0 (text before the first `>` other than `;` comments, or files that contain text but no FASTA entries) now raise `ValueError`.
 - `import_protein_database` now accepts `os.PathLike[str]` paths and `profasta` parser classes or instances for `header_parser`.
 - The placement of labels in `plot.sample_pca`, `plot.volcano_ma` and `plot.expression_comparison` can differ from previous versions, because of the switch to adjustText 1.x.
 
 ### Fixed
+- Fix `export.to_amica` writing files that Amica rejects as an invalid format when sample or experiment names contain dashes. Dashes in the sample names, group names and column names of the exported files are now replaced with underscores.
 - Mismatched inputs now raise a `ValueError` instead of being cut off: `analyze.apply_transformer` and `analyze.apply_category_transformer` when a sample has no column for the specified tag, and `helper.rename_mq_reporter_channels` when the number of channel names is wrong (previously an `AssertionError`).
 - `impute.FixedValueImputer` now raises a `ValueError` that names the allowed values when it is created with an unknown `strategy` (previously an `UnboundLocalError` in `fit`).
 - `peptidoform.Peptide`, `peptidoform.parse_modified_sequence` and `helper.extract_modifications` now raise a `ValueError` for a modified sequence with a closing symbol that has no matching opening symbol, for example `PEP]T[mod]IDE`. Previously, modifications were silently lost. The readers and the functions that extract localization probabilities also raise this error, because they use these functions.
 - Fix `export.write_html_coverage_map` failing with an `UnboundLocalError` for a covered protein sequence with only one amino acid.
+- `from msreport.helper import *` now imports all public helper functions; several were missing, for example `join_tables` and `mode`.
 
 ### Dependencies
 - (!) Dropped Python 3.11 support, now requires Python 3.12 or higher.
@@ -21,6 +21,13 @@
 - Raised the minimum required version of profasta to 0.2.0.
 - (!) Raised the minimum required version of adjustText to 1.3.0; versions below 1.0 are no longer supported.
 - Removed the dependency on typing_extensions.
+
+### Internal
+- Move the package to the `src` layout and migrate the build backend from hatchling to uv_build.
+- Replace the `dev`, `test` and `docs` extras with pinned `dev` and `docs` dependency groups, and update the uv lock file to current versions.
+- Adopt a shared configuration for ruff, pytest and coverage, and add type checking with pyrefly.
+- Replace the GitHub test workflow with a CI workflow that tests the built wheel on Linux, Windows and macOS and with the lowest supported dependency versions.
+- Add a GitHub release workflow that publishes to PyPI and creates the GitHub release when a version tag is pushed.
 
 ## [0.0.34] - 2026-02-05
 
