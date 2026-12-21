@@ -22,7 +22,7 @@ import pathlib
 import re
 from collections import UserDict
 from contextlib import contextmanager
-from typing import Any, Optional
+from typing import Any
 
 import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
@@ -41,7 +41,7 @@ class ColorWheelDict(UserDict):
     for a regular dictionary.
     """
 
-    def __init__(self, colors: Optional[list[str]] = None):
+    def __init__(self, colors: list[str] | None = None):
         """Initializes a ColorWheelDict.
 
         Args:
@@ -225,7 +225,8 @@ def _modify_lightness_rgb(
 
     Parameters:
         rgb_color: A tuple of RGB values in the range [0, 1]
-        lightness_scale_factor: Factor to scale the lightness by (values > 1 lighten, < 1 darken)
+        lightness_scale_factor: Factor to scale the lightness by (values > 1 lighten,
+            < 1 darken)
 
     Returns:
         A tuple of RGB values with adjusted lightness
@@ -240,7 +241,8 @@ def _modify_lightness_hex(hex_color: str, lightness_scale_factor: float) -> str:
 
     Parameters:
         hex_color: A hex color string (e.g., "#80b1d3").
-        lightness_scale_factor: Factor to scale the lightness by (values > 1 lighten, < 1 darken).
+        lightness_scale_factor: Factor to scale the lightness by (values > 1 lighten,
+            < 1 darken).
 
     Returns:
         A hex color string with adjusted lightness.

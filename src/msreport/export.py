@@ -10,7 +10,8 @@ import os
 import pathlib
 import warnings
 from collections import defaultdict as ddict
-from typing import Iterable, Optional, Protocol, Sequence
+from collections.abc import Iterable, Sequence
+from typing import Protocol
 
 import numpy as np
 import pandas as pd
@@ -177,9 +178,9 @@ def write_html_coverage_map(
     protein_id: str,
     peptide_table: pd.DataFrame,
     protein_db: ProteinDatabase,
-    displayed_name: Optional[str] = None,
+    displayed_name: str | None = None,
     coverage_color: str = "#E73C40",
-    highlight_positions: Optional[Iterable[int]] = None,
+    highlight_positions: Iterable[int] | None = None,
     highlight_color: str = "#1E90FF",
     column_length: int = 10,
     row_length: int = 50,
@@ -409,7 +410,7 @@ def _generate_html_sequence_map(
     sequence: str,
     covered_regions: Iterable[Iterable[int]],
     coverage_color: str,
-    highlights: Optional[dict[int, str]] = None,
+    highlights: dict[int, str] | None = None,
     column_length: int = 10,
     row_length: int = 50,
 ) -> str:

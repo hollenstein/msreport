@@ -8,7 +8,7 @@ summarized. These functions often leverage low-level condenser operations define
 well as general counting, joining, and summing of columns.
 """
 
-from typing import Callable, Iterable, Optional
+from collections.abc import Callable, Iterable
 
 import numpy as np
 import pandas as pd
@@ -120,7 +120,7 @@ def sum_columns(
     group_by: str,
     samples: Iterable[str],
     input_tag: str,
-    output_tag: Optional[str] = None,
+    output_tag: str | None = None,
     is_sorted: bool = False,
 ) -> pd.DataFrame:
     """Aggregates column(s) by summing up values for each unique group.
@@ -171,7 +171,7 @@ def sum_columns_maxlfq(
     group_by: str,
     samples: Iterable[str],
     input_tag: str,
-    output_tag: Optional[str] = None,
+    output_tag: str | None = None,
     is_sorted: bool = False,
 ) -> pd.DataFrame:
     """Aggregates column(s) by applying the MaxLFQ summation approach to unique group.

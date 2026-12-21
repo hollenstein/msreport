@@ -7,7 +7,7 @@ transformation returns a new copy of the table with the imputed values, leaving 
 original table unchanged.
 """
 
-from typing import Any, Optional, Self
+from typing import Any, Self
 
 import numpy as np
 import pandas as pd
@@ -100,7 +100,7 @@ class FixedValueImputer:
 class GaussianImputer:
     """Imputer for completing missing values by drawing from a gaussian distribution."""
 
-    def __init__(self, mu: float, sigma: float, seed: Optional[int] = None):
+    def __init__(self, mu: float, sigma: float, seed: int | None = None):
         """Initializes the GaussianImputer.
 
         Args:
@@ -168,7 +168,7 @@ class PerseusImputer:
         median_downshift: float = 1.8,
         std_width: float = 0.3,
         column_wise: bool = True,
-        seed: Optional[int] = None,
+        seed: int | None = None,
     ):
         """Initializes the GaussianImputer.
 
@@ -246,7 +246,7 @@ class PerseusImputer:
         return _table
 
 
-def _confirm_is_fitted(imputer: Any, msg: Optional[str] = None) -> None:
+def _confirm_is_fitted(imputer: Any, msg: str | None = None) -> None:
     """Perform is_fitted validation for imputer instances.
 
     Checks if the imputer is fitted by verifying the presence of fitted attributes

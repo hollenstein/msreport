@@ -1,11 +1,10 @@
 """Python interface to the 'limma.R' script."""
 
 import os
-from typing import Sequence
+from collections.abc import Sequence
 
 import pandas as pd
 import rpy2.robjects as robjects
-from pyparsing import Optional
 from rpy2.robjects import numpy2ri, pandas2ri
 from rpy2.robjects.conversion import localconverter
 from rpy2.robjects.vectors import StrVector

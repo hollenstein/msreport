@@ -113,7 +113,7 @@ class TestCalculatePairWiseLogRatioMatrix:
         try:
             MAXLFQ.calculate_pairwise_log_ratio_matrix(input_array, log_transformed=True)  # fmt: skip
         except ValueError:
-            assert False, "Using an integer input array raised an exception"
+            pytest.fail("Using an integer input array raised an exception")
 
 
 class TestCalculatePairWiseMedianLogRatioMatrix:
@@ -227,7 +227,7 @@ class TestPrepareCoefficientMatrix:
 
     def test_correct_coef_matrix_prepared_from_single_row_ratio_matrix(self, single_row_ratio_matrix):  # fmt: skip
         coef_matrix, ratio_array, initial_rows = MAXLFQ.prepare_coefficient_matrix(single_row_ratio_matrix)
-        for coefs, ratio, row in zip(coef_matrix, ratio_array, initial_rows):
+        for coefs, ratio, _row in zip(coef_matrix, ratio_array, initial_rows):
             coef_1_column = np.where(coefs == 1)
             coef_2_column = np.where(coefs == -1)
             expected_ratio = single_row_ratio_matrix[coef_1_column, coef_2_column]

@@ -94,7 +94,7 @@ def sample_pca(
     num_components = min(len(sample_index) - 1, 9)
     pca = sklearn.decomposition.PCA(n_components=num_components)
     components = pca.fit_transform(table)
-    component_labels = ["PC{}".format(i + 1) for i in range(components.shape[1])]
+    component_labels = [f"PC{i + 1}" for i in range(components.shape[1])]
     components_table = pd.DataFrame(
         data=components, columns=component_labels, index=sample_index
     )

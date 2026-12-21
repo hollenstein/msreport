@@ -12,7 +12,8 @@ The transformation returns a new copy of the table with the normalized/scaled va
 leaving the original table unchanged.
 """
 
-from typing import Callable, Iterable, Optional, Protocol, Self
+from collections.abc import Callable, Iterable
+from typing import Protocol, Self
 
 import numpy as np
 import pandas as pd
@@ -324,9 +325,7 @@ class MedianNormalizer(FixedValueNormalizer):
 
     def __init__(self):
         """Initializes the MedianNormalizer."""
-        super(MedianNormalizer, self).__init__(
-            center_function=np.median, comparison="paired"
-        )
+        super().__init__(center_function=np.median, comparison="paired")
 
 
 class ModeNormalizer(FixedValueNormalizer):
@@ -339,9 +338,7 @@ class ModeNormalizer(FixedValueNormalizer):
 
     def __init__(self):
         """Initializes the ModeNormalizer."""
-        super(ModeNormalizer, self).__init__(
-            center_function=msreport.helper.mode, comparison="paired"
-        )
+        super().__init__(center_function=msreport.helper.mode, comparison="paired")
 
 
 class LowessNormalizer(ValueDependentNormalizer):
@@ -354,7 +351,7 @@ class LowessNormalizer(ValueDependentNormalizer):
 
     def __init__(self):
         """Initializes the LowessNormalizer."""
-        super(LowessNormalizer, self).__init__(fit_function=_value_dependent_fit_lowess)
+        super().__init__(fit_function=_value_dependent_fit_lowess)
 
 
 class CategoricalNormalizer:
@@ -541,9 +538,7 @@ class Log2Transformer:
         return pd.DataFrame(np.log2(table.replace({0: np.nan})))
 
 
-def _confirm_is_fitted(
-    normalizer: AbstractTransformer, msg: Optional[str] = None
-) -> None:
+def _confirm_is_fitted(normalizer: AbstractTransformer, msg: str | None = None) -> None:
     """Perform is_fitted validation for normalizer instances.
 
     Checks if the normalizer is fitted by verifying the presence of fitted attributes

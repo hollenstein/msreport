@@ -1,6 +1,5 @@
 import contextlib
 from collections.abc import Iterable, Sequence
-from typing import Optional
 
 import adjustText
 import matplotlib.pyplot as plt
@@ -58,8 +57,8 @@ def box_and_bars(
     box_values: Sequence[Iterable[float]],
     bar_values: Sequence[float],
     group_names: Sequence[str],
-    colors: Optional[Sequence[str]] = None,
-    edge_colors: Optional[Sequence[str]] = None,
+    colors: Sequence[str] | None = None,
+    edge_colors: Sequence[str] | None = None,
 ) -> tuple[plt.Figure, list[plt.Axes]]:
     """Generates a figure with horizontally aligned box and bar subplots.
 

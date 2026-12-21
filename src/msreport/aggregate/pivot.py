@@ -6,7 +6,7 @@ pivoting data based on specified index and grouping columns, and can handle both
 quantitative values and annotation columns.
 """
 
-from typing import Iterable
+from collections.abc import Iterable
 
 import pandas as pd
 

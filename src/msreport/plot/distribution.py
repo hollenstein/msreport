@@ -1,7 +1,6 @@
 import itertools
 import warnings
 from collections.abc import Iterable, Sequence
-from typing import Optional
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -126,7 +125,7 @@ def replicate_ratios(
 @with_active_style
 def experiment_ratios(
     qtable: Qtable,
-    experiments: Optional[str] = None,
+    experiments: str | None = None,
     exclude_invalid: bool = True,
     ylim: Sequence[float] = (-2, 2),
 ) -> tuple[plt.Figure, list[plt.Axes]]:

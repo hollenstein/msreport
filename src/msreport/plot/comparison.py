@@ -1,7 +1,6 @@
 import itertools
 import warnings
 from collections.abc import Iterable, Sequence
-from typing import Optional
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -21,8 +20,8 @@ def volcano_ma(
     experiment_pair: Iterable[str],
     comparison_tag: str = " vs ",
     pvalue_tag: str = "P-value",
-    special_entries: Optional[list[str]] = None,
-    special_proteins: Optional[list[str]] = None,
+    special_entries: list[str] | None = None,
+    special_proteins: list[str] | None = None,
     annotation_column: str = "Gene name",
     exclude_invalid: bool = True,
 ) -> tuple[plt.Figure, list[plt.Axes]]:
@@ -71,7 +70,8 @@ def volcano_ma(
         special_entries = []
     if special_proteins is not None:
         warnings.warn(
-            "The argument 'special_proteins' is deprecated, use 'special_entries' instead.",
+            "The argument 'special_proteins' is deprecated, "
+            "use 'special_entries' instead.",
             DeprecationWarning,
             stacklevel=2,
         )
@@ -165,8 +165,8 @@ def expression_comparison(
     experiment_pair: list[str],
     comparison_tag: str = " vs ",
     plot_average_expression: bool = False,
-    special_entries: Optional[list[str]] = None,
-    special_proteins: Optional[list[str]] = None,
+    special_entries: list[str] | None = None,
+    special_proteins: list[str] | None = None,
     annotation_column: str = "Gene name",
     exclude_invalid: bool = True,
 ) -> tuple[plt.Figure, list[plt.Axes]]:
@@ -216,7 +216,8 @@ def expression_comparison(
         special_entries = []
     if special_proteins is not None:
         warnings.warn(
-            "The argument 'special_proteins' is deprecated, use 'special_entries' instead.",
+            "The argument 'special_proteins' is deprecated, "
+            "use 'special_entries' instead.",
             DeprecationWarning,
             stacklevel=2,
         )
@@ -365,7 +366,7 @@ def pvalue_histogram(
     qtable: Qtable,
     pvalue_tag: str = "P-value",
     comparison_tag: str = " vs ",
-    experiment_pairs: Optional[Sequence[Iterable[str]]] = None,
+    experiment_pairs: Sequence[Iterable[str]] | None = None,
     exclude_invalid: bool = True,
 ) -> tuple[plt.Figure, list[plt.Axes]]:
     """Generates p-value histograms for one or multiple experiment comparisons.

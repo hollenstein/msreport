@@ -25,7 +25,8 @@ import os
 import pathlib
 import warnings
 from collections import OrderedDict, defaultdict
-from typing import Any, Callable, Iterable, Optional, Protocol
+from collections.abc import Callable, Iterable
+from typing import Any, Protocol
 
 import numpy as np
 import pandas as pd
@@ -231,7 +232,7 @@ class MaxQuantReader(ResultReader):
 
     def import_proteins(
         self,
-        filename: Optional[str] = None,
+        filename: str | None = None,
         rename_columns: bool = True,
         prefix_column_tags: bool = True,
         drop_decoy: bool = True,
@@ -293,7 +294,7 @@ class MaxQuantReader(ResultReader):
 
     def import_peptides(
         self,
-        filename: Optional[str] = None,
+        filename: str | None = None,
         rename_columns: bool = True,
         prefix_column_tags: bool = True,
         drop_decoy: bool = True,
@@ -335,7 +336,7 @@ class MaxQuantReader(ResultReader):
 
     def import_ion_evidence(
         self,
-        filename: Optional[str] = None,
+        filename: str | None = None,
         rename_columns: bool = True,
         rewrite_modifications: bool = True,
         drop_decoy: bool = True,
@@ -697,7 +698,7 @@ class FragPipeReader(ResultReader):
             return self.import_manifest(sort=sort)
 
     def import_manifest(
-        self, filename: Optional[str] = None, sort: bool = False
+        self, filename: str | None = None, sort: bool = False
     ) -> pd.DataFrame:
         """Read a 'fp-manifest' file and returns a processed design dataframe.
 
@@ -763,7 +764,7 @@ class FragPipeReader(ResultReader):
         return design
 
     def import_experiment_annotation(
-        self, filename: Optional[str] = None, sort: bool = False
+        self, filename: str | None = None, sort: bool = False
     ) -> pd.DataFrame:
         """Read a 'experiment_annotation' file and returns a processed design dataframe.
 
@@ -821,7 +822,7 @@ class FragPipeReader(ResultReader):
 
     def import_proteins(
         self,
-        filename: Optional[str] = None,
+        filename: str | None = None,
         rename_columns: bool = True,
         prefix_column_tags: bool = True,
         drop_protein_info: bool = False,
@@ -873,7 +874,7 @@ class FragPipeReader(ResultReader):
 
     def import_peptides(
         self,
-        filename: Optional[str] = None,
+        filename: str | None = None,
         rename_columns: bool = True,
         prefix_column_tags: bool = True,
     ) -> pd.DataFrame:
@@ -908,7 +909,7 @@ class FragPipeReader(ResultReader):
 
     def import_ions(
         self,
-        filename: Optional[str] = None,
+        filename: str | None = None,
         rename_columns: bool = True,
         rewrite_modifications: bool = True,
         prefix_column_tags: bool = True,
@@ -972,7 +973,7 @@ class FragPipeReader(ResultReader):
 
     def import_ion_evidence(
         self,
-        filename: Optional[str] = None,
+        filename: str | None = None,
         rename_columns: bool = True,
         rewrite_modifications: bool = True,
         prefix_column_tags: bool = True,
@@ -1055,7 +1056,7 @@ class FragPipeReader(ResultReader):
 
     def import_psm_evidence(
         self,
-        filename: Optional[str] = None,
+        filename: str | None = None,
         rename_columns: bool = True,
         rewrite_modifications: bool = True,
     ) -> pd.DataFrame:
@@ -1452,8 +1453,8 @@ class SpectronautReader(ResultReader):
 
     def import_design(
         self,
-        filename: Optional[str] = None,
-        filetag: Optional[str] = None,
+        filename: str | None = None,
+        filetag: str | None = None,
         sort: bool = False,
     ) -> pd.DataFrame:
         """Reads a ConditionSetup file and returns an experimental design table.
@@ -1521,8 +1522,8 @@ class SpectronautReader(ResultReader):
 
     def import_proteins(
         self,
-        filename: Optional[str] = None,
-        filetag: Optional[str] = None,
+        filename: str | None = None,
+        filetag: str | None = None,
         rename_columns: bool = True,
         prefix_column_tags: bool = True,
         drop_protein_info: bool = True,
@@ -1595,8 +1596,8 @@ class SpectronautReader(ResultReader):
 
     def import_peptides(
         self,
-        filename: Optional[str] = None,
-        filetag: Optional[str] = None,
+        filename: str | None = None,
+        filetag: str | None = None,
         rename_columns: bool = True,
         prefix_column_tags: bool = True,
     ) -> pd.DataFrame:
@@ -1660,8 +1661,8 @@ class SpectronautReader(ResultReader):
 
     def import_ion_evidence(
         self,
-        filename: Optional[str] = None,
-        filetag: Optional[str] = None,
+        filename: str | None = None,
+        filetag: str | None = None,
         rename_columns: bool = True,
         rewrite_modifications: bool = True,
     ) -> pd.DataFrame:
@@ -1845,8 +1846,8 @@ def sort_leading_proteins(
     table: pd.DataFrame,
     alphanumeric: bool = True,
     penalize_contaminants: bool = True,
-    special_proteins: Optional[list[str]] = None,
-    database_order: Optional[list[str]] = None,
+    special_proteins: list[str] | None = None,
+    database_order: list[str] | None = None,
 ) -> pd.DataFrame:
     """Returns a copy of 'table' with sorted leading proteins.
 
@@ -2489,9 +2490,9 @@ def _add_potential_contaminants(df: pd.DataFrame, contaminant_tag: str) -> pd.Da
 
 def _find_matching_files(
     directory: str,
-    filename: Optional[str] = None,
-    filetag: Optional[str] = None,
-    extensions: Optional[list[str]] = None,
+    filename: str | None = None,
+    filetag: str | None = None,
+    extensions: list[str] | None = None,
 ) -> list[str]:
     """Returns all filenames matching the specified pattern.
 

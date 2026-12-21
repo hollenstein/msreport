@@ -6,7 +6,8 @@ values, and statistical testing, including integration with R's LIMMA package.
 """
 
 import warnings
-from typing import Iterable, Optional, Protocol, Self, Sequence
+from collections.abc import Iterable, Sequence
+from typing import Protocol, Self
 
 import numpy as np
 import pandas as pd
@@ -93,8 +94,8 @@ def validate_proteins(
     min_peptides: int = 0,
     min_spectral_counts: int = 0,
     remove_contaminants: bool = True,
-    min_events: Optional[int] = None,
-    max_missing: Optional[int] = None,
+    min_events: int | None = None,
+    max_missing: int | None = None,
 ) -> None:
     """Validates protein entries (rows).
 
@@ -172,7 +173,7 @@ def apply_transformer(
     tag: str,
     exclude_invalid: bool,
     remove_invalid: bool,
-    new_tag: Optional[str] = None,
+    new_tag: str | None = None,
 ) -> None:
     """Applies a transformer to the values of a Qtable selected with the tag parameter.
 
@@ -216,7 +217,7 @@ def apply_category_transformer(
     tag: str,
     exclude_invalid: bool,
     remove_invalid: bool,
-    new_tag: Optional[str] = None,
+    new_tag: str | None = None,
 ) -> None:
     """Apply a category transformer to Qtable columns selected by tag.
 

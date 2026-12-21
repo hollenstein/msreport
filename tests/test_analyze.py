@@ -46,7 +46,7 @@ def example_data():
 
 @pytest.fixture
 def example_qtable(example_data):
-    qtable = msreport.qtable.Qtable(example_data["data"], example_data["design"], id_column="Representative protein")  # fmt: skip
+    qtable = msreport.qtable.Qtable(example_data["data"], example_data["design"], id_column="Representative protein")
     qtable.set_expression_by_tag("Intensity")
     return qtable
 
@@ -124,27 +124,35 @@ class TestApplyTransformer:
         self.transformer = MockTransformer()
 
     def test_transformation_applied_to_all_values_with_no_exclusion_and_removal(self, example_qtable):  # fmt: skip
-        msreport.analyze.apply_transformer(example_qtable, self.transformer, "Expression", exclude_invalid=False, remove_invalid=False)  # fmt: skip
+        msreport.analyze.apply_transformer(
+            example_qtable, self.transformer, "Expression", exclude_invalid=False, remove_invalid=False
+        )
         table = example_qtable.make_expression_table()
         assert table.eq(1.0).all().all()
 
     def test_invalid_values_are_set_to_nan_with_remove_invalid(self, example_qtable):
         example_qtable.data.loc[0, "Valid"] = False
-        msreport.analyze.apply_transformer(example_qtable, self.transformer, "Expression", exclude_invalid=False, remove_invalid=True)  # fmt: skip
+        msreport.analyze.apply_transformer(
+            example_qtable, self.transformer, "Expression", exclude_invalid=False, remove_invalid=True
+        )
         table = example_qtable.make_expression_table()
         assert table.loc[0, :].isna().all()
 
     def test_invalid_values_are_not_transformed_with_exclude_invalid(self, example_qtable):  # fmt: skip
         example_qtable.data.loc[0, "Valid"] = False
-        msreport.analyze.apply_transformer(example_qtable, self.transformer, "Expression", exclude_invalid=True, remove_invalid=False)  # fmt: skip
+        msreport.analyze.apply_transformer(
+            example_qtable, self.transformer, "Expression", exclude_invalid=True, remove_invalid=False
+        )
         table = example_qtable.make_expression_table()
         assert not table.loc[0, :].eq(1.0).all().all()
         assert table.loc[1:, :].eq(1.0).all().all()
 
     # Further test if the transformer creates a new set of columns and leaves the old set untouched
     def test_new_columns_are_created_with_new_tag_parameter(self, example_qtable):
-        msreport.analyze.apply_transformer(example_qtable, self.transformer, "Expression", new_tag="New", exclude_invalid=False, remove_invalid=False)  # fmt: skip
-        new_column_samples = example_qtable.make_sample_table("New", samples_as_columns=True).columns.tolist()  # fmt: skip
+        msreport.analyze.apply_transformer(
+            example_qtable, self.transformer, "Expression", new_tag="New", exclude_invalid=False, remove_invalid=False
+        )
+        new_column_samples = example_qtable.make_sample_table("New", samples_as_columns=True).columns.tolist()
         assert new_column_samples == example_qtable.get_samples()
 
 
@@ -442,19 +450,27 @@ class TestCalculateAnova:
 
 class TestCreateSiteToProteinNormalizer:
     def test_correct_index_set_in_fits_table(self, example_qtable):
-        normalizer = msreport.analyze.create_site_to_protein_normalizer(example_qtable, category_column="Representative protein")  # fmt: skip
+        normalizer = msreport.analyze.create_site_to_protein_normalizer(
+            example_qtable, category_column="Representative protein"
+        )
         assert normalizer.get_fits().index.name == "Representative protein"
 
     def test_correct_samples_present_in_fits_table(self, example_qtable):
-        normalizer = msreport.analyze.create_site_to_protein_normalizer(example_qtable, category_column="Representative protein")  # fmt: skip
+        normalizer = msreport.analyze.create_site_to_protein_normalizer(
+            example_qtable, category_column="Representative protein"
+        )
         assert sorted(normalizer.get_fits().columns) == sorted(example_qtable.get_samples())  # fmt: skip
 
     def test_only_categories_from_reference_table_are_in_fits(self, example_qtable):
-        normalizer = msreport.analyze.create_site_to_protein_normalizer(example_qtable, category_column="Representative protein")  # fmt: skip
+        normalizer = msreport.analyze.create_site_to_protein_normalizer(
+            example_qtable, category_column="Representative protein"
+        )
         assert normalizer.get_fits().index.isin(example_qtable["Representative protein"]).all()  # fmt: skip
 
     def test_fits_contains_rows(self, example_qtable):
-        normalizer = msreport.analyze.create_site_to_protein_normalizer(example_qtable, category_column="Representative protein")  # fmt: skip
+        normalizer = msreport.analyze.create_site_to_protein_normalizer(
+            example_qtable, category_column="Representative protein"
+        )
         assert normalizer.get_fits().shape[0] > 0
 
 

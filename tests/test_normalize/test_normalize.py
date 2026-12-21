@@ -93,7 +93,9 @@ class TestValueDependentNormalizer:
         np.testing.assert_array_equal(normalized_table, self.table - self.table)
 
     def test_fitting_with_pseudo_reference(self):
-        center_func = lambda x, y: (np.array(x), np.array(x) - np.array(y))
+        def center_func(x, y):
+            return np.array(x), np.array(x) - np.array(y)
+
         normalizer = msreport.normalize.ValueDependentNormalizer(
             fit_function=center_func,
         ).fit(self.table)

@@ -1,5 +1,5 @@
 import re
-from typing import Iterable, Sequence, Union
+from collections.abc import Iterable, Sequence
 
 import numpy as np
 import pandas as pd
@@ -44,7 +44,7 @@ def guess_design(table: pd.DataFrame, tag: str) -> pd.DataFrame:
     return design
 
 
-def intensities_in_logspace(data: Union[pd.DataFrame, np.ndarray, Iterable]) -> bool:
+def intensities_in_logspace(data: pd.DataFrame | np.ndarray | Iterable) -> bool:
     """Evaluates whether intensities are likely to be log transformed.
 
     Assumes that intensities are log transformed if all values are smaller or equal to

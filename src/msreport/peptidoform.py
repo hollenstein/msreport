@@ -8,7 +8,6 @@ converting site localization probabilities to and from a standardized string for
 """
 
 from collections import defaultdict as ddict
-from typing import Optional
 
 import numpy as np
 
@@ -19,8 +18,8 @@ class Peptide:
     def __init__(
         self,
         modified_sequence: str,
-        localization_probabilities: Optional[dict[str, dict[int, float]]] = None,
-        protein_position: Optional[int] = None,
+        localization_probabilities: dict[str, dict[int, float]] | None = None,
+        protein_position: int | None = None,
     ):
         plain_sequence, modifications = parse_modified_sequence(
             modified_sequence, "[", "]"
@@ -37,7 +36,7 @@ class Peptide:
             self.modification_positions[mod_tag].append(position)
             self.modified_residues[position] = mod_tag
 
-    def make_modified_sequence(self, include: Optional[list[str]] = None) -> str:
+    def make_modified_sequence(self, include: list[str] | None = None) -> str:
         """Returns a modified sequence string.
 
         Args:

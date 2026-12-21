@@ -55,7 +55,7 @@ def example_data():
 
 @pytest.fixture
 def example_qtable(example_data):
-    qtable = msreport.qtable.Qtable(example_data["data"], example_data["design"], id_column="Representative protein")  # fmt: skip
+    qtable = msreport.qtable.Qtable(example_data["data"], example_data["design"], id_column="Representative protein")
     qtable.set_expression_by_tag("Intensity")
     return qtable
 
@@ -130,7 +130,7 @@ class TestVolcanoMa:
 
     def test_qtable_id_column_is_used_for_matching_special_entries(self, example_data):
         example_data["data"].rename(columns={"Representative protein": "ID"}, inplace=True)  # fmt: skip
-        qtable = msreport.qtable.Qtable(example_data["data"], design=example_data["design"], id_column="ID")  # fmt: skip
+        qtable = msreport.qtable.Qtable(example_data["data"], design=example_data["design"], id_column="ID")
         fig, axes = msreport.plot.volcano_ma(
             qtable,
             ["Experiment_A", "Experiment_B"],

@@ -16,8 +16,9 @@ facilitates seamless integration with the high-level modules `analyze`, `plot` a
 import copy
 import os
 import warnings
+from collections.abc import Generator, Iterable
 from contextlib import contextmanager
-from typing import Any, Generator, Iterable, Optional, Self
+from typing import Any, Self
 
 import numpy as np
 import pandas as pd
@@ -154,7 +155,7 @@ class Qtable:
         """Returns the name of the id column."""
         return self._id_column
 
-    def get_samples(self, experiment: Optional[str] = None) -> list[str]:
+    def get_samples(self, experiment: str | None = None) -> list[str]:
         """Returns a list of samples present in the design table.
 
         Args:
@@ -183,7 +184,7 @@ class Qtable:
         experiment = design[design["Sample"] == sample]["Experiment"].values[0]
         return experiment
 
-    def get_experiments(self, samples: Optional[list[str]] = None) -> list[str]:
+    def get_experiments(self, samples: list[str] | None = None) -> list[str]:
         """Returns a list of experiments present in the design table.
 
         Args:
@@ -253,7 +254,7 @@ class Qtable:
     def make_expression_table(
         self,
         samples_as_columns: bool = False,
-        features: Optional[list[str]] = None,
+        features: list[str] | None = None,
         exclude_invalid: bool = False,
     ) -> pd.DataFrame:
         """Returns a new dataframe containing the expression columns.
@@ -368,20 +369,22 @@ class Qtable:
     @contextmanager
     def temp_design(
         self,
-        design: Optional[pd.DataFrame] = None,
-        exclude_experiments: Optional[Iterable[str]] = None,
-        keep_experiments: Optional[Iterable[str]] = None,
-        exclude_samples: Optional[Iterable[str]] = None,
-        keep_samples: Optional[Iterable[str]] = None,
+        design: pd.DataFrame | None = None,
+        exclude_experiments: Iterable[str] | None = None,
+        keep_experiments: Iterable[str] | None = None,
+        exclude_samples: Iterable[str] | None = None,
+        keep_samples: Iterable[str] | None = None,
     ) -> Generator[None, None, None]:
         """Context manager to temporarily modify the design table.
 
         Args:
             design: A DataFrame to temporarily replace the current design table.
             exclude_experiments: A list of experiments to exclude from the design.
-            keep_experiments: A list of experiments to keep in the design (all others are removed).
+            keep_experiments: A list of experiments to keep in the design (all others
+                are removed).
             exclude_samples: A list of samples to exclude from the design.
-            keep_samples: A list of samples to keep in the design (all others are removed).
+            keep_samples: A list of samples to keep in the design (all others
+                are removed).
 
         Yields:
             None. Restores the original design table after the context ends.
@@ -476,7 +479,8 @@ class Qtable:
             )
 
         if "Unique ID column" not in config_data:
-            # Mention that the qtable was likely saved with a version of msreport <= 0.0.27
+            # Mention that the qtable was likely saved with a version of
+            # msreport <= 0.0.27
             raise ValueError(
                 "The qtable config file does not contain the 'Unique ID column' key. "
                 "This is likely due to the qtable being saved with a version of "
