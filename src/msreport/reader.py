@@ -810,7 +810,7 @@ class FragPipeReader(ResultReader):
                 f"File '{filepath}' does not exist. Please check the file path."
             )
 
-        annotation = pd.read_csv(filepath, sep="\t")
+        annotation = pd.read_csv(filepath, sep="\t", dtype={"sample": str})
 
         design = pd.DataFrame(
             {
@@ -1840,9 +1840,23 @@ class SpectronautReader(ResultReader):
         """
         # TODO: not tested
         new_df = df.copy()
+        column_name = "EG.PTMLocalizationProbabilities"
+        if column_name not in new_df.columns:
+            warnings.warn(
+                f"The Spectronaut report has no column '{column_name}'. "
+                "The column 'Modification localization string' is empty, so no site "
+                "localization probabilities are available. Add the column to the "
+                "Spectronaut report schema if you need them.",
+                UserWarning,
+                stacklevel=3,
+            )
+            new_df["Modification localization string"] = ""
+            return new_df
+
         localization_strings = []
-        for localization_entry in new_df["EG.PTMLocalizationProbabilities"]:
-            if localization_entry == "":
+        for localization_entry in new_df[column_name]:
+            # Local fix until text columns are read as text at import time.
+            if not isinstance(localization_entry, str) or localization_entry == "":
                 localization_strings.append("")
                 continue
 

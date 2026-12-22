@@ -1,4 +1,12 @@
+import warnings
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
 import msreport.reader
+
+SYNTHETIC_ION_EVIDENCE = Path("./tests/testdata/spectronaut_synthetic/synthetic_ion_evidence.tsv")
 
 
 class TestSpectronautReader:
@@ -8,6 +16,29 @@ class TestSpectronautReader:
         new_reader = msreport.reader.SpectronautReader("./tests/testdata/spectronaut_synthetic")
         assert msreport.reader.SpectronautReader.default_filetags["proteins"] != "custom_tag"
         assert new_reader.filetags["proteins"] != "custom_tag"
+
+    def test_import_ion_evidence_with_empty_localization_column(self, tmp_path):
+        template = pd.read_csv(SYNTHETIC_ION_EVIDENCE, sep="\t", dtype=str, keep_default_na=False)
+        template["EG.PTMLocalizationProbabilities"] = ""
+        report_path = tmp_path / "empty_ptm.tsv"
+        template.to_csv(report_path, sep="\t", index=False)
+
+        reader = msreport.reader.SpectronautReader(str(tmp_path))
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", UserWarning)
+            table = reader.import_ion_evidence(filename=report_path.name)
+        assert (table["Modification localization string"] == "").all()
+
+    def test_import_ion_evidence_without_localization_column_warns(self, tmp_path):
+        template = pd.read_csv(SYNTHETIC_ION_EVIDENCE, sep="\t", dtype=str, keep_default_na=False)
+        template = template.drop(columns=["EG.PTMLocalizationProbabilities"])
+        report_path = tmp_path / "no_ptm_col.tsv"
+        template.to_csv(report_path, sep="\t", index=False)
+
+        reader = msreport.reader.SpectronautReader(str(tmp_path))
+        with pytest.warns(UserWarning, match=r"EG\.PTMLocalizationProbabilities"):
+            table = reader.import_ion_evidence(filename=report_path.name)
+        assert (table["Modification localization string"] == "").all()
 
 
 class TestExtractSpectronautLocalizationProbabilities:

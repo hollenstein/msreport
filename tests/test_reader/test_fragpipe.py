@@ -327,6 +327,51 @@ def test_add_modification_localization_string_to_psm_evidence(test_reader):
     assert updated_table["Modification localization string"].tolist() == expected_localization_strings  # fmt: skip
 
 
+class TestImportExperimentAnnotation:
+    def test_numeric_sample_names_are_read_as_text(self, tmp_path):
+        annotation_path = tmp_path / "experiment_annotation.tsv"
+        annotation_path.write_text("channel\tsample\tplex\n126\t01\t1\n127N\t02\t1\n")
+        reader = msreport.reader.FragPipeReader(str(tmp_path))
+        design = reader.import_experiment_annotation(filename=annotation_path.name)
+        assert design["Sample"].tolist() == ["01", "02"]
+        assert design["Experiment"].tolist() == ["01", "02"]
+        assert design["Replicate"].tolist() == ["", ""]
+        assert design["Channel"].tolist() == ["126", "127N"]
+        assert design["Plex"].dtype == np.int64
+
+    def test_unused_na_channel_and_numeric_sample_keep_expected_values(self, tmp_path):
+        annotation_path = tmp_path / "experiment_annotation.tsv"
+        annotation_path.write_text("channel\tsample\tplex\n126\t01\t1\n127N\tNA\t1\n127C\t\t1\n")
+        reader = msreport.reader.FragPipeReader(str(tmp_path))
+        design = reader.import_experiment_annotation(filename=annotation_path.name)
+        assert design["Sample"].iloc[0] == "01"
+        assert pd.isna(design["Sample"].iloc[1])
+        assert pd.isna(design["Sample"].iloc[2])
+        assert design["Experiment"].iloc[0] == "01"
+        assert pd.isna(design["Experiment"].iloc[1])
+        assert pd.isna(design["Experiment"].iloc[2])
+        assert design["Replicate"].tolist() == ["", "", ""]
+        assert design["Channel"].tolist() == ["126", "127N", "127C"]
+        assert design["Channel"].dtype == object
+        assert design["Plex"].dtype == np.int64
+
+    def test_unused_na_channel_with_text_sample_keeps_expected_values(self, tmp_path):
+        annotation_path = tmp_path / "experiment_annotation.tsv"
+        annotation_path.write_text("channel\tsample\tplex\n126\texpA_1\t1\n127N\tNA\t1\n127C\t\t1\n")
+        reader = msreport.reader.FragPipeReader(str(tmp_path))
+        design = reader.import_experiment_annotation(filename=annotation_path.name)
+        assert design["Sample"].iloc[0] == "expA_1"
+        assert pd.isna(design["Sample"].iloc[1])
+        assert pd.isna(design["Sample"].iloc[2])
+        assert design["Experiment"].iloc[0] == "expA"
+        assert pd.isna(design["Experiment"].iloc[1])
+        assert pd.isna(design["Experiment"].iloc[2])
+        assert design["Replicate"].tolist() == ["1", "", ""]
+        assert design["Channel"].tolist() == ["126", "127N", "127C"]
+        assert design["Channel"].dtype == object
+        assert design["Plex"].dtype == np.int64
+
+
 class TestExtractFragpipeLocalizationProbabilities:
     def test_extract_single_modification_with_merged_amino_acid_entries(self):
         # Test case for FragPipe before version 22.0
