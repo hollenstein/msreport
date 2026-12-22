@@ -2006,16 +2006,10 @@ def add_protein_annotation(
     # not tested #
     proteins = table[id_column].to_list()
 
-    proteins_not_in_db = []
-    for protein_id in proteins:
-        if protein_id not in protein_db:
-            proteins_not_in_db.append(protein_id)
-    if proteins_not_in_db:
-        warnings.warn(
-            f"Some proteins could not be annotated: {repr(proteins_not_in_db)}",
-            ProteinsNotInFastaWarning,
-            stacklevel=2,
-        )
+    proteins_not_in_db = [
+        protein_id for protein_id in proteins if protein_id not in protein_db
+    ]
+    _warn_proteins_not_in_db(proteins_not_in_db)
 
     annotations = {}
     if gene_name:
@@ -2067,7 +2061,9 @@ def add_protein_site_annotation(
     protein site position, and "Sequence window", which contains sequence windows of
     eleven amino acids surrounding the protein site. Sequence windows are centered on
     the respective protein site; missing amino acids due to the position being close to
-    the beginning or end of the protein sequence are substituted with "-".
+    the beginning or end of the protein sequence are substituted with "-". For proteins
+    missing from the protein database or sites outside the protein sequence, empty
+    strings are added and a warning is emitted.
 
     Args:
         table: Dataframe to which the protein site annotations are added.
@@ -2084,29 +2080,36 @@ def add_protein_site_annotation(
     """
     # TODO not tested
     proteins = table[protein_column].to_list()
-    proteins_not_in_db = []
-    for protein_id in proteins:
-        if protein_id not in protein_db:
-            proteins_not_in_db.append(protein_id)
-    if proteins_not_in_db:
-        warnings.warn(
-            f"Some proteins could not be annotated: {repr(proteins_not_in_db)}",
-            ProteinsNotInFastaWarning,
-            stacklevel=2,
-        )
+    proteins_not_in_db = [
+        protein_id for protein_id in proteins if protein_id not in protein_db
+    ]
+    _warn_proteins_not_in_db(proteins_not_in_db)
 
     annotations: dict[str, list[str]] = {
         "Modified residue": [],
         "Sequence window": [],
     }
+    sites_outside_sequence = []
     for protein, site in zip(table[protein_column], table[site_column], strict=True):
+        if protein not in protein_db:
+            annotations["Modified residue"].append("")
+            annotations["Sequence window"].append("")
+            continue
+
         protein_sequence = protein_db[protein].sequence
+        if site < 1 or site > len(protein_sequence):
+            sites_outside_sequence.append(f"{protein}:{site}")
+            annotations["Modified residue"].append("")
+            annotations["Sequence window"].append("")
+            continue
 
         modified_residue = protein_sequence[site - 1]
         annotations["Modified residue"].append(modified_residue)
 
         sequence_window = extract_window_around_position(protein_sequence, site)
         annotations["Sequence window"].append(sequence_window)
+
+    _warn_sites_outside_sequence(sites_outside_sequence)
 
     for column, annotation_values in annotations.items():
         table[column] = annotation_values
@@ -2150,17 +2153,13 @@ def add_leading_proteins_annotation(
     # not tested #
     leading_protein_entries = table[id_column].to_list()
 
-    proteins_not_in_db = []
-    for leading_entry in leading_protein_entries:
-        for protein_id in leading_entry.split(";"):
-            if protein_id not in protein_db:
-                proteins_not_in_db.append(protein_id)
-    if proteins_not_in_db:
-        warnings.warn(
-            f"Some proteins could not be annotated: {repr(proteins_not_in_db)}",
-            ProteinsNotInFastaWarning,
-            stacklevel=2,
-        )
+    proteins_not_in_db = [
+        protein_id
+        for leading_entry in leading_protein_entries
+        for protein_id in leading_entry.split(";")
+        if protein_id not in protein_db
+    ]
+    _warn_proteins_not_in_db(proteins_not_in_db)
 
     annotations = {}
     if gene_name:
@@ -2210,7 +2209,9 @@ def add_protein_site_identifiers(
     with the amino acid and position of the protein site or sites, e.g. "P12345 - S123"
     or "P12345 - S123 / T125". The amino acid is extracted from the protein sequence at
     the position of the site. If the protein name is not available, the
-    "Representative protein" entry is used instead.
+    "Representative protein" entry is used instead. For proteins missing from the
+    protein database or sites outside the protein sequence, the residue letter is
+    omitted and only the position is kept, and a warning is emitted.
 
     Args:
         table: Dataframe to which the protein site identifiers are added.
@@ -2236,21 +2237,37 @@ def add_protein_site_identifiers(
         raise ValueError("Column 'Representative protein' not found in the table.")
 
     site_identifiers = []
+    proteins_not_in_db = []
+    sites_outside_sequence = []
     for accession, sites, name in zip(
         table["Representative protein"],
         table[site_column].astype(str),
         table[protein_name_column],
         strict=True,
     ):
-        protein_sequence = protein_db[accession].sequence
         protein_identifier = name if name else accession
+        if accession not in protein_db:
+            proteins_not_in_db.append(accession)
+            aa_site_tag = " / ".join(sites.split(";"))
+            site_identifiers.append(f"{protein_identifier} - {aa_site_tag}")
+            continue
+
+        protein_sequence = protein_db[accession].sequence
         aa_sites = []
         for site in sites.split(";"):
-            aa = protein_sequence[int(site) - 1]
-            aa_sites.append(f"{aa}{site}")
+            site_pos = int(site)
+            if 1 <= site_pos <= len(protein_sequence):
+                aa = protein_sequence[site_pos - 1]
+                aa_sites.append(f"{aa}{site}")
+            else:
+                sites_outside_sequence.append(f"{accession}:{site}")
+                aa_sites.append(site)
         aa_site_tag = " / ".join(aa_sites)
         site_identifier = f"{protein_identifier} - {aa_site_tag}"
         site_identifiers.append(site_identifier)
+
+    _warn_proteins_not_in_db(proteins_not_in_db)
+    _warn_sites_outside_sequence(sites_outside_sequence)
     table["Protein site identifier"] = site_identifiers
 
 
@@ -2391,12 +2408,7 @@ def add_peptide_positions(
     for key in peptide_positions:
         table[key] = peptide_positions[key]
 
-    if proteins_not_in_db:
-        warnings.warn(
-            f"Some peptides could not be annotated: {repr(proteins_not_in_db)}",
-            ProteinsNotInFastaWarning,
-            stacklevel=2,
-        )
+    _warn_proteins_not_in_db(proteins_not_in_db)
 
 
 def add_protein_modifications(table: pd.DataFrame):
@@ -2969,3 +2981,33 @@ def _get_annotation_molecular_weight(protein_entry: Protein, default_value: Any)
     monoisotopic_mass = helper.calculate_monoisotopic_mass(protein_entry.sequence)
     molecular_weight_kda = round(monoisotopic_mass / 1000, 2)
     return molecular_weight_kda
+
+
+def _warn_proteins_not_in_db(missing_ids: list[str], stacklevel: int = 3) -> None:
+    if not missing_ids:
+        return
+    unique_ids = list(dict.fromkeys(missing_ids))
+    preview = ", ".join(repr(protein_id) for protein_id in unique_ids[:5])
+    warnings.warn(
+        f"{len(missing_ids)} protein IDs ({len(unique_ids)} unique) were not found "
+        f"in the protein database and could not be annotated. "
+        f"First {min(len(unique_ids), 5)}: {preview}. "
+        "Check that the FASTA files are the ones used for the search.",
+        ProteinsNotInFastaWarning,
+        stacklevel=stacklevel,
+    )
+
+
+def _warn_sites_outside_sequence(sites_outside: list[str], stacklevel: int = 3) -> None:
+    if not sites_outside:
+        return
+    preview = ", ".join(sites_outside[:3])
+    if len(sites_outside) > 3:
+        preview += ", ..."
+    warnings.warn(
+        f"{len(sites_outside)} protein site(s) lie outside the protein sequence "
+        f"(first: {preview}). The FASTA file may differ from the one used for "
+        "the search. These sites were not annotated.",
+        UserWarning,
+        stacklevel=stacklevel,
+    )

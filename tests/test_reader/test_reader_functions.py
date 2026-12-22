@@ -1,3 +1,5 @@
+import warnings
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -264,6 +266,34 @@ class TestAddProteinSiteIdentifiers:
         expected_identifiers = ["P60709 - S14", "P60709 - S14 / K18"]
 
         assert self.table["Protein site identifier"].tolist() == expected_identifiers
+
+    def test_missing_protein_and_out_of_range_sites_omit_residue_and_warn(self, example_protein_db):
+        table = pd.DataFrame(
+            {
+                "Representative protein": ["Missing", "P60709", "P60709", "P60709"],
+                "Protein site": ["14", "1;400", "0", "-2"],
+                "Gene name": ["MISS", "ACTB", "ACTB", "ACTB"],
+            }
+        )
+        with (
+            pytest.warns(msreport.errors.ProteinsNotInFastaWarning, match=r"1 protein IDs \(1 unique\)"),
+            pytest.warns(
+                UserWarning,
+                match=r"3 protein site\(s\) lie outside the protein sequence.*P60709:400, P60709:0, P60709:-2\)",
+            ),
+        ):
+            msreport.reader.add_protein_site_identifiers(
+                table,
+                example_protein_db,
+                site_column="Protein site",
+                protein_name_column="Gene name",
+            )
+        assert table["Protein site identifier"].tolist() == [
+            "MISS - 14",
+            "ACTB - M1 / 400",
+            "ACTB - 0",
+            "ACTB - -2",
+        ]
 
 
 class TestAddSequenceCoverage:
@@ -620,3 +650,51 @@ class TestAddProteinSiteAnnotation:
         )
         assert table["Modified residue"].tolist() == ["A"]
         assert table["Sequence window"].tolist() == ["SGMCKAGFAGD"]
+
+    def test_missing_protein_and_out_of_range_sites_are_empty_and_warn(self, example_protein_db):
+        table = pd.DataFrame(
+            {
+                "Representative protein": ["Missing", "P60709", "P60709", "P60709", "P60709", "P60709"],
+                "Protein site": [10, 400, 0, -5, 51, 1],
+            }
+        )
+        with (
+            pytest.warns(msreport.errors.ProteinsNotInFastaWarning, match=r"1 protein IDs \(1 unique\)"),
+            pytest.warns(
+                UserWarning,
+                match=r"4 protein site\(s\) lie outside the protein sequence.*P60709:400, P60709:0, P60709:-5, \.\.\.",
+            ),
+        ):
+            msreport.reader.add_protein_site_annotation(table, example_protein_db)
+        assert table["Modified residue"].tolist() == ["", "", "", "", "", "M"]
+        assert table["Sequence window"].tolist() == ["", "", "", "", "", "-----MDDDIA"]
+
+    def test_nan_site_raises_type_error(self, example_protein_db):
+        table = pd.DataFrame(
+            {
+                "Representative protein": ["P60709"],
+                "Protein site": [np.nan],
+            }
+        )
+        with pytest.raises(TypeError):
+            msreport.reader.add_protein_site_annotation(table, example_protein_db)
+
+
+class TestWarnProteinsNotInDb:
+    def test_known_proteins_emit_no_warning(self, example_protein_db):
+        table = pd.DataFrame({"Representative protein": ["P60709"]})
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", msreport.errors.ProteinsNotInFastaWarning)
+            msreport.reader.add_protein_annotation(table, example_protein_db, id_column="Representative protein")
+
+    def test_limits_unique_ids_and_preserves_caller_stacklevel(self, example_protein_db):
+        missing = ["M1", "M2", "M1", "M3", "M4", "M5", "M6"]
+        table = pd.DataFrame({"Representative protein": missing})
+        with pytest.warns(msreport.errors.ProteinsNotInFastaWarning) as record:
+            msreport.reader.add_protein_annotation(table, example_protein_db, id_column="Representative protein")
+        assert len(record) == 1
+        warning = record[0]
+        assert warning.filename == __file__
+        message = str(warning.message)
+        assert "7 protein IDs (6 unique)" in message
+        assert "First 5: 'M1', 'M2', 'M3', 'M4', 'M5'." in message
