@@ -5,6 +5,7 @@ import pandas as pd
 import pytest
 
 import msreport.reader
+import msreport.reader._reader
 
 
 @pytest.fixture
@@ -59,7 +60,7 @@ def test_extract_sample_names():
     ],
 )
 def test_rearrange_column_tag(tag, prefixed, columns, rearranged_columns):
-    df = msreport.reader._rearrange_column_tag(pd.DataFrame(columns=columns), tag, prefixed)
+    df = msreport.reader._reader._rearrange_column_tag(pd.DataFrame(columns=columns), tag, prefixed)
     assert df.columns.tolist() == rearranged_columns
 
 
@@ -70,7 +71,7 @@ def test_find_remaining_substrings():
     ]
     split_with = "Test"
     for strings in strings_list:
-        substrings = msreport.reader._find_remaining_substrings(strings, split_with)
+        substrings = msreport.reader._reader._find_remaining_substrings(strings, split_with)
         assert len(substrings) == 3
         assert substrings == ["Sub1", "Sub2", "Sub3"]
 
@@ -215,7 +216,7 @@ def test_process_protein_entries():
         ],
     }
 
-    table = msreport.reader._process_protein_entries(leading_protein_entries, contaminant_tag)
+    table = msreport.reader._reader._process_protein_entries(leading_protein_entries, contaminant_tag)
     for column, expected_values in expected.items():
         assert table[column].tolist() == expected_values
 
@@ -406,7 +407,7 @@ def test_create_protein_annotations_from_db():
     protein_ids = ["entry 1", "entry 2", "missing entry"]
     expected_annotation = ["value 1", "value 2", default_value]
 
-    annotation = msreport.reader._create_protein_annotations_from_db(
+    annotation = msreport.reader._reader._create_protein_annotations_from_db(
         protein_ids, protein_db, lambda return_value, _: return_value, default_value
     )
     assert annotation == expected_annotation
@@ -422,7 +423,7 @@ def test_create_multi_protein_annotations_from_db():
     protein_entries = ["entry 1;entry 2", "entry 3", "entry 4;missing entry"]
     expected_annotation = ["value 1;value 2", "value 3", "value 4;"]
 
-    annotation = msreport.reader._create_multi_protein_annotations_from_db(
+    annotation = msreport.reader._reader._create_multi_protein_annotations_from_db(
         protein_entries, protein_db, lambda return_value, _: return_value
     )
     assert annotation == expected_annotation
@@ -444,42 +445,42 @@ class TestGetAnnotationFunctions:
 
     # fmt: off
     def test_get_annotation_sequence_length(self):
-        assert self.sequence_length == msreport.reader._get_annotation_sequence_length(
+        assert self.sequence_length == msreport.reader._reader._get_annotation_sequence_length(
             self.protein_entry, default_value=None
         )
 
     def test_get_annotation_molecular_weight(self):
-        assert self.molecular_weight_kda == msreport.reader._get_annotation_molecular_weight(
+        assert self.molecular_weight_kda == msreport.reader._reader._get_annotation_molecular_weight(
             self.protein_entry, default_value=None
         )
 
     def test_get_annotation_fasta_header(self):
-        assert self.fasta_header == msreport.reader._get_annotation_fasta_header(
+        assert self.fasta_header == msreport.reader._reader._get_annotation_fasta_header(
             self.protein_entry, default_value=None
         )
 
     def test_get_annotation_gene_name(self):
-        assert self.gene_name == msreport.reader._get_annotation_gene_name(
+        assert self.gene_name == msreport.reader._reader._get_annotation_gene_name(
             self.protein_entry, default_value=None
         )
 
     def test_get_annotation_protein_name(self):
-        assert self.protein_name == msreport.reader._get_annotation_protein_name(
+        assert self.protein_name == msreport.reader._reader._get_annotation_protein_name(
             self.protein_entry, default_value=None
         )
 
     def test_get_annotation_protein_entry_name(self):
-        assert self.entry_name == msreport.reader._get_annotation_protein_entry_name(
+        assert self.entry_name == msreport.reader._reader._get_annotation_protein_entry_name(
             self.protein_entry, default_value=None
         )
 
     def test_get_annotation_db_origin(self):
-        assert self.db_origin == msreport.reader._get_annotation_db_origin(
+        assert self.db_origin == msreport.reader._reader._get_annotation_db_origin(
             self.protein_entry, default_value=None
         )
 
     def test_get_annotation_ibaq_peptides(self):
-        assert self.tryptic_ibaq_peptides == msreport.reader._get_annotation_ibaq_peptides(
+        assert self.tryptic_ibaq_peptides == msreport.reader._reader._get_annotation_ibaq_peptides(
             self.protein_entry, default_value=None
         )
     # fmt: on
@@ -716,7 +717,7 @@ class TestFindProblematicSampleNames:
             np.nan,
             "Total",
         ]
-        assert msreport.reader._find_problematic_sample_names(names, tags) == [
+        assert msreport.reader._reader._find_problematic_sample_names(names, tags) == [
             "Total",
             "HeLa_Total",
             "Intensity_low",
@@ -727,4 +728,4 @@ class TestFindProblematicSampleNames:
     def test_ignores_non_colliding_spectronaut_tag_prefixes(self):
         tags = msreport.reader.SpectronautReader("")._sample_name_tags()
         names = ["Ion", "iBAQ", "Quantified", "Intensity_low"]
-        assert msreport.reader._find_problematic_sample_names(names, tags) == ["Intensity_low"]
+        assert msreport.reader._reader._find_problematic_sample_names(names, tags) == ["Intensity_low"]

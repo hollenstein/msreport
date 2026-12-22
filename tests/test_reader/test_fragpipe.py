@@ -6,6 +6,7 @@ import pandas as pd
 import pytest
 
 import msreport.reader
+import msreport.reader._reader
 
 
 @pytest.fixture(autouse=True)
@@ -350,6 +351,30 @@ def test_add_modification_localization_string_to_psm_evidence(test_reader):
     assert updated_table["Modification localization string"].tolist() == expected_localization_strings  # fmt: skip
 
 
+@pytest.mark.parametrize(
+    "prefix_column_tag, expected_column",
+    [
+        (True, "Modification localization string S1"),
+        (False, "S1 Modification localization string"),
+    ],
+)
+def test_add_modification_localization_string_with_filled_column(test_reader, prefix_column_tag, expected_column):
+    table = pd.DataFrame(
+        {
+            "S1 Localization": [
+                "M:15.9949@FIM(1.000)SPTLK;S:79.9663@FIMS(0.334)PTLK",
+                "",
+            ]
+        }
+    )
+    updated_table = test_reader._add_modification_localization_string(table, prefix_column_tag=prefix_column_tag)
+    assert expected_column in updated_table.columns
+    assert updated_table[expected_column].tolist() == [
+        "15.9949@3:1.000;79.9663@4:0.334",
+        "",
+    ]
+
+
 class TestImportExperimentAnnotation:
     def test_numeric_sample_names_are_read_as_text(self, tmp_path):
         annotation_path = tmp_path / "experiment_annotation.tsv"
@@ -445,7 +470,7 @@ class TestExtractFragpipeLocalizationProbabilities:
     ],
 )
 def test_extract_fragpipe_assigned_modifications(modifications_entry, sequence, expected_modifications):
-    extracted_modifications = msreport.reader._extract_fragpipe_assigned_modifications(
+    extracted_modifications = msreport.reader._reader._extract_fragpipe_assigned_modifications(
         modifications_entry, sequence
     )  # fmt: skip
 
@@ -459,7 +484,7 @@ def test_generate_modification_entries_from_assigned_modifications():
         "Modified sequence": ["[42.0106]STVHEILC[57.0215]K", "ATHGQTC[57.0215]AR"],
         "Modifications": ["0:42.0106;8:57.0215", "7:57.0215"],
     }
-    observed_result = msreport.reader._generate_modification_entries_from_assigned_modifications(
+    observed_result = msreport.reader._reader._generate_modification_entries_from_assigned_modifications(
         sequences, assigned_modifications
     )  # fmt:skip
     assert observed_result == expected_result

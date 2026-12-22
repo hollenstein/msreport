@@ -1221,7 +1221,7 @@ class FragPipeReader(ResultReader):
             if mapped_protein_fp == "":
                 mapped_proteins = [protein]
             else:
-                additional_mapped_proteins = msreport.reader._extract_protein_ids(
+                additional_mapped_proteins = _extract_protein_ids(
                     mapped_protein_fp.split(", ")
                 )
                 mapped_proteins = [protein] + additional_mapped_proteins
@@ -1337,9 +1337,7 @@ class FragPipeReader(ResultReader):
             localization_strings = []
             for localization in new_df[localization_column]:
                 localization_probabilities = (
-                    msreport.reader.extract_fragpipe_localization_probabilities(
-                        localization
-                    )
+                    extract_fragpipe_localization_probabilities(localization)
                 )
                 localization_string = msreport.peptidoform.make_localization_string(
                     localization_probabilities
@@ -2589,27 +2587,6 @@ def _find_remaining_substrings(strings: list[str], split_with: str) -> list[str]
     # Remove empty entries
     substrings = sorted(set(filter(None, substrings)))
     return substrings
-
-
-def _add_potential_contaminants(df: pd.DataFrame, contaminant_tag: str) -> pd.DataFrame:
-    """Adds a "Potential contaminant" column to the data frame.
-
-    "Potential contaminant" will be True if the "Representative protein" entry contains
-    the 'contaminant_tag', and otherwise False.
-
-    Args:
-        df: Dataframe to which the "Potential contaminant" column will be added.
-        contaminant_tag: String used to identify potential contaminants.
-
-    Returns:
-        A copy of the input dataframe, containing the "Potential contaminant" column.
-    """
-    # not tested #
-    df = df.copy()
-    df["Potential contaminant"] = df["Representative protein"].str.contains(
-        contaminant_tag
-    )
-    return df
 
 
 def _find_matching_files(

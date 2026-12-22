@@ -17,7 +17,6 @@ import numpy as np
 import pandas as pd
 
 import msreport.helper as helper
-import msreport.reader
 from msreport.qtable import Qtable
 
 
@@ -222,9 +221,7 @@ def write_html_coverage_map(
     protein_length = len(sequence)
 
     if displayed_name is None:
-        protein_name = msreport.reader._get_annotation_protein_name(
-            protein_entry, default_value=protein_id
-        )
+        protein_name = protein_entry.header_fields.get("protein_name", protein_id)
         if protein_name == protein_id:
             displayed_name = protein_id
         else:

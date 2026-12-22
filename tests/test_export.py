@@ -103,3 +103,38 @@ def test_amica_table_from_replaces_dashes_in_column_names(amica_qtable):
 def test_intensities_in_logspace(coverage_mask, expected_boundaries):
     boundaries = msreport.export._find_covered_region_boundaries(coverage_mask)
     assert boundaries == expected_boundaries
+
+
+@pytest.mark.parametrize(
+    "header_fields, expected_title",
+    [
+        ({"protein_name": "Actin, cytoplasmic 1"}, "Coverage map: Actin, cytoplasmic 1 (P60709)"),
+        ({}, "Coverage map: P60709"),
+    ],
+)
+def test_write_html_coverage_map_without_displayed_name(tmp_path, header_fields, expected_title):
+    class Protein:
+        header = "sp|P60709|ACTB_HUMAN"
+        sequence = "MDDDIAALVV"
+
+        def __init__(self, fields):
+            self.header_fields = fields
+
+    protein_db = {"P60709": Protein(header_fields)}
+    peptide_table = pd.DataFrame(
+        {
+            "Representative protein": ["P60709"],
+            "Start position": [1],
+            "End position": [4],
+        }
+    )
+    output_path = tmp_path / "coverage.html"
+    with pytest.warns(FutureWarning):
+        msreport.export.write_html_coverage_map(
+            str(output_path),
+            "P60709",
+            peptide_table,
+            protein_db,
+        )
+    html_text = output_path.read_text()
+    assert f"<title>{expected_title}</title>" in html_text
