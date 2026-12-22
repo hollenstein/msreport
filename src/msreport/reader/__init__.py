@@ -21,13 +21,9 @@ Standardized column names for quantitative values (if available in the software 
 - iBAQ intensity "sample name"
 """
 
-from ._reader import (
-    FragPipeReader,
-    MaxQuantReader,
+from ._annotate import (
     Protein,
     ProteinDatabase,
-    ResultReader,
-    SpectronautReader,
     add_ibaq_intensities,
     add_leading_proteins_annotation,
     add_peptide_positions,
@@ -36,12 +32,18 @@ from ._reader import (
     add_protein_site_annotation,
     add_protein_site_identifiers,
     add_sequence_coverage,
+    propagate_representative_protein,
+    sort_leading_proteins,
+)
+from ._reader import (
+    FragPipeReader,
+    MaxQuantReader,
+    ResultReader,
+    SpectronautReader,
     extract_fragpipe_localization_probabilities,
     extract_maxquant_localization_probabilities,
     extract_sample_names,
     extract_spectronaut_localization_probabilities,
-    propagate_representative_protein,
-    sort_leading_proteins,
 )
 
 __all__ = [
