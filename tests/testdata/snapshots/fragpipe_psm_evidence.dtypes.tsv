@@ -41,5 +41,6 @@ Mapped proteins	object
 Sample	object
 Protein reported by software	object
 Representative protein	object
+Potential contaminant	bool
 Modifications	object
 Modification localization string	object

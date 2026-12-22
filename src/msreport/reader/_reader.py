@@ -919,6 +919,9 @@ class FragPipeReader(ResultReader):
         self._warn_if_no_sample_columns(df.columns, self.filenames.get(which, which))
         df["Protein reported by software"] = _extract_protein_ids(df["Protein"])
         df["Representative protein"] = df["Protein reported by software"]
+        df["Potential contaminant"] = _mark_contaminants(
+            df["Protein"], self._contaminant_tag
+        )
         df["Mapped Proteins"] = self._collect_mapped_proteins(df)
         # Note that _add_protein_entries would need to be adapted for the peptide table.
         # df = self._add_protein_entries(df)
@@ -978,6 +981,9 @@ class FragPipeReader(ResultReader):
         #         'Indistinguishable Proteins' to the ion table.
         df["Protein reported by software"] = _extract_protein_ids(df["Protein"])
         df["Representative protein"] = df["Protein reported by software"]
+        df["Potential contaminant"] = _mark_contaminants(
+            df["Protein"], self._contaminant_tag
+        )
         df["Mapped Proteins"] = self._collect_mapped_proteins(df)
 
         if rename_columns:
@@ -1053,6 +1059,9 @@ class FragPipeReader(ResultReader):
         #         'Indistinguishable Proteins' to the ion table.
         df["Protein reported by software"] = _extract_protein_ids(df["Protein"])
         df["Representative protein"] = df["Protein reported by software"]
+        df["Potential contaminant"] = _mark_contaminants(
+            df["Protein"], self._contaminant_tag
+        )
         df["Mapped Proteins"] = self._collect_mapped_proteins(df)
 
         if rename_columns:
@@ -1093,6 +1102,9 @@ class FragPipeReader(ResultReader):
 
         df["Protein reported by software"] = _extract_protein_ids(df["Protein"])
         df["Representative protein"] = df["Protein reported by software"]
+        df["Potential contaminant"] = _mark_contaminants(
+            df["Protein"], self._contaminant_tag
+        )
         df["Mapped Proteins"] = self._collect_mapped_proteins(df)
 
         if rename_columns:
@@ -2157,7 +2169,7 @@ def _extract_protein_ids(entries: Iterable[str]) -> list[str]:
     return protein_ids
 
 
-def _mark_contaminants(entries: list[str], tag: str) -> list[bool]:
+def _mark_contaminants(entries: Iterable[str], tag: str) -> list[bool]:
     """Returns a list of booleans, True for each entry that contains the tag.
 
     Args:

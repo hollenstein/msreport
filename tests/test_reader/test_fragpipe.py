@@ -242,6 +242,31 @@ class TestImportIons:
         assert not (table["Mapped proteins"] == "").any()
 
 
+@pytest.mark.parametrize(
+    "method, source_path",
+    [
+        ("import_peptides", "combined_peptide.tsv"),
+        ("import_ions", "combined_ion.tsv"),
+        ("import_ion_evidence", "SampleA_1/ion.tsv"),
+        ("import_psm_evidence", "SampleA_1/psm.tsv"),
+    ],
+)
+class TestPotentialContaminantColumn:
+    def test_marks_only_contaminant_rows_as_bool(self, tmp_path, method, source_path):
+        table = pd.read_csv(f"./tests/testdata/fragpipe/{source_path}", sep="\t", dtype=str, keep_default_na=False)
+        table.loc[0, "Protein"] = "contam_sp|P00001|CONT1_TEST"
+        table.loc[1, "Protein"] = "sp|contam_P00002|CONT2_TEST"
+        target_path = tmp_path / source_path
+        target_path.parent.mkdir(parents=True, exist_ok=True)
+        table.to_csv(target_path, sep="\t", index=False)
+
+        result = getattr(msreport.reader.FragPipeReader(tmp_path, contaminant_tag="contam_"), method)()
+        columns = result.columns.tolist()
+        assert columns.index("Potential contaminant") == columns.index("Representative protein") + 1
+        assert result["Potential contaminant"].dtype == bool
+        assert result["Potential contaminant"].tolist() == [True, True] + [False] * (len(result) - 2)
+
+
 @pytest.mark.parametrize("method, filename", [("import_ion_evidence", "ion.tsv"), ("import_psm_evidence", "psm.tsv")])
 class TestReadSampleFolders:
     def test_samples_are_in_alphabetical_order(self, tmp_path, method, filename):

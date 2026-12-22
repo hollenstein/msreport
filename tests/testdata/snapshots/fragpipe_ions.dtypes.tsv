@@ -23,5 +23,6 @@ Intensity SampleA_1	float64
 Intensity SampleB_1	float64
 Protein reported by software	object
 Representative protein	object
+Potential contaminant	bool
 Modifications	object
 Ion ID	object

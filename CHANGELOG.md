@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- `reader.FragPipeReader.import_peptides`, `import_ions`, `import_ion_evidence` and `import_psm_evidence` now include a boolean `"Potential contaminant"` column directly after `"Representative protein"`, derived from the raw `"Protein"` entries.
+
 ### Changed
 - Errors for missing or ambiguous result files now name the folder, what was looked for and which files or sample folders were found. The new `errors.ReaderInputError` is a `ValueError` and replaces it for ambiguous or unspecified files, for a FragPipe manifest with a wrong number of columns, and when no sample folder contains the "ion.tsv" or "psm.tsv" files.
 
