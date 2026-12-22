@@ -1,4 +1,5 @@
 import os
+import warnings
 
 import numpy as np
 import pandas as pd
@@ -84,7 +85,9 @@ class TestFragPipeReader:
 
 class TestImportManifest:
     def test_manifest_file_processed_correctly(self, test_reader):
-        table = test_reader.import_manifest()
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", UserWarning)
+            table = test_reader.import_manifest()
         expected_manifest_table = pd.DataFrame(
             {
                 "Sample": ["SampleA_1", "SampleB_1"],
@@ -137,6 +140,12 @@ class TestImportManifest:
         manifest = self._write_temp_manifest_and_import_with_fragpipereader(tmp_path, manifest_content)  # fmt: skip
         pd.testing.assert_frame_equal(manifest, expected_manifest_table)
 
+    def test_import_manifest_warns_for_problematic_sample_name(self, tmp_path):
+        manifest_content = "\t".join(["C:\\rawfile.raw", "Total", "", "DDA"])
+        with pytest.warns(UserWarning, match=r"The sample names 'Total'"):
+            manifest = self._write_temp_manifest_and_import_with_fragpipereader(tmp_path, manifest_content)
+        assert manifest["Sample"].tolist() == ["Total"]
+
     def _write_temp_manifest_and_import_with_fragpipereader(self, path, manifest_content):  # fmt: skip
         with open(path / "fragpipe-files.fp-manifest", "w") as tmp:
             tmp.write(manifest_content)
@@ -160,6 +169,20 @@ class TestImportProteins:
     def test_non_existing_file_raises_error(self):
         with pytest.raises(FileNotFoundError):
             msreport.reader.FragPipeReader("non_existing_file").import_proteins()
+
+    def test_import_proteins_without_quantity_columns_warns(self, tmp_path):
+        protein_table = pd.DataFrame(
+            {
+                "Protein": ["sp|P60709|ACTB_HUMAN"],
+                "Protein ID": ["P60709"],
+                "Indistinguishable Proteins": [""],
+            }
+        )
+        protein_table.to_csv(tmp_path / "combined_protein.tsv", sep="\t", index=False)
+        reader = msreport.reader.FragPipeReader(str(tmp_path))
+        with pytest.warns(UserWarning, match=r"No sample quantity columns were found in 'combined_protein\.tsv'"):
+            result = reader.import_proteins()
+        assert result["Representative protein"].tolist() == ["P60709"]
 
 
 class TestImportPeptides:
@@ -370,6 +393,14 @@ class TestImportExperimentAnnotation:
         assert design["Channel"].tolist() == ["126", "127N", "127C"]
         assert design["Channel"].dtype == object
         assert design["Plex"].dtype == np.int64
+
+    def test_warns_for_problematic_sample_name(self, tmp_path):
+        annotation_path = tmp_path / "experiment_annotation.tsv"
+        annotation_path.write_text("channel\tsample\tplex\n126\tHeLa_Total\t1\n")
+        reader = msreport.reader.FragPipeReader(str(tmp_path))
+        with pytest.warns(UserWarning, match=r"The sample names 'HeLa_Total'"):
+            design = reader.import_experiment_annotation(filename=annotation_path.name)
+        assert design["Sample"].tolist() == ["HeLa_Total"]
 
 
 class TestExtractFragpipeLocalizationProbabilities:

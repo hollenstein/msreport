@@ -4,6 +4,8 @@ import pytest
 
 import msreport.reader
 
+pytestmark = pytest.mark.filterwarnings("error::UserWarning")
+
 
 class TestMaxQuantSnapshots:
     @pytest.fixture(autouse=True)

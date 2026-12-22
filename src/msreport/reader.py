@@ -140,6 +140,30 @@ class ResultReader:
         columns = helper.find_columns(df, tag, must_be_substring=False)
         return self._drop_columns(df, columns)
 
+    def _sample_name_tags(self) -> list[str]:
+        raw_tags = [
+            *self.sample_column_tags,
+            *self.column_tag_mapping.keys(),
+            *self.column_tag_mapping.values(),
+        ]
+        return list(dict.fromkeys(tag.strip() for tag in raw_tags if tag.strip()))
+
+    def _warn_if_no_sample_columns(self, columns: Iterable[str], filename: str) -> None:
+        raw_tags = list(
+            dict.fromkeys([*self.sample_column_tags, *self.column_tag_mapping.keys()])
+        )
+        if any(tag in col for col in columns for tag in raw_tags):
+            return
+        preview = ", ".join(repr(tag) for tag in raw_tags)
+        warnings.warn(
+            f"No sample quantity columns were found in {filename!r} "
+            f"(looked for: {preview}). The file may be a different report type, "
+            "or the software changed its column names. The imported table contains "
+            "no quantitative values.",
+            UserWarning,
+            stacklevel=3,
+        )
+
     def _add_data_directory(self, path) -> None:
         self.data_directory = path
 
@@ -284,7 +308,9 @@ class MaxQuantReader(ResultReader):
         Returns:
             A dataframe containing the processed protein table.
         """
-        df = self._read_file("proteins" if filename is None else filename)
+        which = "proteins" if filename is None else filename
+        df = self._read_file(which)
+        self._warn_if_no_sample_columns(df.columns, self.filenames.get(which, which))
         df = self._add_protein_entries(df)
 
         if drop_decoy:
@@ -328,7 +354,9 @@ class MaxQuantReader(ResultReader):
             A dataframe containing the processed peptide table.
         """
         # TODO: not tested
-        df = self._read_file("peptides" if filename is None else filename)
+        which = "peptides" if filename is None else filename
+        df = self._read_file(which)
+        self._warn_if_no_sample_columns(df.columns, self.filenames.get(which, which))
         df["Protein reported by software"] = _extract_protein_ids(
             df["Leading razor protein"]
         )
@@ -770,6 +798,7 @@ class FragPipeReader(ResultReader):
         if sort:
             design.sort_values(by=["Experiment", "Replicate"], inplace=True)
             design.reset_index(drop=True, inplace=True)
+        self._warn_problematic_sample_names(design["Sample"])
         return design
 
     def import_experiment_annotation(
@@ -827,7 +856,27 @@ class FragPipeReader(ResultReader):
             design.sort_values(by=["Experiment", "Replicate"], inplace=True)
             design.reset_index(drop=True, inplace=True)
 
+        self._warn_problematic_sample_names(design["Sample"])
         return design
+
+    def _warn_problematic_sample_names(self, sample_names: Iterable[str]) -> None:
+        problematic_names = _find_problematic_sample_names(
+            sample_names, self._sample_name_tags()
+        )
+        if not problematic_names:
+            return
+        names = ", ".join(repr(name) for name in problematic_names)
+        warnings.warn(
+            f"The sample names {names} are reserved words or contain a column tag "
+            "of the FragPipe tables (for example 'Intensity' or 'Spectral Count'). "
+            "The columns of these samples get wrong names when a protein, peptide "
+            "or ion table is imported, or are not found by functions that select "
+            "sample columns by tag. Rename the samples in FragPipe (experiment and "
+            "bioreplicate, or the sample names in the experiment annotation file), "
+            "or rename the columns of the imported table by hand.",
+            UserWarning,
+            stacklevel=3,
+        )
 
     def import_proteins(
         self,
@@ -871,7 +920,9 @@ class FragPipeReader(ResultReader):
         Returns:
             A dataframe containing the processed protein table.
         """
-        df = self._read_file("proteins" if filename is None else filename)
+        which = "proteins" if filename is None else filename
+        df = self._read_file(which)
+        self._warn_if_no_sample_columns(df.columns, self.filenames.get(which, which))
         df = self._add_protein_entries(df)
         if drop_protein_info:
             df = self._drop_columns(df, self.protein_info_columns)
@@ -906,7 +957,9 @@ class FragPipeReader(ResultReader):
             A dataframe containing the processed peptide table.
         """
         # TODO: not tested
-        df = self._read_file("peptides" if filename is None else filename)
+        which = "peptides" if filename is None else filename
+        df = self._read_file(which)
+        self._warn_if_no_sample_columns(df.columns, self.filenames.get(which, which))
         df["Protein reported by software"] = _extract_protein_ids(df["Protein"])
         df["Representative protein"] = df["Protein reported by software"]
         df["Mapped Proteins"] = self._collect_mapped_proteins(df)
@@ -960,7 +1013,9 @@ class FragPipeReader(ResultReader):
             A DataFrame containing the processed ion table.
         """
         # TODO: not tested #
-        df = self._read_file("ions" if filename is None else filename)
+        which = "ions" if filename is None else filename
+        df = self._read_file(which)
+        self._warn_if_no_sample_columns(df.columns, self.filenames.get(which, which))
 
         # FUTURE: replace this by _add_protein_entries(df, False) if FragPipe adds
         #         'Indistinguishable Proteins' to the ion table.
@@ -1533,6 +1588,22 @@ class SpectronautReader(ResultReader):
         if sort:
             df = df.sort_values(by=["Experiment", "Replicate"]).reset_index(drop=True)
 
+        problematic_names = _find_problematic_sample_names(
+            df["Run label"], self._sample_name_tags()
+        )
+        if problematic_names:
+            names = ", ".join(repr(name) for name in problematic_names)
+            warnings.warn(
+                f"The run labels {names} are reserved words or contain a column tag "
+                "of the Spectronaut tables (for example 'Intensity'). The columns of "
+                "these runs get wrong names when a protein or peptide table is "
+                "imported, or are not found by functions that select sample columns "
+                "by tag. Rename the run labels in Spectronaut, or rename the columns "
+                "of the imported table by hand.",
+                UserWarning,
+                stacklevel=2,
+            )
+
         return df
 
     def import_proteins(
@@ -1599,6 +1670,7 @@ class SpectronautReader(ResultReader):
             filename = filenames[0]
 
         df = self._read_file(filename)
+        self._warn_if_no_sample_columns(df.columns, filename)
         df = self._tidy_up_sample_columns(df)
         df = self._add_protein_entries(df)
         if drop_protein_info:
@@ -1665,6 +1737,7 @@ class SpectronautReader(ResultReader):
             filename = filenames[0]
 
         df = self._read_file(filename)
+        self._warn_if_no_sample_columns(df.columns, filename)
         df = self._tidy_up_sample_columns(df)
         df = self._add_protein_entries(df)
         if rename_columns:
@@ -2981,6 +3054,34 @@ def _get_annotation_molecular_weight(protein_entry: Protein, default_value: Any)
     monoisotopic_mass = helper.calculate_monoisotopic_mass(protein_entry.sequence)
     molecular_weight_kda = round(monoisotopic_mass / 1000, 2)
     return molecular_weight_kda
+
+
+def _find_problematic_sample_names(
+    sample_names: Iterable[str], tags: Iterable[str]
+) -> list[str]:
+    tag_list = list(tags)
+    colliding_suffixes = tuple(
+        dict.fromkeys(
+            long.removesuffix(f" {short}")
+            for long in tag_list
+            for short in tag_list
+            if long.endswith(f" {short}")
+        )
+    )
+    problematic: list[str] = []
+    seen: set[str] = set()
+    for name in sample_names:
+        if not isinstance(name, str) or name in seen:
+            continue
+        is_reserved = name.lower() in {"total", "combined"}
+        has_tag = any(tag in name for tag in tag_list)
+        collides_with_tag = bool(colliding_suffixes) and name.endswith(
+            colliding_suffixes
+        )
+        if is_reserved or has_tag or collides_with_tag:
+            problematic.append(name)
+            seen.add(name)
+    return problematic
 
 
 def _warn_proteins_not_in_db(missing_ids: list[str], stacklevel: int = 3) -> None:

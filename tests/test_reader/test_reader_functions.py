@@ -698,3 +698,33 @@ class TestWarnProteinsNotInDb:
         message = str(warning.message)
         assert "7 protein IDs (6 unique)" in message
         assert "First 5: 'M1', 'M2', 'M3', 'M4', 'M5'." in message
+
+
+class TestFindProblematicSampleNames:
+    def test_detects_reserved_and_tag_collisions_for_fragpipe(self):
+        tags = msreport.reader.FragPipeReader("")._sample_name_tags()
+        names = [
+            "SampleA_1",
+            "Total",
+            "HeLa_Total",
+            "HeLa_Total_1",
+            "Intensity_low",
+            "Unique",
+            "WT_MaxLFQ",
+            "ctrl_1",
+            "intensity_low",
+            np.nan,
+            "Total",
+        ]
+        assert msreport.reader._find_problematic_sample_names(names, tags) == [
+            "Total",
+            "HeLa_Total",
+            "Intensity_low",
+            "Unique",
+            "WT_MaxLFQ",
+        ]
+
+    def test_ignores_non_colliding_spectronaut_tag_prefixes(self):
+        tags = msreport.reader.SpectronautReader("")._sample_name_tags()
+        names = ["Ion", "iBAQ", "Quantified", "Intensity_low"]
+        assert msreport.reader._find_problematic_sample_names(names, tags) == ["Intensity_low"]

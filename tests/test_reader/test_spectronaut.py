@@ -40,6 +40,32 @@ class TestSpectronautReader:
             table = reader.import_ion_evidence(filename=report_path.name)
         assert (table["Modification localization string"] == "").all()
 
+    def test_import_design_warns_for_problematic_run_label(self, tmp_path):
+        design_table = pd.DataFrame(
+            {
+                "Replicate": ["1"],
+                "Condition": ["Ctrl"],
+                "File Name": ["run1.raw"],
+                "Run Label": ["Intensity_low"],
+            }
+        )
+        design_path = tmp_path / "ConditionSetup.tsv"
+        design_table.to_csv(design_path, sep="\t", index=False)
+
+        reader = msreport.reader.SpectronautReader(str(tmp_path))
+        with pytest.warns(UserWarning, match=r"The run labels 'Intensity_low'"):
+            result = reader.import_design(filename=design_path.name)
+        assert result["Run label"].tolist() == ["Intensity_low"]
+
+    def test_import_proteins_with_long_report_warns_and_lists_all_tags(self):
+        reader = msreport.reader.SpectronautReader("./tests/testdata/spectronaut_synthetic")
+        with pytest.warns(
+            UserWarning,
+            match=r"No sample quantity columns were found in 'synthetic_ion_evidence\.tsv'.*\.PEP\.Quantity",
+        ):
+            table = reader.import_proteins(filename="synthetic_ion_evidence.tsv")
+        assert "Representative protein" in table.columns
+
 
 class TestExtractSpectronautLocalizationProbabilities:
     def test_extract_single_modification_with_merged_amino_acid_entries(self):
