@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [0.0.36] - 2026-12-23
+
+Reader package refactor, zip input, clearer import errors and fixes
 
 ### Added
 - Added documentation pages for importing results (`docs/importing-results.md`) and for the standardized tables (`docs/standardized-tables.md`).
@@ -11,15 +13,25 @@
 - `reader.MaxQuantReader`, `reader.FragPipeReader` and `reader.SpectronautReader` now check the result path when they are created instead of at the first import, so a missing folder, a missing folder inside a zip file, a file path or an invalid zip file fails immediately. The folder must therefore exist before the reader is created, also if only absolute file paths are passed to the import methods. Passing `""` stays valid and refers to the current folder. A result path that is a file now raises `NotADirectoryError` (previously some imports raised `FileNotFoundError`).
 - Errors for missing or ambiguous result files now name the folder, what was looked for and which files or sample folders were found. The new `errors.ReaderInputError` is a `ValueError` and replaces it for ambiguous or unspecified files, for a FragPipe manifest with a wrong number of columns, and when no sample folder contains the "ion.tsv" or "psm.tsv" files.
 - Importing a table that lacks a needed column, for example a table of the wrong program or report type, now raises the new `errors.MissingColumnsError` that names the file, the missing columns and the first columns found. It is a `ReaderInputError` and also a `KeyError`, so code that catches the previous `KeyError` keeps working.
+- `reader.FragPipeReader.import_manifest`, `import_experiment_annotation` and `reader.SpectronautReader.import_design` now emit a warning when sample names or run labels are reserved words or contain a column tag; for the two `FragPipeReader` methods, this also includes names that end with `Total`, `Unique` or `MaxLFQ` (such as `HeLa_Total` before `Spectral Count`), which collide with multi-word column tags. Imported tables are unchanged.
+- Importing a wide protein, peptide or ion table now emits a warning when no column name contains a recognized quantity tag, listing all raw tags that were checked. Because the check matches any column containing a tag, total columns count as well, so a table that lost its per-sample columns but still has total columns with a tag gets no warning. Imported tables are unchanged.
 - `ProteinsNotInFastaWarning` now reports how many protein IDs (total and unique) were missing from the FASTA database and lists only the first five unique IDs instead of all of them.
+- `reader.MaxQuantReader(isobar=True)` now emits a `UserWarning` stating that the argument has no effect. Previously, it was silently ignored.
 
 ### Fixed
 - Fixed `reader.FragPipeReader.import_manifest` turning numeric bioreplicates into floats (e.g. `"1.0"`, producing sample `"S_1.0"`) when other rows in the same manifest have empty bioreplicates. Manifest columns are now read as text so empty values and experiment names stay as written (e.g. `"001"` instead of `"1"`), and each whole-number bioreplicate is normalized on its own the way FragPipe writes it (e.g. `"01"` becomes `"1"`).
 - Corrected docstrings and outdated comments in the `reader` module, including the FragPipe `"Potential contaminant"` note, `MaxQuantReader(isobar=...)`, `SpectronautReader.import_proteins(drop_protein_info=...)`, and in-place vs. copy behavior of the annotation functions.
 - Comma-separated ".csv" files are now read with a comma delimiter instead of a tab, so `reader.SpectronautReader` can import comma-separated ".csv" reports while tab-separated ".csv" files keep working.
-- The row order of `reader.FragPipeReader.import_ion_evidence` and `reader.FragPipeReader.import_psm_evidence` no longer depends on the file system; sample folders are always read in alphabetical order.
+- The row order of `reader.FragPipeReader.import_ion_evidence` and `reader.FragPipeReader.import_psm_evidence` no longer depends on the file system; sample folders are always read in alphabetical order. Also, `"Sample"` is now the sample folder name even when `filename` contains a subfolder (for example `"sub/ion.tsv"`).
+- Fixed `reader.add_protein_site_annotation` and `reader.add_protein_site_identifiers` silently annotating site `0` and negative sites from the end of the protein and failing on missing proteins or out-of-range sites. Both now warn; `add_protein_site_annotation` adds empty strings and `add_protein_site_identifiers` writes the position without the residue.
+- Fixed `reader.SpectronautReader.import_ion_evidence` failing when `EG.PTMLocalizationProbabilities` is missing or contains empty/`NaN` entries (now warns and adds an empty `"Modification localization string"` column when the column is absent; empty entries give an empty string).
+- Fixed `reader.FragPipeReader.import_experiment_annotation` failing with an `AttributeError` when all sample names are numeric; the `sample` column is now read as text.
+- Changing `filenames` of a `reader.MaxQuantReader` or `filetags` of a `reader.SpectronautReader` no longer changes the defaults of all other readers of that class.
+- Fixed `reader.FragPipeReader.import_psm_evidence` failing with a `KeyError` for localization columns whose name starts with one of the letters of `" Best Localization"` (for example `n:42.0106 Best Localization`).
 
 ### Internal
+- Turned `msreport.reader` into a package with submodules `reader/_reader.py`, `reader/_annotate.py`, `reader/_files.py` and `reader/_columns.py`, re-exporting all 20 public names in `reader.__all__`. `__module__` is now `msreport.reader._reader` or `msreport.reader._annotate`, `from msreport.reader import *` no longer imports third-party modules such as `np` or `pd`, and private names are no longer exposed on `msreport.reader`.
+- Added snapshot tests for the reader module (`tests/test_reader/test_snapshots.py`) with synthetic Spectronaut test fixtures, plus characterization tests for peptide position and protein site functions.
 - All file access of the readers goes through one private module, `reader/_files.py`.
 
 ## [0.0.35] - 2026-12-21

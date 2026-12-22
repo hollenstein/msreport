@@ -1,6 +1,6 @@
 [project]
 name = "msreport"
-version = "0.0.35"
+version = "0.0.36"
 description = "Post processing and analysis of quantitative proteomics data"
 readme = "README.md"
 license = "Apache-2.0"
