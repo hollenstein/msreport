@@ -9,6 +9,7 @@
 ### Changed
 - `reader.MaxQuantReader`, `reader.FragPipeReader` and `reader.SpectronautReader` now check the result path when they are created instead of at the first import, so a missing folder, a missing folder inside a zip file, a file path or an invalid zip file fails immediately. The folder must therefore exist before the reader is created, also if only absolute file paths are passed to the import methods. Passing `""` stays valid and refers to the current folder.
 - Errors for missing or ambiguous result files now name the folder, what was looked for and which files or sample folders were found. The new `errors.ReaderInputError` is a `ValueError` and replaces it for ambiguous or unspecified files, for a FragPipe manifest with a wrong number of columns, and when no sample folder contains the "ion.tsv" or "psm.tsv" files.
+- Importing a table that lacks a needed column, for example a table of the wrong program or report type, now raises the new `errors.MissingColumnsError` that names the file, the missing columns and the first columns found. It is a `ReaderInputError` and also a `KeyError`, so code that catches the previous `KeyError` keeps working.
 
 ### Fixed
 - Corrected docstrings and outdated comments in the `reader` module, including the FragPipe `"Potential contaminant"` note, `MaxQuantReader(isobar=...)`, `SpectronautReader.import_proteins(drop_protein_info=...)`, and in-place vs. copy behavior of the annotation functions.

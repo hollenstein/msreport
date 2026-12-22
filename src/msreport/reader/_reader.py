@@ -10,6 +10,7 @@ import msreport.helper as helper
 import msreport.peptidoform
 from msreport.errors import ReaderInputError
 from msreport.reader import _files
+from msreport.reader._columns import require_columns
 
 
 class ResultReader:
@@ -94,6 +95,11 @@ class ResultReader:
         """Returns a new data frame without columns containing 'tag'."""
         columns = helper.find_columns(df, tag, must_be_substring=False)
         return self._drop_columns(df, columns)
+
+    def _source_columns(self, name: str) -> tuple[str, ...]:
+        """Returns all column names that are called 'name' after renaming."""
+        sources = [old for old, new in self.column_mapping.items() if new == name]
+        return (*sources, name)
 
     def _sample_name_tags(self) -> list[str]:
         raw_tags = [
@@ -271,10 +277,26 @@ class MaxQuantReader(ResultReader):
 
         Returns:
             A dataframe containing the processed protein table.
+
+        Raises:
+            MissingColumnsError: If the table lacks a column that is needed for the
+                import.
         """
         which = "proteins" if filename is None else filename
         df = self._read_file(which)
-        self._warn_if_no_sample_columns(df.columns, self.filenames.get(which, which))
+        filename = self.filenames.get(which, which)
+        required = ["Majority protein IDs", "Peptide counts (all)"]
+        if drop_decoy:
+            required.append("Reverse")
+        if drop_idbysite:
+            required.append("Only identified by site")
+        require_columns(
+            df.columns,
+            required,
+            table='MaxQuant protein table ("proteinGroups.txt")',
+            source=f"'{filename}' in '{self.data_directory}'",
+        )
+        self._warn_if_no_sample_columns(df.columns, filename)
         df = self._add_protein_entries(df)
 
         if drop_decoy:
@@ -316,10 +338,24 @@ class MaxQuantReader(ResultReader):
 
         Returns:
             A dataframe containing the processed peptide table.
+
+        Raises:
+            MissingColumnsError: If the table lacks a column that is needed for the
+                import.
         """
         which = "peptides" if filename is None else filename
         df = self._read_file(which)
-        self._warn_if_no_sample_columns(df.columns, self.filenames.get(which, which))
+        filename = self.filenames.get(which, which)
+        required = ["Leading razor protein"]
+        if drop_decoy:
+            required.append("Reverse")
+        require_columns(
+            df.columns,
+            required,
+            table='MaxQuant peptide table ("peptides.txt")',
+            source=f"'{filename}' in '{self.data_directory}'",
+        )
+        self._warn_if_no_sample_columns(df.columns, filename)
         df["Protein reported by software"] = _extract_protein_ids(
             df["Leading razor protein"]
         )
@@ -372,8 +408,26 @@ class MaxQuantReader(ResultReader):
 
         Returns:
             A dataframe containing the processed ion table.
+
+        Raises:
+            MissingColumnsError: If the table lacks a column that is needed for the
+                import.
         """
-        df = self._read_file("ion_evidence" if filename is None else filename)
+        which = "ion_evidence" if filename is None else filename
+        df = self._read_file(which)
+        filename = self.filenames.get(which, which)
+        required: list[str | tuple[str, ...]] = ["Leading razor protein"]
+        if drop_decoy:
+            required.append("Reverse")
+        if rewrite_modifications and rename_columns:
+            for name in ["Peptide sequence", "Modified sequence", "Charge"]:
+                required.append(self._source_columns(name))
+        require_columns(
+            df.columns,
+            required,
+            table='MaxQuant ion evidence table ("evidence.txt")',
+            source=f"'{filename}' in '{self.data_directory}'",
+        )
         df["Protein reported by software"] = _extract_protein_ids(
             df["Leading razor protein"]
         )
@@ -801,7 +855,9 @@ class FragPipeReader(ResultReader):
             "Sample", "Experiment", "Replicate", "Channel", and "Plex".
 
         Raises:
-            FileNotFoundError: If the specified manifest file does not exist.
+            FileNotFoundError: If the experiment annotation file does not exist.
+            MissingColumnsError: If the table lacks a column that is needed for the
+                import.
         """
         if filename is None:
             filename = self.filenames["experiment_annotation"]
@@ -810,6 +866,12 @@ class FragPipeReader(ResultReader):
             filename,
             fill_missing_text=False,
             dtype={"sample": str},
+        )
+        require_columns(
+            annotation.columns,
+            ["sample", "channel", "plex"],
+            table='FragPipe experiment annotation ("experiment_annotation.tsv")',
+            source=f"'{filename}' in '{self.data_directory}'",
         )
 
         design = pd.DataFrame(
@@ -890,10 +952,24 @@ class FragPipeReader(ResultReader):
 
         Returns:
             A dataframe containing the processed protein table.
+
+        Raises:
+            MissingColumnsError: If the table lacks a column that is needed for the
+                import.
         """
         which = "proteins" if filename is None else filename
         df = self._read_file(which)
-        self._warn_if_no_sample_columns(df.columns, self.filenames.get(which, which))
+        filename = self.filenames.get(which, which)
+        required = ["Protein"]
+        if not self._sil:
+            required.append("Indistinguishable Proteins")
+        require_columns(
+            df.columns,
+            required,
+            table='FragPipe protein table ("combined_protein.tsv" or "protein.tsv")',
+            source=f"'{filename}' in '{self.data_directory}'",
+        )
+        self._warn_if_no_sample_columns(df.columns, filename)
         df = self._add_protein_entries(df)
         if drop_protein_info:
             df = self._drop_columns(df, self.protein_info_columns)
@@ -930,10 +1006,21 @@ class FragPipeReader(ResultReader):
 
         Returns:
             A dataframe containing the processed peptide table.
+
+        Raises:
+            MissingColumnsError: If the table lacks a column that is needed for the
+                import.
         """
         which = "peptides" if filename is None else filename
         df = self._read_file(which)
-        self._warn_if_no_sample_columns(df.columns, self.filenames.get(which, which))
+        filename = self.filenames.get(which, which)
+        require_columns(
+            df.columns,
+            ["Protein", "Mapped Proteins"],
+            table='FragPipe peptide table ("combined_peptide.tsv" or "peptide.tsv")',
+            source=f"'{filename}' in '{self.data_directory}'",
+        )
+        self._warn_if_no_sample_columns(df.columns, filename)
         df["Protein reported by software"] = _extract_protein_ids(df["Protein"])
         df["Representative protein"] = df["Protein reported by software"]
         df["Potential contaminant"] = _mark_contaminants(
@@ -992,10 +1079,25 @@ class FragPipeReader(ResultReader):
 
         Returns:
             A DataFrame containing the processed ion table.
+
+        Raises:
+            MissingColumnsError: If the table lacks a column that is needed for the
+                import.
         """
         which = "ions" if filename is None else filename
         df = self._read_file(which)
-        self._warn_if_no_sample_columns(df.columns, self.filenames.get(which, which))
+        filename = self.filenames.get(which, which)
+        required: list[str | tuple[str, ...]] = ["Protein", "Mapped Proteins"]
+        if rewrite_modifications and rename_columns:
+            for name in ["Peptide sequence", "Modified sequence", "Charge"]:
+                required.append(self._source_columns(name))
+        require_columns(
+            df.columns,
+            required,
+            table='FragPipe ion table ("combined_ion.tsv" or "ion.tsv")',
+            source=f"'{filename}' in '{self.data_directory}'",
+        )
+        self._warn_if_no_sample_columns(df.columns, filename)
 
         # FUTURE: replace this by _add_protein_entries(df, False) if FragPipe adds
         #         'Indistinguishable Proteins' to the ion table.
@@ -1068,10 +1170,26 @@ class FragPipeReader(ResultReader):
 
         Raises:
             ReaderInputError: If no sample folder contains the file.
+            MissingColumnsError: If the table lacks a column that is needed for the
+                import.
         """
         if filename is None:
             filename = self.default_filenames["ion_evidence"]
         df = self._read_sample_tables(filename)
+        required: list[str | tuple[str, ...]] = [
+            "Protein",
+            "Mapped Proteins",
+            "Modified Sequence",
+            "Charge",
+        ]
+        if rewrite_modifications and rename_columns:
+            required.append(self._source_columns("Peptide sequence"))
+        require_columns(
+            df.columns,
+            required,
+            table='FragPipe ion tables of the samples ("ion.tsv")',
+            source=f"'<sample>/{filename}' in '{self.data_directory}'",
+        )
 
         # --- Process dataframe --- #
         df["Ion ID"] = df["Modified Sequence"] + "_c" + df["Charge"].astype(str)
@@ -1125,10 +1243,22 @@ class FragPipeReader(ResultReader):
 
         Raises:
             ReaderInputError: If no sample folder contains the file.
+            MissingColumnsError: If the table lacks a column that is needed for the
+                import.
         """
         if filename is None:
             filename = self.default_filenames["psm_evidence"]
         df = self._read_sample_tables(filename)
+        required: list[str | tuple[str, ...]] = ["Protein", "Mapped Proteins"]
+        if rewrite_modifications and rename_columns:
+            for name in ["Peptide sequence", "Assigned Modifications"]:
+                required.append(self._source_columns(name))
+        require_columns(
+            df.columns,
+            required,
+            table='FragPipe PSM tables of the samples ("psm.tsv")',
+            source=f"'<sample>/{filename}' in '{self.data_directory}'",
+        )
 
         df["Protein reported by software"] = _extract_protein_ids(df["Protein"])
         df["Representative protein"] = df["Protein reported by software"]
@@ -1553,12 +1683,22 @@ class SpectronautReader(ResultReader):
 
         Returns:
             A dataframe containing the processed design table.
+
+        Raises:
+            MissingColumnsError: If the table lacks a column that is needed for the
+                import.
         """
         filetag = self.filetags["design"] if filetag is None else filetag
         filename = self._select_file(
             filename, filetag, "Spectronaut ConditionSetup file"
         )
         df = self._read_file(filename)
+        require_columns(
+            df.columns,
+            ["Condition", "Replicate", "File Name", "Run Label"],
+            table="Spectronaut ConditionSetup file",
+            source=f"'{filename}' in '{self.data_directory}'",
+        )
         df["Sample"] = df["Condition"].astype(str) + "_" + df["Replicate"].astype(str)
         df = pd.DataFrame(
             {
@@ -1632,12 +1772,22 @@ class SpectronautReader(ResultReader):
 
         Returns:
             A dataframe containing the processed protein table.
+
+        Raises:
+            MissingColumnsError: If the table lacks a column that is needed for the
+                import.
         """
         filetag = self.filetags["proteins"] if filetag is None else filetag
         filename = self._select_file(filename, filetag, "Spectronaut protein report")
         df = self._read_file(filename)
-        self._warn_if_no_sample_columns(df.columns, filename)
         df = self._tidy_up_sample_columns(df)
+        require_columns(
+            df.columns,
+            ["PG.ProteinAccessions"],
+            table="Spectronaut protein report",
+            source=f"'{filename}' in '{self.data_directory}'",
+        )
+        self._warn_if_no_sample_columns(df.columns, filename)
         df = self._add_protein_entries(df)
         if drop_protein_info:
             df = self._drop_columns(df, self.protein_info_columns)
@@ -1682,11 +1832,21 @@ class SpectronautReader(ResultReader):
 
         Returns:
             A dataframe containing the processed protein table.
+
+        Raises:
+            MissingColumnsError: If the table lacks a column that is needed for the
+                import.
         """
         filename = self._select_file(filename, filetag, "Spectronaut peptide report")
         df = self._read_file(filename)
-        self._warn_if_no_sample_columns(df.columns, filename)
         df = self._tidy_up_sample_columns(df)
+        require_columns(
+            df.columns,
+            ["PG.ProteinAccessions"],
+            table="Spectronaut peptide report",
+            source=f"'{filename}' in '{self.data_directory}'",
+        )
+        self._warn_if_no_sample_columns(df.columns, filename)
         df = self._add_protein_entries(df)
         if rename_columns:
             df = self._rename_columns(df, prefix_column_tags)
@@ -1733,10 +1893,24 @@ class SpectronautReader(ResultReader):
 
         Returns:
             A dataframe containing the processed ion table.
+
+        Raises:
+            MissingColumnsError: If the table lacks a column that is needed for the
+                import.
         """
         filename = self._select_file(filename, filetag, "Spectronaut precursor report")
         df = self._read_file(filename)
         df = self._tidy_up_sample_columns(df)
+        required: list[str | tuple[str, ...]] = ["PG.ProteinAccessions"]
+        if rewrite_modifications and rename_columns:
+            for name in ["Peptide sequence", "Modified sequence", "Charge"]:
+                required.append(self._source_columns(name))
+        require_columns(
+            df.columns,
+            required,
+            table="Spectronaut precursor report",
+            source=f"'{filename}' in '{self.data_directory}'",
+        )
         df = self._add_protein_entries(df)
         if rename_columns:
             df = self._rename_columns(df, True)
