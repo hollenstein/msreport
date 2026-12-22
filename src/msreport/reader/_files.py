@@ -94,7 +94,7 @@ def read_table(
     location: str | os.PathLike[str],
     name: str,
     *,
-    sep: str = "\t",
+    sep: str | None = None,
     fill_missing_text: bool = True,
     **read_csv_kwargs,
 ) -> pd.DataFrame:
@@ -103,7 +103,10 @@ def read_table(
     Args:
         location: Folder that contains the file.
         name: Name of the file.
-        sep: Delimiter of the file.
+        sep: Delimiter of the file. If None, tabs are used, except for ".csv" files
+            (case-insensitive), which are read with a tab if the first line contains a
+            tab and with a comma otherwise. Semicolon-separated files and files with a
+            decimal comma are not supported.
         fill_missing_text: If True, missing values in text columns are replaced by
             empty strings.
         **read_csv_kwargs: Additional arguments for `pandas.read_csv`.
@@ -116,7 +119,8 @@ def read_table(
         path = _file_path(root, name)
         if not path.is_file():
             raise _file_not_found_error(location, root, name)
-        df = pd.read_csv(path, sep=sep, low_memory=False, **read_csv_kwargs)
+        delimiter = _detect_separator(path) if sep is None else sep
+        df = pd.read_csv(path, sep=delimiter, low_memory=False, **read_csv_kwargs)
 
     if fill_missing_text:
         # pyrefly: ignore[no-matching-overload]
@@ -151,6 +155,16 @@ def _open_root(location: str | os.PathLike[str]) -> Iterator[pathlib.Path]:
 def _file_path(root: pathlib.Path, name: str) -> pathlib.Path:
     """Returns the path of a file; "~" is expanded if the root is the current folder."""
     return pathlib.Path(os.path.expanduser(root / name))
+
+
+def _detect_separator(path: pathlib.Path) -> str:
+    if not path.name.lower().endswith(".csv"):
+        return "\t"
+    with path.open("rb") as file:
+        first_line = file.readline()
+    if not first_line or b"\t" in first_line:
+        return "\t"
+    return ","
 
 
 def _list_names(root: pathlib.Path) -> tuple[list[str], list[str]]:

@@ -96,6 +96,22 @@ class TestReadTable:
         with pytest.raises(FileNotFoundError, match="no files in this folder"):
             _files.read_table(tmp_path, "a.tsv")
 
+    @pytest.mark.parametrize(
+        "name, content, sep",
+        [
+            ("a.tsv", "A\tB\n1\tx\n", None),
+            ("a.csv", "A,B\n1,x\n", None),
+            ("a.CSV", "A\tB\n1\tx\n", None),
+            ("a.txt", "A;B\n1;x\n", ";"),
+        ],
+        ids=["tsv", "comma_csv", "tab_csv", "explicit_sep"],
+    )
+    def test_detects_separator(self, tmp_path, name, content, sep):
+        (tmp_path / name).write_text(content, encoding="utf-8")
+        table = _files.read_table(tmp_path, name, sep=sep)
+        assert table.columns.tolist() == ["A", "B"]
+        assert table.iloc[0].tolist() == [1, "x"]
+
     @pytest.mark.parametrize("location, name", [("~", "a.tsv"), ("", "~/a.tsv")])
     def test_home_folder_is_expanded(self, make_files, monkeypatch, location, name):
         home = make_files("a.tsv")

@@ -27,13 +27,15 @@ class ResultReader:
         self.data_directory = ""
         self.filenames = {}
 
-    def _read_file(self, which: str, sep: str = "\t") -> pd.DataFrame:
+    def _read_file(self, which: str, sep: str | None = None) -> pd.DataFrame:
         """Read a result table.
 
         Args:
             which: Lookup the filename in self.filenames. If 'which' is not present in
                 self.filenames, 'which' is used as the filename.
-            sep: Delimiter to use when reading the file
+            sep: Delimiter to use when reading the file. If None, tabs are used, except
+                for ".csv" files, which are detected from the first line as tab or
+                comma.
         """
         if which in self.filenames:
             filename = self.filenames[which]

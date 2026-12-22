@@ -68,6 +68,16 @@ class TestSpectronautReader:
             result = reader.import_design(filename=design_path.name)
         assert result["Run label"].tolist() == ["Intensity_low"]
 
+    def test_import_proteins_reads_comma_separated_csv(self, tmp_path):
+        source_dir = Path("./tests/testdata/spectronaut_synthetic")
+        source_file = source_dir / "synthetic_protein_Report.tsv"
+        csv_path = tmp_path / "synthetic_protein_Report.csv"
+        pd.read_csv(source_file, sep="\t", dtype=str, keep_default_na=False).to_csv(csv_path, index=False)
+
+        expected = msreport.reader.SpectronautReader(source_dir).import_proteins()
+        actual = msreport.reader.SpectronautReader(tmp_path).import_proteins()
+        pd.testing.assert_frame_equal(actual, expected)
+
     def test_import_proteins_with_long_report_warns_and_lists_all_tags(self):
         reader = msreport.reader.SpectronautReader("./tests/testdata/spectronaut_synthetic")
         with pytest.warns(
