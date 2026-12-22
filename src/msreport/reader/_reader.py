@@ -786,17 +786,12 @@ class FragPipeReader(ResultReader):
         """
         if filename is None:
             filename = self.filenames["manifest"]
-        fp_manifest = (
-            _files.read_table(
-                self.data_directory,
-                filename,
-                fill_missing_text=False,
-                header=None,
-                na_values=[""],
-                keep_default_na=False,
-            )
-            .fillna("")
-            .astype(str)
+        fp_manifest = _files.read_table(
+            self.data_directory,
+            filename,
+            header=None,
+            dtype=str,
+            keep_default_na=False,
         )
         if len(fp_manifest.columns) != 4:
             raise ReaderInputError(

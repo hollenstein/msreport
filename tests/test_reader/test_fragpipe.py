@@ -142,6 +142,24 @@ class TestImportManifest:
         manifest = self._write_temp_manifest_and_import_with_fragpipereader(tmp_path, manifest_content)  # fmt: skip
         pd.testing.assert_frame_equal(manifest, expected_manifest_table)
 
+    def test_import_manifest_with_mixed_filled_and_empty_replicates(self, tmp_path):
+        manifest_content = "\n".join(
+            [
+                "\t".join(["C:\\rawfile1.raw", "001", "1", "DDA"]),
+                "\t".join(["C:\\rawfile2.raw", "SampleB", "", "DDA"]),
+            ]
+        )
+        expected_manifest_table = pd.DataFrame(
+            {
+                "Sample": ["001_1", "SampleB"],
+                "Experiment": ["001", "SampleB"],
+                "Replicate": ["1", ""],
+                "Rawfile": ["rawfile1.raw", "rawfile2.raw"],
+            }
+        )
+        manifest = self._write_temp_manifest_and_import_with_fragpipereader(tmp_path, manifest_content)
+        pd.testing.assert_frame_equal(manifest, expected_manifest_table)
+
     def test_import_manifest_warns_for_problematic_sample_name(self, tmp_path):
         manifest_content = "\t".join(["C:\\rawfile.raw", "Total", "", "DDA"])
         with pytest.warns(UserWarning, match=r"The sample names 'Total'"):

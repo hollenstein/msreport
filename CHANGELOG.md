@@ -13,6 +13,7 @@
 - Importing a table that lacks a needed column, for example a table of the wrong program or report type, now raises the new `errors.MissingColumnsError` that names the file, the missing columns and the first columns found. It is a `ReaderInputError` and also a `KeyError`, so code that catches the previous `KeyError` keeps working.
 
 ### Fixed
+- Fixed `reader.FragPipeReader.import_manifest` turning numeric bioreplicates into floats (e.g. `"1.0"`, producing sample `"S_1.0"`) when other rows in the same manifest have empty bioreplicates. Manifest columns are now read as text, which also keeps numeric experiment names as written (e.g. `"001"` instead of `"1"`).
 - Corrected docstrings and outdated comments in the `reader` module, including the FragPipe `"Potential contaminant"` note, `MaxQuantReader(isobar=...)`, `SpectronautReader.import_proteins(drop_protein_info=...)`, and in-place vs. copy behavior of the annotation functions.
 - Comma-separated ".csv" files are now read with a comma delimiter instead of a tab, so `reader.SpectronautReader` can import comma-separated ".csv" reports while tab-separated ".csv" files keep working.
 - The row order of `reader.FragPipeReader.import_ion_evidence` and `reader.FragPipeReader.import_psm_evidence` no longer depends on the file system; sample folders are always read in alphabetical order.
