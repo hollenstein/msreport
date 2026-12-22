@@ -64,7 +64,7 @@ def sort_leading_proteins(
             the fasta header ">sp|P60709|ACTB_HUMAN Actin".
 
     Returns:
-        A copy of the 'table', containing sorted leading protein entries.
+        A copy of 'table' containing sorted leading protein entries.
     """
     sorted_entries = defaultdict(list)
     contaminants_present = "Leading potential contaminants" in table
@@ -160,9 +160,8 @@ def add_protein_annotation(
         database_origin: If True, adds a "Database origin" column.
 
     Returns:
-        The updated 'table' dataframe.
+        'table', modified in place.
     """
-    # not tested #
     proteins = table[id_column].to_list()
 
     proteins_not_in_db = [
@@ -235,9 +234,8 @@ def add_protein_site_annotation(
             one-indexed, meaining the first amino acid of the protein is position 1.
 
     Returns:
-        The updated 'table' dataframe.
+        'table', modified in place.
     """
-    # TODO not tested
     proteins = table[protein_column].to_list()
     proteins_not_in_db = [
         protein_id for protein_id in proteins if protein_id not in protein_db
@@ -307,9 +305,8 @@ def add_leading_proteins_annotation(
         database_origin: If True, adds a "Leading proteins database origin" column.
 
     Returns:
-        The updated 'table' dataframe.
+        'table', modified in place.
     """
-    # not tested #
     leading_protein_entries = table[id_column].to_list()
 
     proteins_not_in_db = [
@@ -370,7 +367,8 @@ def add_protein_site_identifiers(
     the position of the site. If the protein name is not available, the
     "Representative protein" entry is used instead. For proteins missing from the
     protein database or sites outside the protein sequence, the residue letter is
-    omitted and only the position is kept, and a warning is emitted.
+    omitted and only the position is kept, and a warning is emitted. Modifies 'table'
+    in place and returns None.
 
     Args:
         table: Dataframe to which the protein site identifiers are added.
@@ -440,7 +438,8 @@ def add_sequence_coverage(
     Sequence coverage is represented as a percentage, with values ranging from 0 to 100.
     Requires the columns "Start position" and "End position" in the 'peptide_table', and
     "Protein length" in the 'protein_table'. For protein entries where the sequence
-    coverage cannot be calculated, a value of -1 is added.
+    coverage cannot be calculated, `NaN` is added. Modifies 'protein_table' in place
+    and returns None.
 
     Args:
         protein_table: Dataframe to which the "Sequence coverage" column is added.
@@ -494,7 +493,8 @@ def add_ibaq_intensities(
 ) -> None:
     """Adds iBAQ intensity columns to the 'table'.
 
-    Requires a column containing the theoretical number of iBAQ peptides.
+    Requires a column containing the theoretical number of iBAQ peptides. Modifies
+    'table' in place and returns None.
 
     Args:
         table: Dataframe to which the iBAQ intensity columns are added.
@@ -535,7 +535,7 @@ def add_peptide_positions(
 
     For entries where the protein is absent from the FASTA or the peptide sequence
     could not be matched to the protein sequence, start and end positions of -1 are
-    added.
+    added. Modifies 'table' in place and returns None.
 
     Args:
         table: Dataframe to which the protein annotations are added.
@@ -546,7 +546,6 @@ def add_peptide_positions(
         protein_column: Column in 'table' that contains protein IDs that are used to
             find matching entries in the FASTA files.
     """
-    # not tested #
     peptide_positions: dict[str, list[int]] = {"Start position": [], "End position": []}
     proteins_not_in_db = []
     for peptide, protein_id in zip(
@@ -571,10 +570,11 @@ def add_peptide_positions(
 
 
 def add_protein_modifications(table: pd.DataFrame):
-    """Adds a "Protein sites" column.
+    """Adds a "Protein modifications" column.
 
-    To generate the "Protein modifications" the positions from the "Modifications"
-    column are increase according to the peptide positions ("Start position"] column).
+    To generate the "Protein modifications" column, the positions from the
+    "Modifications" column are increased according to the peptide positions
+    ("Start position" column). Modifies 'table' in place and returns None.
 
     Args:
         table: Dataframe to which the "Protein modifications" column is added.
@@ -602,14 +602,17 @@ def propagate_representative_protein(
 
     The column "Protein reported by software" is used to match entries between the two
     tables. Then entries from "Representative protein" are propagated from the
-    'source_table' to matching rows in the 'target_table'.
+    'source_table' to matching rows in the 'target_table'. Modifies 'target_table' in
+    place and returns None.
+
+    All other protein-specific columns in 'target_table', including "Potential
+    contaminant", are not updated and still describe the previous protein.
 
     Args:
         target_table: Dataframe to which "Representative protein" entries will be added.
         source_table: Dataframe from which "Representative protein" entries are
             propagated.
     """
-    # not tested #
     protein_lookup = {}
     for old, new in zip(
         source_table["Protein reported by software"],
@@ -649,7 +652,6 @@ def _create_protein_annotations_from_db(
         A list of multi protein annotations, where each entry can either correspond to
         the annotation of one or multiple proteins, which are separated by ";".
     """
-    # not tested #
     annotation_values = []
     for protein_id in protein_ids:
         query_result = []

@@ -10,6 +10,7 @@
 - Errors for missing or ambiguous result files now name the folder, what was looked for and which files or sample folders were found. The new `errors.ReaderInputError` is a `ValueError` and replaces it for ambiguous or unspecified files, for a FragPipe manifest with a wrong number of columns, and when no sample folder contains the "ion.tsv" or "psm.tsv" files.
 
 ### Fixed
+- Corrected docstrings and outdated comments in the `reader` module, including the FragPipe `"Potential contaminant"` note, `MaxQuantReader(isobar=...)`, `SpectronautReader.import_proteins(drop_protein_info=...)`, and in-place vs. copy behavior of the annotation functions.
 - Comma-separated ".csv" files are now read with a comma delimiter instead of a tab, so `reader.SpectronautReader` can import comma-separated ".csv" reports while tab-separated ".csv" files keep working.
 - The row order of `reader.FragPipeReader.import_ion_evidence` and `reader.FragPipeReader.import_psm_evidence` no longer depends on the file system; sample folders are always read in alphabetical order.
 
