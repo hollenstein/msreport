@@ -525,3 +525,98 @@ class TestAddLeadingProteinsAnnotation:
                 }
             )
             msreport.reader.add_leading_proteins_annotation(protein_table, example_protein_db, fasta_header=True)
+
+
+class TestAddPeptidePositions:
+    def test_assigns_one_based_positions_and_minus_one_when_unmatched(self, example_protein_db):
+        table = pd.DataFrame(
+            {
+                "Peptide sequence": ["AGFAGDDAPR", "DD", "NOTINSEQ"],
+                "Representative protein": ["P60709", "P60709", "P60709"],
+            }
+        )
+        result = msreport.reader.add_peptide_positions(table, example_protein_db)
+        assert result is None
+        assert table["Start position"].tolist() == [19, 2, -1]
+        assert table["End position"].tolist() == [28, 3, -1]
+
+    def test_missing_protein_warns_and_sets_minus_one(self, example_protein_db):
+        table = pd.DataFrame(
+            {
+                "Peptide sequence": ["AGFAGDDAPR"],
+                "Representative protein": ["Missing"],
+            }
+        )
+        with pytest.warns(msreport.errors.ProteinsNotInFastaWarning):
+            msreport.reader.add_peptide_positions(table, example_protein_db)
+        assert table["Start position"].tolist() == [-1]
+        assert table["End position"].tolist() == [-1]
+
+    def test_custom_columns(self, example_protein_db):
+        table = pd.DataFrame(
+            {
+                "Custom peptide": ["AGFAGDDAPR"],
+                "Custom protein": ["P60709"],
+            }
+        )
+        msreport.reader.add_peptide_positions(
+            table,
+            example_protein_db,
+            peptide_column="Custom peptide",
+            protein_column="Custom protein",
+        )
+        assert table["Start position"].tolist() == [19]
+        assert table["End position"].tolist() == [28]
+
+
+class TestPropagateRepresentativeProtein:
+    def test_propagates_matched_and_falls_back_for_unmatched(self):
+        source = pd.DataFrame(
+            {
+                "Protein reported by software": ["P1", "P2"],
+                "Representative protein": ["REP1", "REP2"],
+            }
+        )
+        target = pd.DataFrame(
+            {
+                "Protein reported by software": ["P2", "P3"],
+                "Representative protein": ["OLD2", "OLD3"],
+            }
+        )
+        result = msreport.reader.propagate_representative_protein(target, source)
+        assert result is None
+        assert target["Representative protein"].tolist() == ["REP2", "P3"]
+
+
+class TestAddProteinSiteAnnotation:
+    def test_annotates_residue_and_padded_sequence_windows(self, example_protein_db):
+        table = pd.DataFrame(
+            {
+                "Representative protein": ["P60709", "P60709", "P60709"],
+                "Protein site": [1, 19, 50],
+            }
+        )
+        result = msreport.reader.add_protein_site_annotation(table, example_protein_db)
+        assert result is table
+        assert table["Modified residue"].tolist() == ["M", "A", "K"]
+        assert table["Sequence window"].tolist() == [
+            "-----MDDDIA",
+            "SGMCKAGFAGD",
+            "VGMGQK-----",
+        ]
+
+    def test_custom_columns(self, example_protein_db):
+        table = pd.DataFrame(
+            {
+                "Custom protein": ["P60709"],
+                "Custom site": [19],
+            }
+        )
+        msreport.reader.add_protein_site_annotation(
+            table,
+            example_protein_db,
+            protein_column="Custom protein",
+            site_column="Custom site",
+        )
+        assert table["Modified residue"].tolist() == ["A"]
+        assert table["Sequence window"].tolist() == ["SGMCKAGFAGD"]
