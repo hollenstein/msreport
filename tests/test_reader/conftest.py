@@ -37,11 +37,7 @@ def _format_diff(filename: str, expected: str, actual: str) -> str:
 
 @pytest.fixture
 def assert_matches_snapshot():
-    def _assert(table: pd.DataFrame, name: str, sort_by: list[str] | None = None) -> None:
-        if sort_by is not None:
-            assert list(table.index) == list(range(len(table)))
-            table = table.sort_values(sort_by, kind="stable").reset_index(drop=True)
-
+    def _assert(table: pd.DataFrame, name: str) -> None:
         values, dtypes = _serialize_table(table)
         values_path = SNAPSHOT_DIR / f"{name}.tsv"
         dtypes_path = SNAPSHOT_DIR / f"{name}.dtypes.tsv"

@@ -1,4 +1,5 @@
 import os
+import shutil
 import warnings
 
 import numpy as np
@@ -147,6 +148,11 @@ class TestImportManifest:
             manifest = self._write_temp_manifest_and_import_with_fragpipereader(tmp_path, manifest_content)
         assert manifest["Sample"].tolist() == ["Total"]
 
+    def test_import_manifest_with_wrong_number_of_columns_raises_error(self, tmp_path):
+        manifest_content = "\t".join(["C:\\rawfile.raw", "Sample", "1"])
+        with pytest.raises(ValueError, match="has 3 columns, but 4 are expected"):
+            self._write_temp_manifest_and_import_with_fragpipereader(tmp_path, manifest_content)
+
     def _write_temp_manifest_and_import_with_fragpipereader(self, path, manifest_content):  # fmt: skip
         with open(path / "fragpipe-files.fp-manifest", "w") as tmp:
             tmp.write(manifest_content)
@@ -234,6 +240,22 @@ class TestImportIons:
             rewrite_modifications=True,
         )
         assert not (table["Mapped proteins"] == "").any()
+
+
+@pytest.mark.parametrize("method, filename", [("import_ion_evidence", "ion.tsv"), ("import_psm_evidence", "psm.tsv")])
+class TestReadSampleFolders:
+    def test_samples_are_in_alphabetical_order(self, tmp_path, method, filename):
+        for folder in ["b_1", "A_2", "a_1"]:
+            (tmp_path / folder).mkdir()
+            shutil.copy(f"./tests/testdata/fragpipe/SampleA_1/{filename}", tmp_path / folder)
+        (tmp_path / "folder_without_table").mkdir()
+        table = getattr(msreport.reader.FragPipeReader(tmp_path), method)()
+        assert table["Sample"].unique().tolist() == ["a_1", "A_2", "b_1"]
+
+    def test_no_sample_tables_raises_error(self, tmp_path, method, filename):
+        (tmp_path / "other_folder").mkdir()
+        with pytest.raises(ValueError, match=rf"No '{filename}' files .* Folders found: 'other_folder'"):
+            getattr(msreport.reader.FragPipeReader(tmp_path), method)()
 
 
 class TestImportIonEvidence:

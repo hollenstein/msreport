@@ -17,6 +17,17 @@ class TestSpectronautReader:
         assert msreport.reader.SpectronautReader.default_filetags["proteins"] != "custom_tag"
         assert new_reader.filetags["proteins"] != "custom_tag"
 
+    def test_import_peptides_without_filename_and_filetag_raises_error(self):
+        reader = msreport.reader.SpectronautReader("./tests/testdata/spectronaut_synthetic")
+        with pytest.raises(ValueError, match="Pass 'filename' or 'filetag'"):
+            reader.import_peptides()
+
+    @pytest.mark.parametrize("method, filetag", [("import_design", "conditionsetup"), ("import_proteins", "report")])
+    def test_default_filetag_without_match_raises_error(self, tmp_path, method, filetag):
+        (tmp_path / f"{filetag}.txt").touch()
+        with pytest.raises(FileNotFoundError, match=f"contains '{filetag}' and ends with one of: .xls, .tsv, .csv"):
+            getattr(msreport.reader.SpectronautReader(tmp_path), method)()
+
     def test_import_ion_evidence_with_empty_localization_column(self, tmp_path):
         template = pd.read_csv(SYNTHETIC_ION_EVIDENCE, sep="\t", dtype=str, keep_default_na=False)
         template["EG.PTMLocalizationProbabilities"] = ""

@@ -1,6 +1,10 @@
 class MsreportError(Exception): ...
 
 
+class ReaderInputError(MsreportError, ValueError):
+    """Raised when result files or their content don't match what a reader expects."""
+
+
 class NotFittedError(ValueError, AttributeError):
     """Exception class to raise if Normalizer is used before fitting."""
 

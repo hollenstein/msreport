@@ -68,11 +68,11 @@ class TestFragPipeSnapshots:
 
     def test_fragpipe_ion_evidence(self, assert_matches_snapshot):
         table = self.reader.import_ion_evidence()
-        assert_matches_snapshot(table, "fragpipe_ion_evidence", sort_by=["Sample"])
+        assert_matches_snapshot(table, "fragpipe_ion_evidence")
 
     def test_fragpipe_psm_evidence(self, assert_matches_snapshot):
         table = self.reader.import_psm_evidence()
-        assert_matches_snapshot(table, "fragpipe_psm_evidence", sort_by=["Sample"])
+        assert_matches_snapshot(table, "fragpipe_psm_evidence")
 
     def test_fragpipe_sample_proteins(self, assert_matches_snapshot):
         table = self.reader.import_proteins(filename="SampleA_1/protein.tsv")

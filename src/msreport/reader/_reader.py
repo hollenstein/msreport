@@ -1,7 +1,5 @@
 """Readers and parsers for importing search engine result tables."""
 
-import os
-import pathlib
 import warnings
 from collections import OrderedDict
 from collections.abc import Iterable
@@ -10,6 +8,8 @@ import pandas as pd
 
 import msreport.helper as helper
 import msreport.peptidoform
+from msreport.errors import ReaderInputError
+from msreport.reader import _files
 
 
 class ResultReader:
@@ -39,12 +39,7 @@ class ResultReader:
             filename = self.filenames[which]
         else:
             filename = which
-        filepath = os.path.join(self.data_directory, filename)
-        df = pd.read_csv(filepath, sep=sep, low_memory=False)
-        # pyrefly: ignore[no-matching-overload]
-        str_cols = df.select_dtypes(include=["object"]).columns
-        df.loc[:, str_cols] = df.loc[:, str_cols].fillna("")
-        return df
+        return _files.read_table(self.data_directory, filename, sep=sep)
 
     def _rename_columns(self, df: pd.DataFrame, prefix_tag: bool) -> pd.DataFrame:
         """Returns a new dataframe with renamed columns.
@@ -717,22 +712,28 @@ class FragPipeReader(ResultReader):
 
         Raises:
             FileNotFoundError: If the specified manifest file does not exist.
+            ReaderInputError: If the manifest file does not have four columns.
         """
         if filename is None:
-            filepath = os.path.join(self.data_directory, self.filenames["manifest"])
-        else:
-            filepath = os.path.join(self.data_directory, filename)
-        if not os.path.exists(filepath):
-            raise FileNotFoundError(
-                f"File '{filepath}' does not exist. Please check the file path."
-            )
+            filename = self.filenames["manifest"]
         fp_manifest = (
-            pd.read_csv(
-                filepath, sep="\t", header=None, na_values=[""], keep_default_na=False
+            _files.read_table(
+                self.data_directory,
+                filename,
+                fill_missing_text=False,
+                header=None,
+                na_values=[""],
+                keep_default_na=False,
             )
             .fillna("")
             .astype(str)
         )
+        if len(fp_manifest.columns) != 4:
+            raise ReaderInputError(
+                f"The FragPipe manifest '{filename}' in '{self.data_directory}' has "
+                f"{len(fp_manifest.columns)} columns, but 4 are expected (path, "
+                "experiment, bioreplicate, data type)."
+            )
         fp_manifest.columns = ["Path", "Experiment", "Bioreplicate", "Data type"]
 
         design = pd.DataFrame(
@@ -787,17 +788,13 @@ class FragPipeReader(ResultReader):
             FileNotFoundError: If the specified manifest file does not exist.
         """
         if filename is None:
-            filepath = os.path.join(
-                self.data_directory, self.filenames["experiment_annotation"]
-            )
-        else:
-            filepath = os.path.join(self.data_directory, filename)
-        if not os.path.exists(filepath):
-            raise FileNotFoundError(
-                f"File '{filepath}' does not exist. Please check the file path."
-            )
-
-        annotation = pd.read_csv(filepath, sep="\t", dtype={"sample": str})
+            filename = self.filenames["experiment_annotation"]
+        annotation = _files.read_table(
+            self.data_directory,
+            filename,
+            fill_missing_text=False,
+            dtype={"sample": str},
+        )
 
         design = pd.DataFrame(
             {
@@ -1034,31 +1031,17 @@ class FragPipeReader(ResultReader):
                 True.
 
         Returns:
-            A DataFrame containing the processed ion table.
+            A DataFrame containing the processed ion table. The rows are ordered by the
+            names of the sample folders.
+
+        Raises:
+            ReaderInputError: If no sample folder contains the file.
         """
         # TODO: not tested #
 
-        # --- Get paths of all ion.tsv files --- #
         if filename is None:
             filename = self.default_filenames["ion_evidence"]
-
-        ion_table_paths = []
-        for path in pathlib.Path(self.data_directory).iterdir():
-            ion_table_path = path / filename
-            if path.is_dir() and ion_table_path.exists():
-                ion_table_paths.append(ion_table_path)
-
-        # --- like self._read_file --- #
-        ion_tables = []
-        for filepath in ion_table_paths:
-            table = pd.read_csv(filepath, sep="\t", low_memory=False)
-            # pyrefly: ignore[no-matching-overload]
-            str_cols = table.select_dtypes(include=["object"]).columns
-            table.loc[:, str_cols] = table.loc[:, str_cols].fillna("")
-
-            table["Sample"] = filepath.parent.name
-            ion_tables.append(table)
-        df = pd.concat(ion_tables, ignore_index=True)
+        df = self._read_sample_tables(filename)
 
         # --- Process dataframe --- #
         df["Ion ID"] = df["Modified Sequence"] + "_c" + df["Charge"].astype(str)
@@ -1096,27 +1079,15 @@ class FragPipeReader(ResultReader):
                 Requires 'rename_columns' to be true. Default True.
 
         Returns:
-            A DataFrame containing the processed psm evidence tables.
+            A DataFrame containing the processed psm evidence tables. The rows are
+            ordered by the names of the sample folders.
+
+        Raises:
+            ReaderInputError: If no sample folder contains the file.
         """
         if filename is None:
             filename = self.default_filenames["psm_evidence"]
-
-        psm_table_paths = []
-        for path in pathlib.Path(self.data_directory).iterdir():
-            psm_table_path = path / filename
-            if path.is_dir() and psm_table_path.exists():
-                psm_table_paths.append(psm_table_path)
-
-        psm_tables = []
-        for filepath in psm_table_paths:
-            table = pd.read_csv(filepath, sep="\t", low_memory=False)
-            # pyrefly: ignore[no-matching-overload]
-            str_cols = table.select_dtypes(include=["object"]).columns
-            table.loc[:, str_cols] = table.loc[:, str_cols].fillna("")
-
-            table["Sample"] = filepath.parent.name
-            psm_tables.append(table)
-        df = pd.concat(psm_tables, ignore_index=True)
+        df = self._read_sample_tables(filename)
 
         df["Protein reported by software"] = _extract_protein_ids(df["Protein"])
         df["Representative protein"] = df["Protein reported by software"]
@@ -1132,6 +1103,29 @@ class FragPipeReader(ResultReader):
             df["Modifications"] = mod_entries["Modifications"]
             df = self._add_modification_localization_string_to_psm_evidence(df)
         return df
+
+    def _read_sample_tables(self, filename: str) -> pd.DataFrame:
+        """Reads the file from each sample folder and concatenates the tables.
+
+        The tables are ordered by the names of the sample folders, which are added as
+        the column "Sample".
+        """
+        _, folders = _files.list_names(self.data_directory)
+        tables = []
+        for folder in folders:
+            name = f"{folder}/{filename}"
+            if _files.file_exists(self.data_directory, name):
+                table = _files.read_table(self.data_directory, name)
+                table["Sample"] = folder
+                tables.append(table)
+        if not tables:
+            found = _files.format_names(folders) if folders else "no folders"
+            raise ReaderInputError(
+                f"No '{filename}' files were found in the sample folders of "
+                f"'{self.data_directory}'. This import reads one '{filename}' per "
+                f"sample folder. Folders found: {found}."
+            )
+        return pd.concat(tables, ignore_index=True)
 
     def _add_protein_entries(self, df: pd.DataFrame) -> pd.DataFrame:
         """Adds standardized protein entry columns to the data frame.
@@ -1511,25 +1505,9 @@ class SpectronautReader(ResultReader):
             A dataframe containing the processed design table.
         """
         filetag = self.filetags["design"] if filetag is None else filetag
-        filenames = _find_matching_files(
-            self.data_directory,
-            filename=filename,
-            filetag=filetag,
-            extensions=["xls", "tsv", "csv"],
+        filename = self._select_file(
+            filename, filetag, "Spectronaut ConditionSetup file"
         )
-        if len(filenames) == 0:
-            raise FileNotFoundError("No matching file found.")
-        elif len(filenames) > 1:
-            exception_message_lines = [
-                f"Multiple matching files found in: {self.data_directory}",
-                "One of the report filenames must be specified manually:",
-            ]
-            exception_message_lines.extend(filenames)
-            exception_message = "\n".join(exception_message_lines)
-            raise ValueError(exception_message)
-        else:
-            filename = filenames[0]
-
         df = self._read_file(filename)
         df["Sample"] = df["Condition"].astype(str) + "_" + df["Replicate"].astype(str)
         df = pd.DataFrame(
@@ -1606,25 +1584,7 @@ class SpectronautReader(ResultReader):
             A dataframe containing the processed protein table.
         """
         filetag = self.filetags["proteins"] if filetag is None else filetag
-        filenames = _find_matching_files(
-            self.data_directory,
-            filename=filename,
-            filetag=filetag,
-            extensions=["xls", "tsv", "csv"],
-        )
-        if len(filenames) == 0:
-            raise FileNotFoundError("No matching file found.")
-        elif len(filenames) > 1:
-            exception_message_lines = [
-                f"Multiple matching files found in: {self.data_directory}",
-                "One of the report filenames must be specified manually:",
-            ]
-            exception_message_lines.extend(filenames)
-            exception_message = "\n".join(exception_message_lines)
-            raise ValueError(exception_message)
-        else:
-            filename = filenames[0]
-
+        filename = self._select_file(filename, filetag, "Spectronaut protein report")
         df = self._read_file(filename)
         self._warn_if_no_sample_columns(df.columns, filename)
         df = self._tidy_up_sample_columns(df)
@@ -1673,25 +1633,7 @@ class SpectronautReader(ResultReader):
         Returns:
             A dataframe containing the processed protein table.
         """
-        filenames = _find_matching_files(
-            self.data_directory,
-            filename=filename,
-            filetag=filetag,
-            extensions=["xls", "tsv", "csv"],
-        )
-        if len(filenames) == 0:
-            raise FileNotFoundError("No matching file found.")
-        elif len(filenames) > 1:
-            exception_message_lines = [
-                f"Multiple matching files found in: {self.data_directory}",
-                "One of the report filenames must be specified manually:",
-            ]
-            exception_message_lines.extend(filenames)
-            exception_message = "\n".join(exception_message_lines)
-            raise ValueError(exception_message)
-        else:
-            filename = filenames[0]
-
+        filename = self._select_file(filename, filetag, "Spectronaut peptide report")
         df = self._read_file(filename)
         self._warn_if_no_sample_columns(df.columns, filename)
         df = self._tidy_up_sample_columns(df)
@@ -1742,24 +1684,7 @@ class SpectronautReader(ResultReader):
         Returns:
             A dataframe containing the processed ion table.
         """
-        filenames = _find_matching_files(
-            self.data_directory,
-            filename=filename,
-            filetag=filetag,
-            extensions=["xls", "tsv", "csv"],
-        )
-        if len(filenames) == 0:
-            raise FileNotFoundError("No matching file found.")
-        elif len(filenames) > 1:
-            exception_message_lines = [
-                f"Multiple matching files found in: {self.data_directory}",
-                "One of the report filenames must be specified manually:",
-            ]
-            exception_message_lines.extend(filenames)
-            exception_message = "\n".join(exception_message_lines)
-            raise ValueError(exception_message)
-        else:
-            filename = filenames[0]
+        filename = self._select_file(filename, filetag, "Spectronaut precursor report")
         df = self._read_file(filename)
         df = self._tidy_up_sample_columns(df)
         df = self._add_protein_entries(df)
@@ -1774,6 +1699,18 @@ class SpectronautReader(ResultReader):
                 df["Ion ID"] = df["Ion ID"] + "_cv" + _cv
 
         return df
+
+    def _select_file(
+        self, filename: str | None, filetag: str | None, description: str
+    ) -> str:
+        """Returns the name of the report file selected by its name or by a tag."""
+        return _files.find_file(
+            self.data_directory,
+            filename=filename,
+            filetag=filetag,
+            extensions=["xls", "tsv", "csv"],
+            description=description,
+        )
 
     def _tidy_up_sample_columns(self, df: pd.DataFrame) -> pd.DataFrame:
         """Removes leading brackets, such as "[1]", from columns."""
@@ -1951,54 +1888,6 @@ def _find_remaining_substrings(strings: list[str], split_with: str) -> list[str]
     # Remove empty entries
     substrings = sorted(set(filter(None, substrings)))
     return substrings
-
-
-def _find_matching_files(
-    directory: str,
-    filename: str | None = None,
-    filetag: str | None = None,
-    extensions: list[str] | None = None,
-) -> list[str]:
-    """Returns all filenames matching the specified pattern.
-
-    Either filename or filetag must be specified. If filename is specified, it is only
-    checked if this specific file exists. When a filetag but no filename is specified,
-    all files containing the filetag are selected. The check for the presence of the
-    file tag is not case sensitive.
-
-    Args:
-        directory: Files from this directory are used for matching.
-        filename: Optional, allows specifying a specific filename.
-        filetag: Optional, can be used to select files containing the filetag as a
-            substring, instead of specifying a filename.
-        extensions: Optional, if a list of extensions is specified, matched filenames
-            must end with one of the extensions.
-
-    Returns:
-        A list of matched filenames. If no files could be matched, an empty list is
-        returned.
-    """
-    if filename is not None:
-        filepath = os.path.join(directory, filename)
-        if not os.path.isfile(filepath):
-            raise FileNotFoundError(f"File not found: {filepath}")
-        else:
-            matched_filenames = [filename]
-    elif filetag is not None:
-        if extensions is not None:
-            potential_files = set()
-            for current_filename in os.listdir(directory):
-                for extension in extensions:
-                    if current_filename.lower().endswith(f".{extension}"):
-                        potential_files.add(current_filename)
-        else:
-            potential_files = set(os.listdir(directory))
-        matched_filenames = [
-            fn for fn in potential_files if filetag.lower() in fn.lower()
-        ]
-    else:
-        raise ValueError("Either a filename or a filetag must be specified.")
-    return matched_filenames
 
 
 def _process_protein_entries(
