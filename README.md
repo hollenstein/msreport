@@ -31,7 +31,7 @@ The [documentation](https://hollenstein.github.io/msreport/) provides an overvie
 
 #### Data Import and Standardization
 
-The `reader` module provides software-specific reader classes for importing data from MaxQuant, FragPipe, and Spectronaut that enable the import of protein, peptide and ion tables. During the import process, these classes transform tables column names and table values into a standardized format to ensure that the rest of the library can operate in a tool-agnostic manner.
+The `reader` module provides software-specific reader classes for importing data from MaxQuant, FragPipe, and Spectronaut that enable the import of protein, peptide and ion tables. During the import process, these classes transform tables column names and table values into a standardized format to ensure that the rest of the library can operate in a tool-agnostic manner. See [Importing results](https://hollenstein.github.io/msreport/importing-results/) in the documentation for examples and table descriptions.
 
 #### Data management
 

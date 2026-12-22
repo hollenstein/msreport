@@ -5,7 +5,7 @@ bottom-up mass spectrometry.
 
 ## Project documentation status
 
-Currently, only the [[api/index.md|API]] documentation and [installation instructions](#installation) are available. The rest of the documentation is a work in progress and may take some time to complete. Please refer to the API reference for detailed information about MsReport's modules, classes and functions.
+See [[importing-results.md|Importing results]] for how to import MaxQuant, FragPipe, and Spectronaut results, and [[standardized-tables.md|Standardized tables]] for the columns and known inconsistencies of the returned tables. For detailed information about MsReport's modules, classes, and functions, refer to the [[api/index.md|API]] reference and [installation instructions](#installation).
 
 ## Installation
 
