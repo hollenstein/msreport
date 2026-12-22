@@ -1,0 +1,14 @@
+<index>	int64
+<index name>	None
+PG.ProteinAccessions	object
+Peptide sequence	object
+Mapped proteins	object
+Intensity SynA_1	float64
+Intensity SynA_2	float64
+Intensity SynB_1	float64
+Intensity SynB_2	float64
+Protein reported by software	object
+Representative protein	object
+Potential contaminant	bool
+Leading proteins	object
+Leading potential contaminants	object

@@ -1,0 +1,20 @@
+<index>	int64
+<index name>	None
+Filename	object
+Sample	object
+PG.ProteinAccessions	object
+Peptide sequence	object
+Mapped proteins	object
+Modified sequence	object
+EG.PTMLocalizationProbabilities	object
+Qvalue	float64
+Charge	int64
+MS2 intensity	float64
+Protein reported by software	object
+Representative protein	object
+Potential contaminant	bool
+Leading proteins	object
+Leading potential contaminants	object
+Modifications	object
+Modification localization string	object
+Ion ID	object

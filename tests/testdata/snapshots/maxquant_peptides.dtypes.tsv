@@ -1,0 +1,64 @@
+<index>	int64
+<index name>	None
+Peptide sequence	object
+N-term cleavage window	object
+C-term cleavage window	object
+Amino acid before	object
+First amino acid	object
+Second amino acid	object
+Second last amino acid	object
+Last amino acid	object
+Amino acid after	object
+A Count	int64
+R Count	int64
+N Count	int64
+D Count	int64
+C Count	int64
+Q Count	int64
+E Count	int64
+G Count	int64
+H Count	int64
+I Count	int64
+L Count	int64
+K Count	int64
+M Count	int64
+F Count	int64
+P Count	int64
+S Count	int64
+T Count	int64
+W Count	int64
+Y Count	int64
+V Count	int64
+U Count	int64
+O Count	int64
+Length	int64
+Missed cleavages	int64
+Mass	float64
+Proteins	object
+Leading razor protein	object
+Start position	float64
+End position	float64
+Unique (Groups)	object
+Unique (Proteins)	object
+Charges	int64
+PEP	float64
+Score	float64
+Experiment SampleA_1	float64
+Experiment SampleB_1	float64
+Intensity	int64
+Intensity SampleA_1	int64
+Intensity SampleB_1	int64
+Potential contaminant	object
+id	int64
+Protein group IDs	int64
+Mod. peptide IDs	int64
+Evidence IDs	object
+MS/MS IDs	object
+Best MS/MS	int64
+Oxidation (M) site IDs	float64
+Taxonomy IDs	float64
+Spectral count Combined	int64
+LFQ intensity SampleA_1	int64
+LFQ intensity SampleB_1	int64
+Protein reported by software	object
+Representative protein	object

@@ -1,0 +1,21 @@
+<index>	int64
+<index name>	None
+Total peptides	int64
+Total ions	int64
+Intensity SynA_1	float64
+Ion count SynA_1	int64
+iBAQ intensity SynA_1	float64
+Intensity SynA_2	float64
+Ion count SynA_2	int64
+iBAQ intensity SynA_2	float64
+Intensity SynB_1	float64
+Ion count SynB_1	int64
+iBAQ intensity SynB_1	float64
+Intensity SynB_2	float64
+Ion count SynB_2	int64
+iBAQ intensity SynB_2	float64
+Protein reported by software	object
+Representative protein	object
+Potential contaminant	bool
+Leading proteins	object
+Leading potential contaminants	object

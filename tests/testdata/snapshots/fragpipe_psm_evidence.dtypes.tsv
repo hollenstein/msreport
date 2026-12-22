@@ -1,0 +1,45 @@
+<index>	int64
+<index name>	None
+Spectrum	object
+Spectrum File	object
+Peptide sequence	object
+Modified sequence	object
+Prev AA	object
+Next AA	object
+Peptide Length	int64
+Charge	int64
+Retention	float64
+Observed Mass	float64
+Calibrated Observed Mass	float64
+Observed M/Z	float64
+Calibrated Observed M/Z	float64
+Calculated Peptide Mass	float64
+Calculated M/Z	float64
+Delta Mass	float64
+SpectralSim	float64
+RTScore	float64
+Expectation	float64
+Hyperscore	float64
+Nextscore	float64
+Probability	float64
+Number of Enzymatic Termini	int64
+Missed cleavage	int64
+Start position	int64
+End position	int64
+Intensity	float64
+Assigned Modifications	object
+Observed Modifications	float64
+Compensation voltage	float64
+Is Unique	bool
+Protein	object
+Protein ID	object
+Protein entry name	object
+Gene name	object
+Protein Description	object
+Mapped Genes	object
+Mapped proteins	object
+Sample	object
+Protein reported by software	object
+Representative protein	object
+Modifications	object
+Modification localization string	object

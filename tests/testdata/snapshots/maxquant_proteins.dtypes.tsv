@@ -1,0 +1,56 @@
+<index>	int64
+<index name>	None
+Protein IDs	object
+Majority protein IDs	object
+Peptide counts (all)	object
+Peptide counts (razor+unique)	object
+Peptide counts (unique)	object
+Fasta headers	object
+Number of proteins	int64
+Total peptides	int64
+Razor + unique peptides	int64
+Unique peptides	int64
+Peptides SampleA_1	int64
+Peptides SampleB_1	int64
+Razor + unique peptides SampleA_1	int64
+Razor + unique peptides SampleB_1	int64
+Unique peptides SampleA_1	int64
+Unique peptides SampleB_1	int64
+Sequence coverage	float64
+Unique + razor sequence coverage [%]	float64
+Unique sequence coverage [%]	float64
+Molecular weight [kDa]	float64
+Protein length	int64
+Sequence lengths	object
+Q-value	float64
+Score	float64
+Sequence coverage SampleA_1 [%]	float64
+Sequence coverage SampleB_1 [%]	float64
+Intensity	int64
+Intensity SampleA_1	int64
+Intensity SampleB_1	int64
+iBAQ peptides	int64
+iBAQ intensity	float64
+iBAQ intensity SampleA_1	float64
+iBAQ intensity SampleB_1	float64
+LFQ intensity SampleA_1	int64
+LFQ intensity SampleB_1	int64
+Spectral count SampleA_1	int64
+Spectral count SampleB_1	int64
+Spectral count Combined	int64
+Peptide sequences	object
+Potential contaminant	bool
+id	int64
+Peptide IDs	object
+Peptide is razor	object
+Mod. peptide IDs	object
+Evidence IDs	object
+MS/MS IDs	object
+Best MS/MS	object
+Oxidation (M) site IDs	object
+Oxidation (M) site positions	object
+Taxonomy IDs	object
+Protein reported by software	object
+Representative protein	object
+Leading proteins	object
+Leading potential contaminants	object

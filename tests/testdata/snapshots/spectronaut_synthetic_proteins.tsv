@@ -1,0 +1,6 @@
+<index>	Total peptides	Total ions	Intensity SynA_1	Ion count SynA_1	iBAQ intensity SynA_1	Intensity SynA_2	Ion count SynA_2	iBAQ intensity SynA_2	Intensity SynB_1	Ion count SynB_1	iBAQ intensity SynB_1	Intensity SynB_2	Ion count SynB_2	iBAQ intensity SynB_2	Protein reported by software	Representative protein	Potential contaminant	Leading proteins	Leading potential contaminants
+0	3	4	1001.5	4	101.5	1002.5	4	102.5	1003.5	3	103.5	1004.5	3	104.5	SYN001	SYN001	False	SYN001	False
+1	2	3	2001.5	3	201.5	2002.5	3	202.5	2003.5	2	203.5	2004.5	2	204.5	SYN002	SYN002	False	SYN002	False
+2	4	5	3001.5	5	301.5	<NaN>	4	302.5	3003.5	5	303.5	3004.5	4	304.5	SYN003	SYN003	False	SYN003	False
+3	2	2	4001.5	2	401.5	4002.5	2	402.5	4003.5	2	403.5	4004.5	2	404.5	SYN004	SYN004	False	SYN004;SYN005	False;False
+4	1	1	5001.5	1	501.5	5002.5	1	502.5	5003.5	1	503.5	5004.5	1	504.5	contam_SYN006	contam_SYN006	True	contam_SYN006	True

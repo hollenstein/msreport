@@ -1,0 +1,6 @@
+<index>	int64
+<index name>	None
+Sample	object
+Experiment	object
+Replicate	object
+Rawfile	object

@@ -1,0 +1,13 @@
+<index>	Filename	Sample	PG.ProteinAccessions	Peptide sequence	Mapped proteins	Modified sequence	EG.PTMLocalizationProbabilities	Qvalue	Charge	MS2 intensity	Protein reported by software	Representative protein	Potential contaminant	Leading proteins	Leading potential contaminants	Modifications	Modification localization string	Ion ID
+0	syn_run01	SynA_1	SYN001	PEPTIDEK	SYN001	PEPTIDEK		0.001	2	1101.5	SYN001	SYN001	False	SYN001	False			PEPTIDEK_c2
+1	syn_run02	SynA_2	SYN001	PEPTIDEK	SYN001	PEPTIDEK		0.0011	2	1102.5	SYN001	SYN001	False	SYN001	False			PEPTIDEK_c2
+2	syn_run03	SynB_1	SYN001	PEPTIDEK	SYN001	PEPTIDEK		0.0012	2	1103.5	SYN001	SYN001	False	SYN001	False			PEPTIDEK_c2
+3	syn_run04	SynB_2	SYN001	PEPTIDEK	SYN001	PEPTIDEK		0.0013	2	1104.5	SYN001	SYN001	False	SYN001	False			PEPTIDEK_c2
+4	syn_run01	SynA_1	SYN001	PEPTMIDEK	SYN001	PEPTM[Oxidation (M)]IDEK	_PEPTM[Oxidation (M): 100%]IDEK_	0.002	2	2101.5	SYN001	SYN001	False	SYN001	False	5:Oxidation (M)	Oxidation (M)@5:1.000	PEPTM[Oxidation (M)]IDEK_c2
+5	syn_run02	SynA_2	SYN001	PEPTMIDEK	SYN001	PEPTM[Oxidation (M)]IDEK	_PEPTM[Oxidation (M): 100%]IDEK_	0.0021	2	2102.5	SYN001	SYN001	False	SYN001	False	5:Oxidation (M)	Oxidation (M)@5:1.000	PEPTM[Oxidation (M)]IDEK_c2
+6	syn_run03	SynB_1	SYN001	PEPTMIDEK	SYN001	PEPTM[Oxidation (M)]IDEK	_PEPTM[Oxidation (M): 100%]IDEK_	0.0022	2	2103.5	SYN001	SYN001	False	SYN001	False	5:Oxidation (M)	Oxidation (M)@5:1.000	PEPTM[Oxidation (M)]IDEK_c2
+7	syn_run04	SynB_2	SYN001	PEPTMIDEK	SYN001	PEPTM[Oxidation (M)]IDEK	_PEPTM[Oxidation (M): 100%]IDEK_	0.0023	2	2104.5	SYN001	SYN001	False	SYN001	False	5:Oxidation (M)	Oxidation (M)@5:1.000	PEPTM[Oxidation (M)]IDEK_c2
+8	syn_run01	SynA_1	SYN002	PEPSTIDEK	SYN002	PEPS[Phospho (STY)]TIDEK	_PEPS[Phospho (STY): 45.5%]T[Phospho (STY): 54.5%]IDEK_	0.003	3	3101.5	SYN002	SYN002	False	SYN002	False	4:Phospho (STY)	Phospho (STY)@4:0.455,5:0.545	PEPS[Phospho (STY)]TIDEK_c3
+9	syn_run02	SynA_2	SYN002	PEPSTIDEK	SYN002	PEPS[Phospho (STY)]TIDEK	_PEPS[Phospho (STY): 45.5%]T[Phospho (STY): 54.5%]IDEK_	0.0031	3	3102.5	SYN002	SYN002	False	SYN002	False	4:Phospho (STY)	Phospho (STY)@4:0.455,5:0.545	PEPS[Phospho (STY)]TIDEK_c3
+10	syn_run03	SynB_1	SYN002	PEPSTIDEK	SYN002	PEPS[Phospho (STY)]TIDEK	_PEPS[Phospho (STY): 45.5%]T[Phospho (STY): 54.5%]IDEK_	0.0032	3	3103.5	SYN002	SYN002	False	SYN002	False	4:Phospho (STY)	Phospho (STY)@4:0.455,5:0.545	PEPS[Phospho (STY)]TIDEK_c3
+11	syn_run04	SynB_2	SYN002	PEPSTIDEK	SYN002	PEPS[Phospho (STY)]TIDEK	_PEPS[Phospho (STY): 45.5%]T[Phospho (STY): 54.5%]IDEK_	0.0033	3	3104.5	SYN002	SYN002	False	SYN002	False	4:Phospho (STY)	Phospho (STY)@4:0.455,5:0.545	PEPS[Phospho (STY)]TIDEK_c3

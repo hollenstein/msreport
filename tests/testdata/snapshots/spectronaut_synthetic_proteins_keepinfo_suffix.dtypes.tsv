@@ -1,0 +1,25 @@
+<index>	int64
+<index name>	None
+PG.ProteinGroups	object
+PG.ProteinAccessions	object
+PG.Genes	object
+PG.ProteinDescriptions	object
+Total peptides	int64
+Total ions	int64
+SynA_1 Intensity	float64
+SynA_1 Ion count	int64
+SynA_1 iBAQ intensity	float64
+SynA_2 Intensity	float64
+SynA_2 Ion count	int64
+SynA_2 iBAQ intensity	float64
+SynB_1 Intensity	float64
+SynB_1 Ion count	int64
+SynB_1 iBAQ intensity	float64
+SynB_2 Intensity	float64
+SynB_2 Ion count	int64
+SynB_2 iBAQ intensity	float64
+Protein reported by software	object
+Representative protein	object
+Potential contaminant	bool
+Leading proteins	object
+Leading potential contaminants	object

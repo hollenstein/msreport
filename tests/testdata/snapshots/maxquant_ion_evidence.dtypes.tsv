@@ -1,0 +1,66 @@
+<index>	int64
+<index name>	None
+Peptide sequence	object
+Length	int64
+Modifications	object
+Modified sequence	object
+Oxidation (M) Probabilities	object
+Oxidation (M) Score Diffs	object
+Acetyl (Protein N-term)	int64
+Oxidation (M)	int64
+Missed cleavages	int64
+Proteins	object
+Leading proteins	object
+Leading razor protein	object
+Type	object
+Raw file	object
+Sample	object
+MS/MS m/z	float64
+Charge	int64
+m/z	float64
+Mass	float64
+Uncalibrated - Calibrated m/z [ppm]	float64
+Uncalibrated - Calibrated m/z [Da]	float64
+Mass error [ppm]	float64
+Mass error [Da]	float64
+Uncalibrated mass error [ppm]	float64
+Uncalibrated mass error [Da]	float64
+Max intensity m/z 0	float64
+Retention time	float64
+Retention length	float64
+Calibrated retention time	float64
+Calibrated retention time start	float64
+Calibrated retention time finish	float64
+Retention time calibration	int64
+Match time difference	float64
+Match m/z difference	float64
+Match q-value	float64
+Match score	float64
+Number of data points	int64
+Number of scans	int64
+Number of isotopic peaks	int64
+PIF	int64
+Fraction of total spectrum	int64
+Base peak fraction	int64
+PEP	float64
+Spectral count Combined	int64
+MS/MS scan number	int64
+MS/MS scan numbers	int64
+MS3 scan numbers	float64
+Score	float64
+Delta score	float64
+Combinatorics	int64
+Intensity	int64
+Potential contaminant	object
+id	int64
+Protein group IDs	int64
+Peptide ID	int64
+Mod. peptide ID	int64
+MS/MS IDs	int64
+Best MS/MS	int64
+Oxidation (M) site IDs	float64
+Taxonomy IDs	float64
+Protein reported by software	object
+Representative protein	object
+Modification localization string	object
+Ion ID	object

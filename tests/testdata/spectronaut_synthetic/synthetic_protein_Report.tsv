@@ -1,0 +1,6 @@
+PG.ProteinGroups	PG.ProteinAccessions	PG.Genes	PG.ProteinDescriptions	PG.NrOfStrippedSequencesIdentified (Experiment-wide)	PG.NrOfPrecursorsIdentified (Experiment-wide)	[1] SynA_1.PG.Quantity	[1] SynA_1.PG.NrOfPrecursorsIdentified	[1] SynA_1.PG.IBAQ	[2] SynA_2.PG.Quantity	[2] SynA_2.PG.NrOfPrecursorsIdentified	[2] SynA_2.PG.IBAQ	[3] SynB_1.PG.Quantity	[3] SynB_1.PG.NrOfPrecursorsIdentified	[3] SynB_1.PG.IBAQ	[4] SynB_2.PG.Quantity	[4] SynB_2.PG.NrOfPrecursorsIdentified	[4] SynB_2.PG.IBAQ
+SYN001	SYN001	GENE1	Synthetic protein 1	3	4	1001.5	4	101.5	1002.5	4	102.5	1003.5	3	103.5	1004.5	3	104.5
+SYN002	SYN002	GENE2	Synthetic protein 2	2	3	2001.5	3	201.5	2002.5	3	202.5	2003.5	2	203.5	2004.5	2	204.5
+SYN003	SYN003	GENE3	Synthetic protein 3	4	5	3001.5	5	301.5		4	302.5	3003.5	5	303.5	3004.5	4	304.5
+SYN004;SYN005	SYN004;SYN005	GENE4	Synthetic protein 4	2	2	4001.5	2	401.5	4002.5	2	402.5	4003.5	2	403.5	4004.5	2	404.5
+contam_SYN006	contam_SYN006	GENE5	Synthetic protein 5	1	1	5001.5	1	501.5	5002.5	1	502.5	5003.5	1	503.5	5004.5	1	504.5

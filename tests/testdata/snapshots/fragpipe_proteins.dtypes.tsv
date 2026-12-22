@@ -1,0 +1,30 @@
+<index>	int64
+<index name>	None
+Protein	object
+Protein ID	object
+Protein entry name	object
+Gene name	object
+Protein length	int64
+Organism	object
+Protein Existence	object
+Protein name	object
+Protein Probability	float64
+Top Peptide Probability	float64
+Total peptides	int64
+Spectral count Combined	int64
+Unique spectral count Combined	int64
+Total spectral count Combined	int64
+Spectral count SampleA_1	int64
+Spectral count SampleB_1	int64
+Unique spectral count SampleA_1	int64
+Unique spectral count SampleB_1	int64
+Total spectral count SampleA_1	int64
+Total spectral count SampleB_1	int64
+Intensity SampleA_1	float64
+Intensity SampleB_1	float64
+Indistinguishable Proteins	object
+Protein reported by software	object
+Representative protein	object
+Potential contaminant	bool
+Leading proteins	object
+Leading potential contaminants	object

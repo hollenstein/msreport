@@ -1,0 +1,32 @@
+<index>	int64
+<index name>	None
+Peptide sequence	object
+Modified sequence	object
+Prev AA	object
+Next AA	object
+Start position	int64
+End position	int64
+Peptide Length	int64
+M/Z	float64
+Charge	int64
+Observed Mass	float64
+Probability	float64
+Expectation	float64
+Spectral count	int64
+Intensity	float64
+Assigned Modifications	object
+Observed Modifications	float64
+Protein	object
+Protein ID	object
+Protein entry name	object
+Gene name	object
+Protein Description	object
+Mapped Genes	object
+Mapped proteins	object
+Localization	object
+Sample	object
+Ion ID	object
+Protein reported by software	object
+Representative protein	object
+Modifications	object
+Modification localization string	object

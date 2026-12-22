@@ -1,0 +1,22 @@
+<index>	int64
+<index name>	None
+Peptide sequence	object
+Prev AA	object
+Next AA	object
+Start position	int64
+End position	int64
+Peptide Length	int64
+Charges	int64
+Protein	object
+Protein ID	object
+Protein entry name	object
+Gene name	object
+Protein Description	object
+Mapped Genes	object
+Mapped proteins	object
+Spectral count SampleA_1	int64
+Spectral count SampleB_1	int64
+Intensity SampleA_1	float64
+Intensity SampleB_1	float64
+Protein reported by software	object
+Representative protein	object

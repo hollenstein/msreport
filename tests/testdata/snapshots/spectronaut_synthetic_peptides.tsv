@@ -1,0 +1,7 @@
+<index>	PG.ProteinAccessions	Peptide sequence	Mapped proteins	Intensity SynA_1	Intensity SynA_2	Intensity SynB_1	Intensity SynB_2	Protein reported by software	Representative protein	Potential contaminant	Leading proteins	Leading potential contaminants
+0	SYN001	PEPTIDEK	SYN001	111.5	112.5	113.5	114.5	SYN001	SYN001	False	SYN001	False
+1	SYN001	PEPTMIDEK	SYN001	211.5	212.5	<NaN>	214.5	SYN001	SYN001	False	SYN001	False
+2	SYN002	PEPSTIDEK	SYN002	311.5	312.5	313.5	314.5	SYN002	SYN002	False	SYN002	False
+3	SYN003	ALVVDNGSGK	SYN003	411.5	412.5	413.5	414.5	SYN003	SYN003	False	SYN003	False
+4	SYN004;SYN005	VFPSIVGRPR	SYN004;SYN005	511.5	512.5	513.5	514.5	SYN004	SYN004	False	SYN004;SYN005	False;False
+5	contam_SYN006	HQGVMVGMGQK	contam_SYN006	611.5	612.5	613.5	614.5	contam_SYN006	contam_SYN006	True	contam_SYN006	True
