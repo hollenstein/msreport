@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- `reader.MaxQuantReader`, `reader.FragPipeReader` and `reader.SpectronautReader` can now read results directly from a zip file (for example `'my.zip'` or `'my.zip/project/fragpipe'`) without extracting it. Nested zip files, password-protected archives and other archive formats are not supported.
 - `reader.FragPipeReader.import_peptides`, `import_ions`, `import_ion_evidence` and `import_psm_evidence` now include a boolean `"Potential contaminant"` column directly after `"Representative protein"`, derived from the raw `"Protein"` entries.
 
 ### Changed

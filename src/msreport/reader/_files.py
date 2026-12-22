@@ -5,6 +5,13 @@ nothing about search engines, column names or renaming.
 
 A 'location' is the folder that the user passed to a reader. A 'name' is the name of a
 file relative to the location, with "/" as separator for files in subfolders.
+
+A location can also be a zip file (`'my.zip'`) or a folder inside a zip file at any
+depth (`'my.zip/project/fragpipe'`). Archives are read without extracting them and are
+opened and closed on every call, so the file is not locked between calls. With a zip
+location, file names are always relative to it (absolute paths and `'..'` are not
+supported). Nested zip files, password-protected archives, unsupported compression
+methods (such as Deflate64) and other archive formats are not supported.
 """
 
 from __future__ import annotations
@@ -12,11 +19,14 @@ from __future__ import annotations
 import contextlib
 import os
 import pathlib
+import zipfile
 from collections.abc import Iterable, Iterator, Sequence
 
 import pandas as pd
 
 from msreport.errors import ReaderInputError
+
+type _Path = pathlib.Path | zipfile.Path
 
 _MAX_LISTED_NAMES = 10
 
@@ -44,7 +54,7 @@ def find_file(
     """Returns the name of the one file selected by its name or by a tag.
 
     Args:
-        location: Folder that contains the file.
+        location: Folder, zip file, or folder inside a zip file that contains the file.
         filename: Name of the file. If specified, 'filetag' and 'extensions' are
             ignored.
         filetag: Selects the file whose name contains this tag; not case sensitive.
@@ -55,8 +65,8 @@ def find_file(
     Raises:
         FileNotFoundError: If the location or a matching file does not exist.
         NotADirectoryError: If the location is not a folder.
-        ReaderInputError: If several files match the tag, or if neither 'filename' nor
-            'filetag' is specified.
+        ReaderInputError: If several files match the tag, if neither 'filename' nor
+            'filetag' is specified, or if the zip file is invalid.
     """
     with _open_root(location) as root:
         if filename is not None:
@@ -68,7 +78,8 @@ def find_file(
                 f"No {description} can be selected: there is no default file tag for "
                 "this table. Pass 'filename' or 'filetag'."
             )
-        files, _ = _list_names(root)
+        files, folders = _list_names(root)
+        in_zip = isinstance(root, zipfile.Path)
 
     matches = [name for name in files if filetag.lower() in name.lower()]
     condition = f"no file name contains '{filetag}'"
@@ -80,7 +91,8 @@ def find_file(
     if not matches:
         raise FileNotFoundError(
             f"No {description} was found in '{location}': {condition}. "
-            f"{_describe_files(files)} Pass 'filename' to select a file."
+            f"{_describe_files(files, folders, location, in_zip=in_zip)} "
+            "Pass 'filename' to select a file."
         )
     if len(matches) > 1:
         raise ReaderInputError(
@@ -101,7 +113,7 @@ def read_table(
     """Reads a delimited text file.
 
     Args:
-        location: Folder that contains the file.
+        location: Folder, zip file, or folder inside a zip file that contains the file.
         name: Name of the file.
         sep: Delimiter of the file. If None, tabs are used, except for ".csv" files
             (case-insensitive), which are read with a tab if the first line contains a
@@ -114,13 +126,17 @@ def read_table(
     Raises:
         FileNotFoundError: If the location or the file does not exist.
         NotADirectoryError: If the location is not a folder.
+        ReaderInputError: If the zip file is invalid.
     """
     with _open_root(location) as root:
         path = _file_path(root, name)
         if not path.is_file():
             raise _file_not_found_error(location, root, name)
-        delimiter = _detect_separator(path) if sep is None else sep
-        df = pd.read_csv(path, sep=delimiter, low_memory=False, **read_csv_kwargs)
+        if isinstance(path, zipfile.Path):
+            df = _read_zip_table(location, path, name, sep, read_csv_kwargs)
+        else:
+            delimiter = _detect_separator(path) if sep is None else sep
+            df = pd.read_csv(path, sep=delimiter, low_memory=False, **read_csv_kwargs)
 
     if fill_missing_text:
         # pyrefly: ignore[no-matching-overload]
@@ -137,27 +153,99 @@ def format_names(names: Sequence[str]) -> str:
     return text
 
 
+def zip_folder_hint(location: str | os.PathLike[str], folders: Sequence[str]) -> str:
+    """Returns a hint on selecting a subfolder if 'location' is inside a zip file."""
+    if not folders:
+        return ""
+    with _open_root(location) as root:
+        if not isinstance(root, zipfile.Path):
+            return ""
+    return _format_zip_folder_hint(location, folders)
+
+
 @contextlib.contextmanager
-def _open_root(location: str | os.PathLike[str]) -> Iterator[pathlib.Path]:
-    """Yields the folder that 'location' names; an empty string is the current folder.
+def _open_root(location: str | os.PathLike[str]) -> Iterator[_Path]:
+    """Yields the folder or zip directory that 'location' names.
 
-    All functions of this module use it to get from a location to a path. A leading "~"
-    is expanded to the home folder, as pandas does.
+    An empty string is the current folder. A leading "~" is expanded to the home
+    folder, as pandas does. If 'location' is not an existing folder, the path is
+    walked upwards to the first existing entry; if that is a '.zip' file (any case),
+    it is opened and the remaining parts select a folder inside it.
     """
-    root = pathlib.Path(os.path.expanduser(location))
-    if not root.exists():
+    expanded = pathlib.Path(os.path.expanduser(location))
+    if expanded.is_dir():
+        yield expanded
+        return
+
+    parts: list[str] = []
+    current = expanded
+    while not current.exists():
+        parent = current.parent
+        if parent == current:
+            raise FileNotFoundError(f"The folder '{location}' does not exist.")
+        parts.append(current.name)
+        current = parent
+    inner_parts = list(reversed(parts))
+
+    if not current.is_file() or not current.name.lower().endswith(".zip"):
+        if not inner_parts:
+            raise NotADirectoryError(f"'{location}' is not a folder.")
         raise FileNotFoundError(f"The folder '{location}' does not exist.")
-    if not root.is_dir():
-        raise NotADirectoryError(f"'{location}' is not a folder.")
-    yield root
+
+    try:
+        archive = zipfile.ZipFile(current)
+    except zipfile.BadZipFile as error:
+        raise ReaderInputError(f"'{current}' is not a valid zip file.") from error
+
+    with archive:
+        deepest = zipfile.Path(archive)
+        for depth, part in enumerate(inner_parts):
+            candidate = deepest.joinpath(part)
+            if candidate.is_dir():
+                deepest = candidate
+            elif candidate.is_file() and depth == len(inner_parts) - 1:
+                raise NotADirectoryError(f"'{location}' is not a folder.")
+            else:
+                missing = "/".join(inner_parts)
+                raise FileNotFoundError(
+                    f"The folder '{missing}' was not found in '{current}'. "
+                    f"{_describe_zip_folders(deepest, depth, inner_parts)}"
+                )
+        yield deepest
 
 
-def _file_path(root: pathlib.Path, name: str) -> pathlib.Path:
-    """Returns the path of a file; "~" is expanded if the root is the current folder."""
+def _file_path(root: _Path, name: str) -> _Path:
+    """Returns the path of a file; "~" is expanded if the root is on disk."""
+    if isinstance(root, zipfile.Path):
+        parts = [
+            part for part in name.replace("\\", "/").split("/") if part and part != "."
+        ]
+        if not parts:
+            return root
+        return root.joinpath(*parts)
     return pathlib.Path(os.path.expanduser(root / name))
 
 
-def _detect_separator(path: pathlib.Path) -> str:
+def _read_zip_table(
+    location: str | os.PathLike[str],
+    path: zipfile.Path,
+    name: str,
+    sep: str | None,
+    read_csv_kwargs: dict,
+) -> pd.DataFrame:
+    try:
+        delimiter = _detect_separator(path) if sep is None else sep
+        with path.open("rb") as file:
+            return pd.read_csv(file, sep=delimiter, low_memory=False, **read_csv_kwargs)
+    except (zipfile.BadZipFile, NotImplementedError, RuntimeError) as error:
+        raise ReaderInputError(
+            f"Could not read '{name}' from zip file '{location}': {error}. "
+            "Extract the zip archive or create it again with standard zip "
+            "compression."
+        ) from error
+
+
+def _detect_separator(path: _Path) -> str:
     if not path.name.lower().endswith(".csv"):
         return "\t"
     with path.open("rb") as file:
@@ -167,7 +255,7 @@ def _detect_separator(path: pathlib.Path) -> str:
     return ","
 
 
-def _list_names(root: pathlib.Path) -> tuple[list[str], list[str]]:
+def _list_names(root: _Path) -> tuple[list[str], list[str]]:
     files, folders = [], []
     for path in root.iterdir():
         (folders if path.is_dir() else files).append(path.name)
@@ -180,15 +268,51 @@ def _sort_names(names: Iterable[str]) -> list[str]:
 
 
 def _file_not_found_error(
-    location: str | os.PathLike[str], root: pathlib.Path, name: str
+    location: str | os.PathLike[str], root: _Path, name: str
 ) -> FileNotFoundError:
-    files, _ = _list_names(root)
+    files, folders = _list_names(root)
+    in_zip = isinstance(root, zipfile.Path)
     return FileNotFoundError(
-        f"File '{name}' was not found in '{location}'. {_describe_files(files)}"
+        f"File '{name}' was not found in '{location}'. "
+        f"{_describe_files(files, folders, location, in_zip=in_zip)}"
     )
 
 
-def _describe_files(files: Sequence[str]) -> str:
+def _describe_files(
+    files: Sequence[str],
+    folders: Sequence[str],
+    location: str | os.PathLike[str],
+    in_zip: bool,
+) -> str:
     if not files:
-        return "There are no files in this folder."
-    return f"Files in this folder: {format_names(files)}."
+        text = "There are no files in this folder."
+    else:
+        text = f"Files in this folder: {format_names(files)}."
+    if in_zip and folders:
+        text += _format_zip_folder_hint(location, folders)
+    return text
+
+
+def _format_zip_folder_hint(
+    location: str | os.PathLike[str], folders: Sequence[str]
+) -> str:
+    example = f"{str(location).rstrip('/\\')}/{folders[0]}"
+    return (
+        f" Folders in this location: {format_names(folders)}. "
+        f"To read from a folder inside the zip file, pass a path such as "
+        f"'{example}'."
+    )
+
+
+def _describe_zip_folders(
+    deepest: zipfile.Path, depth: int, inner_parts: Sequence[str]
+) -> str:
+    _, folders = _list_names(deepest)
+    level = (
+        f"folder '{'/'.join(inner_parts[:depth])}'"
+        if depth > 0
+        else "top level of the zip file"
+    )
+    if not folders:
+        return f"There are no folders in the {level}."
+    return f"Folders in the {level}: {format_names(folders)}."

@@ -201,7 +201,10 @@ class MaxQuantReader(ResultReader):
         """Initializes the MaxQuantReader.
 
         Args:
-            directory: Location of the MaxQuant "txt" folder.
+            directory: Location of the MaxQuant "txt" folder. Can also be a zip file
+                (`'my.zip'`) or a folder inside a zip file (`'my.zip/project/txt'`).
+                Nested zip files, password-protected archives and other archive formats
+                are not supported.
             isobar: Set to True if quantification strategy was TMT, iTRAQ or similar.
             contaminant_tag: Prefix of Protein ID entries to identify contaminants.
         """
@@ -655,7 +658,10 @@ class FragPipeReader(ResultReader):
         """Initializes the FragPipeReader.
 
         Args:
-            directory: Location of the FragPipe result folder
+            directory: Location of the FragPipe result folder. Can also be a zip file
+                (`'my.zip'`) or a folder inside a zip file
+                (`'my.zip/project/fragpipe'`). Nested zip files, password-protected
+                archives and other archive formats are not supported.
             isobar: Set to True if quantification strategy was TMT, iTRAQ or similar;
                 default False.
             sil: Set to True if the FragPipe result files are from a stable isotope
@@ -1134,10 +1140,11 @@ class FragPipeReader(ResultReader):
                 tables.append(table)
         if not tables:
             found = _files.format_names(folders) if folders else "no folders"
+            hint = _files.zip_folder_hint(self.data_directory, folders)
             raise ReaderInputError(
                 f"No '{filename}' files were found in the sample folders of "
                 f"'{self.data_directory}'. This import reads one '{filename}' per "
-                f"sample folder. Folders found: {found}."
+                f"sample folder. Folders found: {found}.{hint}"
             )
         return pd.concat(tables, ignore_index=True)
 
@@ -1476,7 +1483,10 @@ class SpectronautReader(ResultReader):
         """Initializes the SpectronautReader.
 
         Args:
-            directory: Location of the Spectronaut result folder.
+            directory: Location of the Spectronaut result folder. Can also be a zip file
+                (`'my.zip'`) or a folder inside a zip file
+                (`'my.zip/project/spectronaut'`). Nested zip files, password-protected
+                archives and other archive formats are not supported.
             contaminant_tag: Prefix of Protein ID entries to identify contaminants;
                 default "contam_".
         """

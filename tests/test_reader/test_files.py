@@ -1,11 +1,26 @@
 from __future__ import annotations
 
+import pathlib
+import zipfile
+
+import pandas as pd
 import pytest
 
+import msreport.reader
 from msreport.errors import ReaderInputError
 from msreport.reader import _files
 
 EXTENSIONS = ["xls", "tsv", "csv"]
+
+
+def _zip_folder(source_dir: pathlib.Path, zip_path: pathlib.Path, prefix: str = "") -> pathlib.Path:
+    with zipfile.ZipFile(zip_path, "w") as archive:
+        for file_path in sorted(source_dir.rglob("*")):
+            if file_path.is_file():
+                rel = file_path.relative_to(source_dir).as_posix()
+                arcname = f"{prefix}/{rel}" if prefix else rel
+                archive.write(file_path, arcname)
+    return zip_path
 
 
 @pytest.fixture
@@ -118,3 +133,152 @@ class TestReadTable:
         monkeypatch.setenv("HOME", str(home))
         monkeypatch.setenv("USERPROFILE", str(home))
         assert len(_files.read_table(location, name)) == 2
+
+
+class TestZipLocation:
+    @pytest.mark.parametrize("prefix", ["", "results", "project/results"])
+    def test_all_reader_imports_match_folder_in_zip(self, tmp_path, prefix):
+        datasets = [
+            (
+                msreport.reader.MaxQuantReader,
+                pathlib.Path("./tests/testdata/maxquant"),
+                {"contaminant_tag": "CON__"},
+                [
+                    ("import_proteins", {}),
+                    ("import_proteins", {"prefix_column_tags": False, "drop_protein_info": True}),
+                    ("import_proteins", {"rename_columns": False}),
+                    ("import_peptides", {}),
+                    ("import_ion_evidence", {}),
+                ],
+            ),
+            (
+                msreport.reader.FragPipeReader,
+                pathlib.Path("./tests/testdata/fragpipe"),
+                {"contaminant_tag": "contam_"},
+                [
+                    ("import_design", {}),
+                    ("import_proteins", {}),
+                    ("import_proteins", {"prefix_column_tags": False, "drop_protein_info": True}),
+                    ("import_proteins", {"rename_columns": False}),
+                    ("import_peptides", {}),
+                    ("import_ions", {}),
+                    ("import_ions", {"prefix_column_tags": False}),
+                    ("import_ion_evidence", {}),
+                    ("import_psm_evidence", {}),
+                    ("import_proteins", {"filename": "SampleA_1/protein.tsv"}),
+                ],
+            ),
+            (
+                msreport.reader.SpectronautReader,
+                pathlib.Path("./tests/testdata/spectronaut_synthetic"),
+                {},
+                [
+                    ("import_design", {}),
+                    ("import_proteins", {}),
+                    ("import_proteins", {"drop_protein_info": False, "prefix_column_tags": False}),
+                    ("import_peptides", {"filetag": "peptide"}),
+                    ("import_ion_evidence", {"filetag": "ion_evidence"}),
+                ],
+            ),
+        ]
+        for reader_cls, folder, init_kwargs, calls in datasets:
+            zip_path = _zip_folder(folder, tmp_path / f"{folder.name}.zip", prefix=prefix)
+            zip_location = f"{zip_path}/{prefix}" if prefix else zip_path
+            folder_reader = reader_cls(str(folder), **init_kwargs)
+            zip_reader = reader_cls(zip_location, **init_kwargs)
+            for method_name, kwargs in calls:
+                expected = getattr(folder_reader, method_name)(**kwargs)
+                actual = getattr(zip_reader, method_name)(**kwargs)
+                pd.testing.assert_frame_equal(actual, expected)
+
+    def test_two_result_folders_in_one_zip(self, tmp_path):
+        zip_path = tmp_path / "bundle.zip"
+        with zipfile.ZipFile(zip_path, "w") as archive:
+            archive.writestr("run1/a.tsv", "A\tB\n1\tx\n")
+            archive.writestr("run2/a.tsv", "A\tB\n2\ty\n")
+        assert _files.read_table(f"{zip_path}/run1", "a.tsv").iloc[0].tolist() == [1, "x"]
+        assert _files.read_table(f"{zip_path}/run2", "a.tsv").iloc[0].tolist() == [2, "y"]
+
+    def test_zip_without_explicit_folder_entries_and_pathlib_input(self, tmp_path):
+        zip_path = tmp_path / "implicit.ZIP"
+        with zipfile.ZipFile(zip_path, "w") as archive:
+            archive.writestr("sub/a.tsv", "A\tB\n1\tx\n")
+            archive.writestr("sub/data.csv", "A,B\n2,y\n")
+        assert _files.list_names(zip_path) == ([], ["sub"])
+        assert _files.list_names(zip_path / "sub") == (["a.tsv", "data.csv"], [])
+        assert _files.read_table(zip_path / "sub", "data.csv").iloc[0].tolist() == [2, "y"]
+
+    def test_zip_is_closed_and_can_be_deleted_after_import(self, tmp_path):
+        zip_path = _zip_folder(pathlib.Path("./tests/testdata/fragpipe"), tmp_path / "fp.zip")
+        reader = msreport.reader.FragPipeReader(str(zip_path))
+        table = reader.import_proteins()
+        assert not table.empty
+        zip_path.unlink()
+        assert not zip_path.exists()
+
+    def test_real_folder_named_dot_zip(self, tmp_path):
+        folder = tmp_path / "old.zip"
+        folder.mkdir()
+        (folder / "a.tsv").write_text("A\tB\n1\tx\n", encoding="utf-8")
+        assert _files.read_table(folder, "a.tsv").iloc[0].tolist() == [1, "x"]
+
+    def test_missing_folder_inside_zip_names_zip_missing_and_available_folders(self, tmp_path):
+        zip_path = tmp_path / "data.zip"
+        with zipfile.ZipFile(zip_path, "w") as archive:
+            archive.writestr("project/fragpipe/a.tsv", "A\n1\n")
+            archive.writestr("project/maxquant/a.tsv", "A\n1\n")
+        with pytest.raises(FileNotFoundError) as error:
+            _files.list_names(f"{zip_path}/project/spectronaut")
+        message = str(error.value)
+        for text in [str(zip_path), "project/spectronaut", "'fragpipe'", "'maxquant'"]:
+            assert text in message
+
+    def test_file_inside_zip_raises_not_a_directory_error(self, tmp_path):
+        zip_path = tmp_path / "data.zip"
+        with zipfile.ZipFile(zip_path, "w") as archive:
+            archive.writestr("a.tsv", "A\n1\n")
+        with pytest.raises(NotADirectoryError, match="a.tsv"):
+            _files.list_names(f"{zip_path}/a.tsv")
+
+    @pytest.mark.parametrize("call", ["read_table", "find_file"])
+    def test_missing_file_inside_zip_suggests_subfolder_syntax(self, tmp_path, call):
+        zip_path = tmp_path / "data.zip"
+        with zipfile.ZipFile(zip_path, "w") as archive:
+            archive.writestr("fragpipe/combined_protein.tsv", "A\n1\n")
+        with pytest.raises(FileNotFoundError) as error:
+            if call == "read_table":
+                _files.read_table(zip_path, "combined_protein.tsv")
+            else:
+                _files.find_file(zip_path, filetag="report")
+        message = str(error.value)
+        assert "'fragpipe'" in message
+        assert f"{zip_path}/fragpipe" in message
+
+    def test_invalid_zip_raises_reader_input_error(self, tmp_path):
+        bad_zip = tmp_path / "broken.zip"
+        bad_zip.write_text("not a zip archive", encoding="utf-8")
+        with pytest.raises(ReaderInputError, match="not a valid zip file"):
+            _files.list_names(bad_zip)
+
+    def test_corrupt_zip_member_raises_reader_input_error(self, tmp_path):
+        zip_path = tmp_path / "corrupt.zip"
+        with zipfile.ZipFile(zip_path, "w") as archive:
+            archive.writestr("a.tsv", "A\tB\n1\tx\n")
+        raw = bytearray(zip_path.read_bytes())
+        # Flip a byte in the stored file payload (after the 30-byte header and filename).
+        payload_offset = 30 + len("a.tsv")
+        raw[payload_offset] ^= 0xFF
+        zip_path.write_bytes(raw)
+        with pytest.raises(ReaderInputError, match=r"Could not read 'a\.tsv'"):
+            _files.read_table(zip_path, "a.tsv")
+
+    def test_evidence_import_in_zip_root_suggests_subfolder_syntax(self, tmp_path):
+        zip_path = tmp_path / "fragpipe.zip"
+        with zipfile.ZipFile(zip_path, "w") as archive:
+            archive.writestr("fragpipe/SampleA_1/ion.tsv", "A\n1\n")
+        reader = msreport.reader.FragPipeReader(str(zip_path))
+        with pytest.raises(ReaderInputError) as error:
+            reader.import_ion_evidence()
+        message = str(error.value)
+        assert "'fragpipe'" in message
+        assert f"{zip_path}/fragpipe" in message
