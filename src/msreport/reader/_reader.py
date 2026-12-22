@@ -120,6 +120,8 @@ class ResultReader:
         )
 
     def _add_data_directory(self, path) -> None:
+        """Checks that the location exists and stores the path as given."""
+        _files.check_location(path)
         self.data_directory = path
 
 
@@ -206,6 +208,11 @@ class MaxQuantReader(ResultReader):
             isobar: Unused; has no effect and emits a `UserWarning` if True. Defaults
                 to False.
             contaminant_tag: Prefix of Protein ID entries to identify contaminants.
+
+        Raises:
+            FileNotFoundError: If `directory` or a folder inside a zip does not exist.
+            NotADirectoryError: If `directory` is not a folder.
+            ReaderInputError: If `directory` is an invalid zip file.
         """
         self._add_data_directory(directory)
         self.filenames: dict[str, str] = self.default_filenames.copy()
@@ -663,6 +670,12 @@ class FragPipeReader(ResultReader):
                 labeling experiment, such as SILAC; default False.
             contaminant_tag: Prefix of Protein ID entries to identify contaminants;
                 default "contam_".
+
+        Raises:
+            ValueError: If both `isobar` and `sil` are True.
+            FileNotFoundError: If `directory` or a folder inside a zip does not exist.
+            NotADirectoryError: If `directory` is not a folder.
+            ReaderInputError: If `directory` is an invalid zip file.
         """
         if sil and isobar:
             raise ValueError("Cannot set both 'isobar' and 'sil' to True.")
@@ -1497,8 +1510,13 @@ class SpectronautReader(ResultReader):
                 archives and other archive formats are not supported.
             contaminant_tag: Prefix of Protein ID entries to identify contaminants;
                 default "contam_".
+
+        Raises:
+            FileNotFoundError: If `directory` or a folder inside a zip does not exist.
+            NotADirectoryError: If `directory` is not a folder.
+            ReaderInputError: If `directory` is an invalid zip file.
         """
-        self.data_directory = directory
+        self._add_data_directory(directory)
         self.filetags: dict[str, str] = self.default_filetags.copy()
         self.filenames = {}
         self._contaminant_tag: str = contaminant_tag

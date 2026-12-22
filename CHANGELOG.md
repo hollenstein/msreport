@@ -7,6 +7,7 @@
 - `reader.FragPipeReader.import_peptides`, `import_ions`, `import_ion_evidence` and `import_psm_evidence` now include a boolean `"Potential contaminant"` column directly after `"Representative protein"`, derived from the raw `"Protein"` entries.
 
 ### Changed
+- `reader.MaxQuantReader`, `reader.FragPipeReader` and `reader.SpectronautReader` now check the result path when they are created instead of at the first import, so a missing folder, a missing folder inside a zip file, a file path or an invalid zip file fails immediately. The folder must therefore exist before the reader is created, also if only absolute file paths are passed to the import methods. Passing `""` stays valid and refers to the current folder.
 - Errors for missing or ambiguous result files now name the folder, what was looked for and which files or sample folders were found. The new `errors.ReaderInputError` is a `ValueError` and replaces it for ambiguous or unspecified files, for a FragPipe manifest with a wrong number of columns, and when no sample folder contains the "ion.tsv" or "psm.tsv" files.
 
 ### Fixed

@@ -282,3 +282,43 @@ class TestZipLocation:
         message = str(error.value)
         assert "'fragpipe'" in message
         assert f"{zip_path}/fragpipe" in message
+
+
+class TestReaderLocationCheck:
+    @pytest.mark.parametrize(
+        "reader_cls",
+        [
+            msreport.reader.MaxQuantReader,
+            msreport.reader.FragPipeReader,
+            msreport.reader.SpectronautReader,
+        ],
+    )
+    @pytest.mark.parametrize(
+        "name, error_type",
+        [
+            ("missing", FileNotFoundError),
+            ("data.zip/missing", FileNotFoundError),
+            ("a.tsv", NotADirectoryError),
+            ("broken.zip", ReaderInputError),
+        ],
+    )
+    def test_invalid_location_fails_at_reader_creation(self, tmp_path, reader_cls, name, error_type):
+        (tmp_path / "a.tsv").write_text("A\n1\n", encoding="utf-8")
+        (tmp_path / "broken.zip").write_text("not a zip", encoding="utf-8")
+        with zipfile.ZipFile(tmp_path / "data.zip", "w") as archive:
+            archive.writestr("sub/a.tsv", "A\n1\n")
+
+        with pytest.raises(error_type):
+            reader_cls(f"{tmp_path}/{name}")
+
+    @pytest.mark.parametrize(
+        "reader_cls",
+        [
+            msreport.reader.MaxQuantReader,
+            msreport.reader.FragPipeReader,
+            msreport.reader.SpectronautReader,
+        ],
+    )
+    def test_empty_string_location_is_allowed_at_creation(self, reader_cls):
+        reader = reader_cls("")
+        assert reader.data_directory == ""

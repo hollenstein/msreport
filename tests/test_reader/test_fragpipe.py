@@ -173,9 +173,10 @@ class TestImportProteins:
         assert "Intensity SampleA_1" in table
         assert "Protein Length" not in table.columns
 
-    def test_non_existing_file_raises_error(self):
+    def test_non_existing_file_raises_error(self, tmp_path):
+        reader = msreport.reader.FragPipeReader(str(tmp_path))
         with pytest.raises(FileNotFoundError):
-            msreport.reader.FragPipeReader("non_existing_file").import_proteins()
+            reader.import_proteins()
 
     def test_import_proteins_without_quantity_columns_warns(self, tmp_path):
         protein_table = pd.DataFrame(

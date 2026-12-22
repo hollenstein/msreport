@@ -31,6 +31,18 @@ type _Path = pathlib.Path | zipfile.Path
 _MAX_LISTED_NAMES = 10
 
 
+def check_location(location: str | os.PathLike[str]) -> None:
+    """Checks that 'location' is an existing folder, zip file, or folder in a zip.
+
+    Raises:
+        FileNotFoundError: If the location or a folder inside a zip does not exist.
+        NotADirectoryError: If the location is not a folder.
+        ReaderInputError: If the zip file is invalid.
+    """
+    with _open_root(location):
+        pass
+
+
 def list_names(location: str | os.PathLike[str]) -> tuple[list[str], list[str]]:
     """Returns the sorted names of the files and of the folders in the location."""
     with _open_root(location) as root:
