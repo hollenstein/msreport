@@ -227,9 +227,15 @@ class MaxQuantReader(ResultReader):
             contaminant_tag: Prefix of Protein ID entries to identify contaminants.
         """
         self._add_data_directory(directory)
-        self.filenames: dict[str, str] = self.default_filenames
+        self.filenames: dict[str, str] = self.default_filenames.copy()
         self._isobar: bool = isobar
         self._contaminant_tag: str = contaminant_tag
+        if isobar:
+            warnings.warn(
+                "The 'isobar' argument of MaxQuantReader has no effect.",
+                UserWarning,
+                stacklevel=2,
+            )
 
     def import_proteins(
         self,
@@ -1312,22 +1318,24 @@ class FragPipeReader(ResultReader):
         new_df = df.copy()
         _search_tag = " Best Localization"
         mod_localization_columns = [
-            c.strip(_search_tag) for c in new_df.columns if c.endswith(_search_tag)
+            c.removesuffix(_search_tag)
+            for c in new_df.columns
+            if c.endswith(_search_tag)
         ]
         if not mod_localization_columns:
             new_df["Modification localization string"] = ""
             return new_df
 
-        df[mod_localization_columns] = (
-            df[mod_localization_columns].astype(str).replace("nan", "")
-        )
+        localization_table = df[mod_localization_columns].astype(str).replace("nan", "")
         row_mod_probabilities: list[dict[str, dict[int, float]]] = [
             {} for i in range(df.shape[0])
         ]
         for mod_localization_column in mod_localization_columns:
             modification = mod_localization_column.split(":")[1]
             for modification_probabilities, probability_sequence in zip(
-                row_mod_probabilities, df[mod_localization_column], strict=True
+                row_mod_probabilities,
+                localization_table[mod_localization_column],
+                strict=True,
             ):
                 if not probability_sequence:
                     continue
@@ -1454,7 +1462,7 @@ class SpectronautReader(ResultReader):
                 default "contam_".
         """
         self.data_directory = directory
-        self.filetags: dict[str, str] = self.default_filetags
+        self.filetags: dict[str, str] = self.default_filetags.copy()
         self.filenames = {}
         self._contaminant_tag: str = contaminant_tag
 

@@ -1,6 +1,15 @@
 import msreport.reader
 
 
+class TestSpectronautReader:
+    def test_filetags_is_copied_from_class_default(self):
+        reader = msreport.reader.SpectronautReader("./tests/testdata/spectronaut_synthetic")
+        reader.filetags["proteins"] = "custom_tag"
+        new_reader = msreport.reader.SpectronautReader("./tests/testdata/spectronaut_synthetic")
+        assert msreport.reader.SpectronautReader.default_filetags["proteins"] != "custom_tag"
+        assert new_reader.filetags["proteins"] != "custom_tag"
+
+
 class TestExtractSpectronautLocalizationProbabilities:
     def test_extract_single_modification_with_merged_amino_acid_entries(self):
         localization = msreport.reader.extract_spectronaut_localization_probabilities(

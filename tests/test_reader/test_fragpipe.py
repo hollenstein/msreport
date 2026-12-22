@@ -20,6 +20,12 @@ class TestFragPipeReader:
     def test_testdata_setup(self, test_reader):
         assert os.path.isdir(test_reader.data_directory)
 
+    def test_filenames_is_copied_from_class_default(self, test_reader):
+        test_reader.filenames["proteins"] = "custom.tsv"
+        new_reader = msreport.reader.FragPipeReader("./tests/testdata/fragpipe")
+        assert msreport.reader.FragPipeReader.default_filenames["proteins"] != "custom.tsv"
+        assert new_reader.filenames["proteins"] != "custom.tsv"
+
     def test_init_with_sil_and_isobar_raises_value_error(self):
         with pytest.raises(ValueError):
             msreport.reader.FragPipeReader("", sil=True, isobar=True)
@@ -304,16 +310,20 @@ def test_add_modification_localization_string_to_psm_evidence(test_reader):
             "M:15.9949 Best Localization": [1.0, 1.0, ""],
             "STY:79.9663": ["S(0.9255)PES(0.0745)HMR", "", ""],
             "STY:79.9663 Best Localization": [0.925, "", ""],
+            "L:14.0157": ["", "", "L(1.0000)PEPTIDE"],
+            "L:14.0157 Best Localization": ["", "", 1.0],
             "C:0.0000": [np.nan, np.nan, np.nan],
             "C:0.0000 Best Localization": ["", "", ""],
         }
     )
+    psm_table_before = psm_table.copy()
     expected_localization_strings = [
         "15.9949@6:1.000;79.9663@1:0.925,4:0.074",
         "15.9949@1:1.000",
-        "",
+        "14.0157@1:1.000",
     ]
     updated_table = test_reader._add_modification_localization_string_to_psm_evidence(psm_table)
+    pd.testing.assert_frame_equal(psm_table, psm_table_before)
     assert updated_table["Modification localization string"].tolist() == expected_localization_strings  # fmt: skip
 
 

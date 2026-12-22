@@ -1,4 +1,5 @@
 import os
+import warnings
 
 import pandas as pd
 import pytest
@@ -16,6 +17,21 @@ class TestMaxQuantReader:
 
     def test_testdata_setup(self):
         assert os.path.isdir(self.reader.data_directory)
+
+    def test_filenames_is_copied_from_class_default(self):
+        self.reader.filenames["proteins"] = "custom.txt"
+        new_reader = msreport.reader.MaxQuantReader("./tests/testdata/maxquant")
+        assert msreport.reader.MaxQuantReader.default_filenames["proteins"] != "custom.txt"
+        assert new_reader.filenames["proteins"] != "custom.txt"
+
+    def test_isobar_emits_user_warning(self):
+        with pytest.warns(UserWarning, match="isobar"):
+            msreport.reader.MaxQuantReader("./tests/testdata/maxquant", isobar=True)
+
+    def test_default_isobar_emits_no_warning(self):
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", UserWarning)
+            msreport.reader.MaxQuantReader("./tests/testdata/maxquant")
 
     def test_drop_decoy(self):
         table = self.reader._read_file("proteins")
