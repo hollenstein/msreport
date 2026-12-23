@@ -113,7 +113,7 @@ Every `import_*` method except `FragPipeReader.import_design()` accepts a `filen
     - Protein and peptide tables require `PG.ProteinAccessions` and detect sample columns from the tags listed in [[standardized-tables.md#naming-rules|Standardized tables]].
     - Precursor (long ion evidence) reports require `PG.ProteinAccessions` and, when `rewrite_modifications=True` and `rename_columns=True`, `PEP.StrippedSequence`, `EG.ModifiedSequence`, and `FG.Charge` (or their renamed equivalents). Other columns mapped by the reader include `R.Label`, `R.FileName`, `EG.PTMLocalizationProbabilities`, `EG.Qvalue`, `FG.MS2Quantity`, and `EG.CompensationVoltage`.
     - ConditionSetup requires `Condition`, `Replicate`, `File Name`, and `Run Label`.
-- **File format and delimiter limit**: tab-separated text files (`.tsv`, `.xls`, and `.txt` when passed via `filename`; `filetag` only matches `.xls`, `.tsv`, and `.csv`) are supported. For `.csv` files, the reader checks the first line: if it is empty or contains a tab it reads tabs, otherwise it reads commas. **Semicolon-separated `.csv` files and decimal-comma number formats are not supported** (for example, a semicolon-separated protein report raises `MissingColumnsError` reporting `"The table has 1 column"`).
+- **File format and delimiter limit**: tab-separated text files (`.tsv`, `.xls`, and `.txt` when passed via `filename`; `filetag` only matches `.xls`, `.tsv`, and `.csv`) are supported. For `.csv` files, the reader checks the first line: if it is empty or contains a tab it reads tabs, otherwise it reads commas. **Semicolon-separated `.csv` files and decimal-comma number formats are not supported.**
 
 ## Reading from a zip file
 
@@ -145,7 +145,7 @@ Limitations:
 - **Result path checked at creation**: all readers check the path when the reader object is created. A missing folder or missing folder inside a zip raises `FileNotFoundError`, a path to a regular file raises `NotADirectoryError`, and an invalid zip raises `msreport.errors.ReaderInputError`. Passing `""` stays valid and refers to the current working directory. If you pass absolute file paths to an `import_*` method, the reader's folder must still exist.
 - **`ReaderInputError`**: a `ValueError` subclass raised when input does not match what the reader expects—for example, several files match a Spectronaut `filetag`, neither `filename` nor `filetag` is given for `import_peptides` / `import_ion_evidence`, a FragPipe manifest does not have 4 columns, or no sample subfolder contains `ion.tsv` / `psm.tsv`.
 - **`MissingColumnsError`**: a subclass of both `ReaderInputError` and `KeyError` raised when a table lacks columns required for the import (for example, a table from the wrong software or report type). Its message names the file, the missing columns, and the first columns found.
-- **Warnings**: readers emit a `UserWarning` if no sample quantity columns are recognized in a table, or if `EG.PTMLocalizationProbabilities` is missing from a Spectronaut precursor report. `import_design` of `FragPipeReader` and `SpectronautReader` warns about problematic sample names or run labels (see below); table imports and `MaxQuantReader` do not. Annotation functions emit `ProteinsNotInFastaWarning` when queried proteins are absent from the FASTA database.
+- **Warnings**: readers emit a `UserWarning` if no column name contains a recognized quantity tag (note that total columns count too, so a table that lost its per-sample columns but still has total columns with a tag gets no warning), or if `EG.PTMLocalizationProbabilities` is missing from a Spectronaut precursor report. `import_design` of `FragPipeReader` and `SpectronautReader` warns about problematic sample names or run labels (see below); table imports and `MaxQuantReader` do not. Annotation functions emit `ProteinsNotInFastaWarning` when queried proteins are absent from the FASTA database.
 
 ## Annotating tables
 
@@ -156,16 +156,18 @@ import msreport.fasta
 from msreport.reader import add_protein_annotation
 
 protein_db = msreport.fasta.import_protein_database("data/example.fasta")
-add_protein_annotation(proteins, protein_db, gene_name=True, protein_length=True)
+add_protein_annotation(proteins, protein_db, molecular_weight=True, database_origin=True)
 ```
 
-Example output using the first two rows of the FragPipe protein table above and a minimal illustrative FASTA (lengths 4 and 5):
+Example output using the first two rows of the FragPipe protein table above (showing selected columns) and a minimal illustrative FASTA (4- and 5-residue sequences with `sp|` headers):
 
 ```text
-  Representative protein  Intensity SampleA_1 Gene name  Protein length
-0                 O00231           11751264.0    PSMD11               4
-1                 O43615           10058111.0    TIMM44               5
+  Representative protein  Intensity SampleA_1  Molecular weight [kDa] Database origin
+0                 O00231           11751264.0                    0.39              sp
+1                 O43615           10058111.0                    0.55              sp
 ```
+
+`add_protein_annotation` replaces existing columns of the same name (for example, passing `gene_name=True` or `protein_length=True` overwrites FragPipe's `"Gene name"` or `"Protein length"` column).
 
 Summary of annotation and post-import helpers:
 
@@ -182,7 +184,7 @@ Summary of annotation and post-import helpers:
 
 ## Sample names
 
-Use the convention `Experiment_Replicate` (for example `SampleA_1`, `SampleA_2`). Avoid the reserved names `Total` and `Combined`, and avoid sample names or Spectronaut run labels that contain a quantity tag such as `Intensity` or `MaxLFQ`, because they interfere with column renaming and sample-column detection. `import_design` of `FragPipeReader` and `SpectronautReader` warns about such names; the table imports and `MaxQuantReader` do not.
+Use the convention `Experiment_Replicate` (for example `SampleA_1`, `SampleA_2`). Avoid the reserved names `Total` and `Combined`, and avoid sample names or Spectronaut run labels that contain a quantity tag such as `Intensity` or `MaxLFQ`. For FragPipe, also avoid names that end with `Total`, `Unique`, or `MaxLFQ` (such as `HeLa_Total`), because they collide with multi-word column tags during renaming. These names interfere with column renaming and sample-column detection. `import_design` of `FragPipeReader` and `SpectronautReader` warns about such names (the colliding-ending case applies only to FragPipe); the table imports and `MaxQuantReader` do not.
 
 ## Supported software versions
 
