@@ -1,0 +1,1853 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../importing-results/">
+      
+      
+        <link rel="next" href="../api/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Standardized tables - MsReport documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300i,400,400i,700,700i%7CSource+Code+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans Pro";--md-code-font:"Source Code Pro"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#standardized-tables" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MsReport documentation" class="md-header__button md-logo" aria-label="MsReport documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MsReport documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Standardized tables
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/hollenstein/msreport" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hollenstein/msreport
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MsReport documentation" class="md-nav__button md-logo" aria-label="MsReport documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MsReport documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hollenstein/msreport" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hollenstein/msreport
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MsReport documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../importing-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standardized tables
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standardized tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#naming-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protein-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protein tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#peptide-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Peptide tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ion-tables-wide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ion tables (wide)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ion-evidence-tables-long" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ion evidence tables (long)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#psm-evidence-tables-long" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PSM evidence tables (long)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contaminants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contaminants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-inconsistencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known inconsistencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Api
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Api
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/aggregate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggregate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/analyze/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyze
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/fasta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fasta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/helper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/impute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Impute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/isobar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isobar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/normalize/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Normalize
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/peptidoform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peptidoform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/qtable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qtable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/reader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#naming-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protein-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protein tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#peptide-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Peptide tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ion-tables-wide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ion tables (wide)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ion-evidence-tables-long" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ion evidence tables (long)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#psm-evidence-tables-long" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PSM evidence tables (long)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contaminants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contaminants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-inconsistencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known inconsistencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="standardized-tables">Standardized tables</h1>
+<p>This page documents the columns, types, and naming rules of the pandas DataFrames returned by the readers in <code>msreport.reader</code> (<code>MaxQuantReader</code>, <code>FragPipeReader</code>, and <code>SpectronautReader</code>). It describes the output as it is today, including known inconsistencies, and covers only columns that a reader adds, renames, or computes (plus the software columns it relies on). All other columns of the source file are kept with their original names.</p>
+<p>The types below are derived from the reader snapshot tests in <code>tests/testdata/snapshots/</code>. Note that the Spectronaut test files are synthetic, and the software versions of the MaxQuant and FragPipe test files are not recorded.</p>
+<h2 id="naming-rules">Naming rules</h2>
+<p>Wide tables store one column per sample and quantity tag, named <code>"&lt;Tag&gt; &lt;sample&gt;"</code> when <code>prefix_column_tags=True</code> (the default) or <code>"&lt;sample&gt; &lt;Tag&gt;"</code> when <code>prefix_column_tags=False</code>. Long evidence tables have one row per sample and observation, with a <code>"Sample"</code> column.</p>
+<table>
+<thead>
+<tr>
+<th>Standardized tag</th>
+<th>Meaning</th>
+<th>MaxQuant source tag</th>
+<th>FragPipe source tag</th>
+<th>Spectronaut source tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Intensity</code></td>
+<td>Raw or summed intensity</td>
+<td><code>Intensity</code></td>
+<td><code>Intensity</code></td>
+<td><code>.PG.Quantity</code>, <code>.PEP.Quantity</code></td>
+</tr>
+<tr>
+<td><code>LFQ intensity</code></td>
+<td>Normalized LFQ intensity</td>
+<td><code>LFQ intensity</code></td>
+<td><code>MaxLFQ Intensity</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>iBAQ intensity</code></td>
+<td>iBAQ intensity</td>
+<td><code>iBAQ</code></td>
+<td>—</td>
+<td><code>.PG.IBAQ</code></td>
+</tr>
+<tr>
+<td><code>Spectral count</code></td>
+<td>Spectral (MS/MS) count</td>
+<td><code>MS/MS count</code></td>
+<td><code>Spectral Count</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>Unique spectral count</code></td>
+<td>Unique spectral count</td>
+<td>—</td>
+<td><code>Unique Spectral Count</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>Total spectral count</code></td>
+<td>Total spectral count</td>
+<td>—</td>
+<td><code>Total Spectral Count</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>Sequence coverage</code></td>
+<td>Sequence coverage (%)</td>
+<td><code>Sequence coverage</code> (keeps <code>[%]</code>, see Known inconsistencies)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>Ion count</code></td>
+<td>Number of identified precursors</td>
+<td>—</td>
+<td>—</td>
+<td><code>.PG.NrOfPrecursorsIdentified</code></td>
+</tr>
+<tr>
+<td><code>Quantified ion count</code></td>
+<td>Number of precursors used for quantification (from tag mapping; not in snapshots)</td>
+<td>—</td>
+<td>—</td>
+<td><code>.PG.NrOfPrecursorsUsedForQuantification</code></td>
+</tr>
+<tr>
+<td><code>Total quantified peptides</code></td>
+<td>Number of stripped sequences used for quantification (from tag mapping; not in snapshots)</td>
+<td>—</td>
+<td>—</td>
+<td><code>.PG.NrOfStrippedSequencesUsedForQuantification</code></td>
+</tr>
+</tbody>
+</table>
+<p>For <code>FragPipeReader.import_proteins</code>, combined columns with the sample name <code>Combined</code> are standardized the same way (e.g. <code>"Spectral count Combined"</code>).</p>
+<h2 id="protein-tables">Protein tables</h2>
+<p>ID column: <code>"Representative protein"</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Meaning</th>
+<th>Provided by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Representative protein</code></td>
+<td>text</td>
+<td>First leading protein ID, extracted from the software protein column</td>
+<td>MaxQuant, FragPipe, Spectronaut</td>
+</tr>
+<tr>
+<td><code>Protein reported by software</code></td>
+<td>text</td>
+<td>Original representative/leading protein ID reported by the software</td>
+<td>MaxQuant, FragPipe, Spectronaut</td>
+</tr>
+<tr>
+<td><code>Leading proteins</code></td>
+<td>text</td>
+<td>Semicolon-separated list of leading protein IDs</td>
+<td>MaxQuant, FragPipe, Spectronaut</td>
+</tr>
+<tr>
+<td><code>Potential contaminant</code></td>
+<td>true/false</td>
+<td>Whether the representative protein matches the contaminant tag</td>
+<td>MaxQuant, FragPipe, Spectronaut</td>
+</tr>
+<tr>
+<td><code>Leading potential contaminants</code></td>
+<td>text</td>
+<td>Semicolon-separated true/false flags matching <code>Leading proteins</code></td>
+<td>MaxQuant, FragPipe, Spectronaut</td>
+</tr>
+<tr>
+<td><code>Total peptides</code></td>
+<td>number</td>
+<td>Total number of identified peptides</td>
+<td>MaxQuant (<code>Peptides</code>), FragPipe (<code>Combined Total Peptides</code> / <code>Total Peptides</code>), Spectronaut (<code>PG.NrOfStrippedSequencesIdentified (Experiment-wide)</code>)</td>
+</tr>
+<tr>
+<td><code>Total ions</code></td>
+<td>number</td>
+<td>Total number of identified precursors</td>
+<td>Spectronaut (<code>PG.NrOfPrecursorsIdentified (Experiment-wide)</code>)</td>
+</tr>
+<tr>
+<td><code>Sequence coverage</code></td>
+<td>number</td>
+<td>Protein sequence coverage (%)</td>
+<td>MaxQuant (<code>Sequence coverage [%]</code>)</td>
+</tr>
+<tr>
+<td><code>Protein length</code></td>
+<td>number</td>
+<td>Protein sequence length in amino acids</td>
+<td>MaxQuant (<code>Sequence length</code>), FragPipe (<code>Protein Length</code>)</td>
+</tr>
+<tr>
+<td><code>Molecular weight [kDa]</code></td>
+<td>number</td>
+<td>Protein molecular weight in kDa</td>
+<td>MaxQuant (<code>Mol. weight [kDa]</code>)</td>
+</tr>
+<tr>
+<td><code>Protein entry name</code></td>
+<td>text</td>
+<td>Protein entry name</td>
+<td>FragPipe (<code>Entry Name</code>)</td>
+</tr>
+<tr>
+<td><code>Gene name</code></td>
+<td>text</td>
+<td>Gene name</td>
+<td>FragPipe (<code>Gene</code>)</td>
+</tr>
+<tr>
+<td><code>Protein name</code></td>
+<td>text</td>
+<td>Protein description/name</td>
+<td>FragPipe (<code>Description</code>)</td>
+</tr>
+<tr>
+<td><code>Protein qvalue</code></td>
+<td>number</td>
+<td>Protein group q-value (from <code>column_mapping</code>; not in snapshots)</td>
+<td>Spectronaut (<code>PG.Qvalue</code>)</td>
+</tr>
+<tr>
+<td><code>Protein cscore</code></td>
+<td>number</td>
+<td>Protein group C-score (from <code>column_mapping</code>; not in snapshots)</td>
+<td>Spectronaut (<code>PG.Cscore</code>)</td>
+</tr>
+<tr>
+<td><code>Spectral count Combined</code></td>
+<td>number</td>
+<td>Combined spectral (MS/MS) count</td>
+<td>MaxQuant (<code>MS/MS count</code> / <code>MS/MS Count</code>), FragPipe (<code>Combined Spectral Count</code>)</td>
+</tr>
+<tr>
+<td><code>Unique spectral count Combined</code></td>
+<td>number</td>
+<td>Combined unique spectral count</td>
+<td>FragPipe</td>
+</tr>
+<tr>
+<td><code>Total spectral count Combined</code></td>
+<td>number</td>
+<td>Combined total spectral count</td>
+<td>FragPipe</td>
+</tr>
+<tr>
+<td><code>iBAQ intensity</code></td>
+<td>number</td>
+<td>Combined iBAQ intensity</td>
+<td>MaxQuant (<code>iBAQ</code>)</td>
+</tr>
+<tr>
+<td><code>&lt;Tag&gt; &lt;sample&gt;</code></td>
+<td>number</td>
+<td>Per-sample quantity columns (see Naming rules)</td>
+<td>MaxQuant, FragPipe, Spectronaut</td>
+</tr>
+</tbody>
+</table>
+<p>Further Spectronaut columns are renamed without being listed here; see <code>SpectronautReader.column_mapping</code> for the full mapping. <code>MaxQuantReader.import_proteins</code> and <code>FragPipeReader.import_proteins</code> keep extra protein info columns by default (<code>drop_protein_info=False</code>), whereas <code>SpectronautReader.import_proteins</code> drops them by default (<code>drop_protein_info=True</code>).</p>
+<h2 id="peptide-tables">Peptide tables</h2>
+<p>ID column: <code>"Peptide sequence"</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Meaning</th>
+<th>Provided by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Peptide sequence</code></td>
+<td>text</td>
+<td>Unmodified amino acid sequence</td>
+<td>MaxQuant (<code>Sequence</code>), FragPipe (<code>Peptide Sequence</code> / <code>Peptide</code>), Spectronaut (<code>PEP.StrippedSequence</code>)</td>
+</tr>
+<tr>
+<td><code>Representative protein</code></td>
+<td>text</td>
+<td>Representative protein ID</td>
+<td>MaxQuant, FragPipe, Spectronaut</td>
+</tr>
+<tr>
+<td><code>Protein reported by software</code></td>
+<td>text</td>
+<td>Protein ID reported by the software</td>
+<td>MaxQuant, FragPipe, Spectronaut</td>
+</tr>
+<tr>
+<td><code>Potential contaminant</code></td>
+<td>true/false (FragPipe, Spectronaut) or text (MaxQuant)</td>
+<td>Whether the entry is a potential contaminant</td>
+<td>MaxQuant (original <code>"+"</code> / <code>""</code> column), FragPipe, Spectronaut</td>
+</tr>
+<tr>
+<td><code>Leading proteins</code></td>
+<td>text</td>
+<td>Semicolon-separated list of leading protein IDs</td>
+<td>Spectronaut</td>
+</tr>
+<tr>
+<td><code>Leading potential contaminants</code></td>
+<td>text</td>
+<td>Semicolon-separated true/false flags matching <code>Leading proteins</code></td>
+<td>Spectronaut</td>
+</tr>
+<tr>
+<td><code>Mapped proteins</code></td>
+<td>text</td>
+<td>For FragPipe, semicolon-separated list of mapped protein IDs, prepended with the representative protein; for Spectronaut, renamed from <code>PEP.AllOccurringProteinAccessions</code> with values unchanged</td>
+<td>FragPipe (<code>Mapped Proteins</code>), Spectronaut (<code>PEP.AllOccurringProteinAccessions</code>)</td>
+</tr>
+<tr>
+<td><code>Start position</code></td>
+<td>number</td>
+<td>Start position of the peptide in the protein</td>
+<td>MaxQuant (original column), FragPipe (<code>Start</code>)</td>
+</tr>
+<tr>
+<td><code>End position</code></td>
+<td>number</td>
+<td>End position of the peptide in the protein</td>
+<td>MaxQuant (original column), FragPipe (<code>End</code>)</td>
+</tr>
+<tr>
+<td><code>Protein entry name</code></td>
+<td>text</td>
+<td>Protein entry name</td>
+<td>FragPipe (<code>Entry Name</code>)</td>
+</tr>
+<tr>
+<td><code>Gene name</code></td>
+<td>text</td>
+<td>Gene name</td>
+<td>FragPipe (<code>Gene</code>)</td>
+</tr>
+<tr>
+<td><code>Spectral count Combined</code></td>
+<td>number</td>
+<td>Combined MS/MS count</td>
+<td>MaxQuant (<code>MS/MS count</code> / <code>MS/MS Count</code>)</td>
+</tr>
+<tr>
+<td><code>&lt;Tag&gt; &lt;sample&gt;</code></td>
+<td>number</td>
+<td>Per-sample quantity columns (see Naming rules)</td>
+<td>MaxQuant, FragPipe, Spectronaut</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ion-tables-wide">Ion tables (wide)</h2>
+<p>ID column: <code>"Ion ID"</code>. Only <code>FragPipeReader.import_ions</code> returns a wide ion table; <code>MaxQuantReader</code> has no wide ion table method, and <code>SpectronautReader.import_ions</code> is not implemented.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Meaning</th>
+<th>Provided by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ion ID</code></td>
+<td>text</td>
+<td>Unique ion identifier (<code>&lt;Modified sequence&gt;_c&lt;Charge&gt;</code>, plus <code>_cv&lt;Compensation voltage&gt;</code> if present)</td>
+<td>FragPipe</td>
+</tr>
+<tr>
+<td><code>Peptide sequence</code></td>
+<td>text</td>
+<td>Unmodified amino acid sequence</td>
+<td>FragPipe (<code>Peptide Sequence</code>)</td>
+</tr>
+<tr>
+<td><code>Modified sequence</code></td>
+<td>text</td>
+<td>Sequence with modifications in square brackets (when <code>rewrite_modifications=True</code>)</td>
+<td>FragPipe (<code>Modified Sequence</code>)</td>
+</tr>
+<tr>
+<td><code>Modifications</code></td>
+<td>text</td>
+<td>Semicolon-separated <code>position:modification</code> entries</td>
+<td>FragPipe</td>
+</tr>
+<tr>
+<td><code>Modification localization string &lt;sample&gt;</code></td>
+<td>text</td>
+<td>Localization probabilities per sample (only when <code>Localization</code> columns are present; not in snapshots)</td>
+<td>FragPipe</td>
+</tr>
+<tr>
+<td><code>Charge</code></td>
+<td>number</td>
+<td>Precursor charge (required for <code>Ion ID</code>)</td>
+<td>FragPipe</td>
+</tr>
+<tr>
+<td><code>Compensation voltage</code></td>
+<td>number</td>
+<td>FAIMS compensation voltage (only when present; not in snapshots)</td>
+<td>FragPipe (<code>Compensation Voltage</code>)</td>
+</tr>
+<tr>
+<td><code>Representative protein</code></td>
+<td>text</td>
+<td>Representative protein ID from <code>"Protein"</code></td>
+<td>FragPipe</td>
+</tr>
+<tr>
+<td><code>Protein reported by software</code></td>
+<td>text</td>
+<td>Protein ID from <code>"Protein"</code></td>
+<td>FragPipe</td>
+</tr>
+<tr>
+<td><code>Potential contaminant</code></td>
+<td>true/false</td>
+<td>Whether <code>"Protein"</code> contains the contaminant tag</td>
+<td>FragPipe</td>
+</tr>
+<tr>
+<td><code>Mapped proteins</code></td>
+<td>text</td>
+<td>Semicolon-separated list of mapped protein IDs, prepended with the representative protein</td>
+<td>FragPipe (<code>Mapped Proteins</code>)</td>
+</tr>
+<tr>
+<td><code>Start position</code></td>
+<td>number</td>
+<td>Start position of the peptide in the protein</td>
+<td>FragPipe (<code>Start</code>)</td>
+</tr>
+<tr>
+<td><code>End position</code></td>
+<td>number</td>
+<td>End position of the peptide in the protein</td>
+<td>FragPipe (<code>End</code>)</td>
+</tr>
+<tr>
+<td><code>Protein entry name</code></td>
+<td>text</td>
+<td>Protein entry name</td>
+<td>FragPipe (<code>Entry Name</code>)</td>
+</tr>
+<tr>
+<td><code>Gene name</code></td>
+<td>text</td>
+<td>Gene name</td>
+<td>FragPipe (<code>Gene</code>)</td>
+</tr>
+<tr>
+<td><code>&lt;Tag&gt; &lt;sample&gt;</code></td>
+<td>number</td>
+<td>Per-sample quantity columns (see Naming rules)</td>
+<td>FragPipe</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ion-evidence-tables-long">Ion evidence tables (long)</h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Meaning</th>
+<th>Provided by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Sample</code></td>
+<td>text</td>
+<td>Sample name for the row (folder name for FragPipe; <code>Experiment</code> / <code>R.Label</code> for MaxQuant / Spectronaut)</td>
+<td>MaxQuant (<code>Experiment</code>), FragPipe (subfolder name), Spectronaut (<code>R.Label</code>)</td>
+</tr>
+<tr>
+<td><code>Ion ID</code></td>
+<td>text</td>
+<td>Ion identifier (<code>&lt;modified sequence&gt;_c&lt;Charge&gt;</code>, plus <code>_cv&lt;Compensation voltage&gt;</code> if present; see Known inconsistencies)</td>
+<td>MaxQuant, FragPipe, Spectronaut</td>
+</tr>
+<tr>
+<td><code>Peptide sequence</code></td>
+<td>text</td>
+<td>Unmodified amino acid sequence</td>
+<td>MaxQuant (<code>Sequence</code>), FragPipe (<code>Peptide</code>), Spectronaut (<code>PEP.StrippedSequence</code>)</td>
+</tr>
+<tr>
+<td><code>Modified sequence</code></td>
+<td>text</td>
+<td>Sequence with modifications in square brackets</td>
+<td>MaxQuant, FragPipe (<code>Modified Sequence</code>), Spectronaut (<code>EG.ModifiedSequence</code>)</td>
+</tr>
+<tr>
+<td><code>Modifications</code></td>
+<td>text</td>
+<td>Semicolon-separated <code>position:modification</code> entries (replaces MaxQuant's original column when <code>rewrite_modifications=True</code>)</td>
+<td>MaxQuant, FragPipe, Spectronaut</td>
+</tr>
+<tr>
+<td><code>Modification localization string</code></td>
+<td>text</td>
+<td>Localization probabilities in <code>Mod@Site:Prob,...</code> format (see <code>msreport.peptidoform.make_localization_string</code>)</td>
+<td>MaxQuant, FragPipe, Spectronaut</td>
+</tr>
+<tr>
+<td><code>Representative protein</code></td>
+<td>text</td>
+<td>Representative protein ID</td>
+<td>MaxQuant, FragPipe, Spectronaut</td>
+</tr>
+<tr>
+<td><code>Protein reported by software</code></td>
+<td>text</td>
+<td>Protein ID reported by the software</td>
+<td>MaxQuant, FragPipe, Spectronaut</td>
+</tr>
+<tr>
+<td><code>Potential contaminant</code></td>
+<td>true/false (FragPipe, Spectronaut) or text (MaxQuant)</td>
+<td>Whether the entry is a potential contaminant</td>
+<td>MaxQuant (original <code>"+"</code> / <code>""</code> column), FragPipe, Spectronaut</td>
+</tr>
+<tr>
+<td><code>Leading proteins</code></td>
+<td>text</td>
+<td>Leading proteins column</td>
+<td>MaxQuant (original column), Spectronaut</td>
+</tr>
+<tr>
+<td><code>Leading potential contaminants</code></td>
+<td>text</td>
+<td>Semicolon-separated true/false flags matching <code>Leading proteins</code></td>
+<td>Spectronaut</td>
+</tr>
+<tr>
+<td><code>Mapped proteins</code></td>
+<td>text</td>
+<td>For FragPipe, semicolon-separated list of mapped protein IDs, prepended with the representative protein; for Spectronaut, renamed from <code>PEP.AllOccurringProteinAccessions</code> with values unchanged</td>
+<td>FragPipe (<code>Mapped Proteins</code>), Spectronaut (<code>PEP.AllOccurringProteinAccessions</code>)</td>
+</tr>
+<tr>
+<td><code>Start position</code></td>
+<td>number</td>
+<td>Start position of the peptide in the protein</td>
+<td>FragPipe (<code>Start</code>)</td>
+</tr>
+<tr>
+<td><code>End position</code></td>
+<td>number</td>
+<td>End position of the peptide in the protein</td>
+<td>FragPipe (<code>End</code>)</td>
+</tr>
+<tr>
+<td><code>Protein entry name</code></td>
+<td>text</td>
+<td>Protein entry name</td>
+<td>FragPipe (<code>Entry Name</code>)</td>
+</tr>
+<tr>
+<td><code>Gene name</code></td>
+<td>text</td>
+<td>Gene name</td>
+<td>FragPipe (<code>Gene</code>)</td>
+</tr>
+<tr>
+<td><code>Spectral count</code></td>
+<td>number</td>
+<td>Spectral count for the row</td>
+<td>FragPipe (<code>Spectral Count</code>)</td>
+</tr>
+<tr>
+<td><code>Spectral count Combined</code></td>
+<td>number</td>
+<td>MS/MS count for the row</td>
+<td>MaxQuant (<code>MS/MS count</code> / <code>MS/MS Count</code>)</td>
+</tr>
+<tr>
+<td><code>Filename</code></td>
+<td>text</td>
+<td>Raw file name</td>
+<td>Spectronaut (<code>R.FileName</code>)</td>
+</tr>
+<tr>
+<td><code>Charge</code></td>
+<td>number</td>
+<td>Precursor charge (required for <code>Ion ID</code>)</td>
+<td>MaxQuant, FragPipe, Spectronaut (<code>FG.Charge</code>)</td>
+</tr>
+<tr>
+<td><code>Compensation voltage</code></td>
+<td>number</td>
+<td>FAIMS compensation voltage (only when present)</td>
+<td>MaxQuant, FragPipe (<code>Compensation Voltage</code>), Spectronaut (<code>EG.CompensationVoltage</code>)</td>
+</tr>
+<tr>
+<td><code>Qvalue</code></td>
+<td>number</td>
+<td>Precursor q-value</td>
+<td>Spectronaut (<code>EG.Qvalue</code>)</td>
+</tr>
+<tr>
+<td><code>MS2 intensity</code></td>
+<td>number</td>
+<td>MS2 quantity</td>
+<td>Spectronaut (<code>FG.MS2Quantity</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>For <code>FragPipeReader.import_ion_evidence</code>, rows are always stacked in alphabetical order of the sample folder names.</p>
+<h2 id="psm-evidence-tables-long">PSM evidence tables (long)</h2>
+<p>Only <code>FragPipeReader.import_psm_evidence</code> imports PSM evidence tables.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Meaning</th>
+<th>Provided by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Sample</code></td>
+<td>text</td>
+<td>Sample folder name for the row</td>
+<td>FragPipe (subfolder name)</td>
+</tr>
+<tr>
+<td><code>Peptide sequence</code></td>
+<td>text</td>
+<td>Unmodified amino acid sequence</td>
+<td>FragPipe (<code>Peptide</code>)</td>
+</tr>
+<tr>
+<td><code>Modified sequence</code></td>
+<td>text</td>
+<td>Sequence with modifications in square brackets (built from <code>Assigned Modifications</code> when <code>rewrite_modifications=True</code>)</td>
+<td>FragPipe (<code>Modified Peptide</code>, <code>Assigned Modifications</code>)</td>
+</tr>
+<tr>
+<td><code>Modifications</code></td>
+<td>text</td>
+<td>Semicolon-separated <code>position:modification</code> entries</td>
+<td>FragPipe</td>
+</tr>
+<tr>
+<td><code>Modification localization string</code></td>
+<td>text</td>
+<td>Localization probabilities in <code>Mod@Site:Prob,...</code> format</td>
+<td>FragPipe</td>
+</tr>
+<tr>
+<td><code>Representative protein</code></td>
+<td>text</td>
+<td>Representative protein ID from <code>"Protein"</code></td>
+<td>FragPipe</td>
+</tr>
+<tr>
+<td><code>Protein reported by software</code></td>
+<td>text</td>
+<td>Protein ID from <code>"Protein"</code></td>
+<td>FragPipe</td>
+</tr>
+<tr>
+<td><code>Potential contaminant</code></td>
+<td>true/false</td>
+<td>Whether <code>"Protein"</code> contains the contaminant tag</td>
+<td>FragPipe</td>
+</tr>
+<tr>
+<td><code>Mapped proteins</code></td>
+<td>text</td>
+<td>Semicolon-separated list of mapped protein IDs, prepended with the representative protein</td>
+<td>FragPipe (<code>Mapped Proteins</code>)</td>
+</tr>
+<tr>
+<td><code>Probability</code></td>
+<td>number</td>
+<td>PeptideProphet probability</td>
+<td>FragPipe (<code>PeptideProphet Probability</code>)</td>
+</tr>
+<tr>
+<td><code>Missed cleavage</code></td>
+<td>number</td>
+<td>Number of missed cleavages</td>
+<td>FragPipe (<code>Number of Missed Cleavages</code>)</td>
+</tr>
+<tr>
+<td><code>Start position</code></td>
+<td>number</td>
+<td>Start position of the peptide in the protein</td>
+<td>FragPipe (<code>Protein Start</code>)</td>
+</tr>
+<tr>
+<td><code>End position</code></td>
+<td>number</td>
+<td>End position of the peptide in the protein</td>
+<td>FragPipe (<code>Protein End</code>)</td>
+</tr>
+<tr>
+<td><code>Compensation voltage</code></td>
+<td>number</td>
+<td>FAIMS compensation voltage</td>
+<td>FragPipe (<code>Compensation Voltage</code>)</td>
+</tr>
+<tr>
+<td><code>Protein entry name</code></td>
+<td>text</td>
+<td>Protein entry name</td>
+<td>FragPipe (<code>Entry Name</code>)</td>
+</tr>
+<tr>
+<td><code>Gene name</code></td>
+<td>text</td>
+<td>Gene name</td>
+<td>FragPipe (<code>Gene</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Rows are always stacked in alphabetical order of the sample folder names.</p>
+<h2 id="design-tables">Design tables</h2>
+<p><code>MaxQuantReader</code> has no <code>import_design</code> method; see <code>msreport.helper.guess_design</code> to derive a design table from sample column names.</p>
+<table>
+<thead>
+<tr>
+<th>Reader method</th>
+<th>Columns</th>
+<th>Column matching wide table sample names</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FragPipeReader.import_design()</code> (manifest mode, default)</td>
+<td><code>Sample</code>, <code>Experiment</code>, <code>Replicate</code>, <code>Rawfile</code> (all text)</td>
+<td><code>Sample</code></td>
+</tr>
+<tr>
+<td><code>FragPipeReader.import_design()</code> (<code>isobar=True</code>, experiment annotation)</td>
+<td><code>Sample</code>, <code>Experiment</code>, <code>Replicate</code> (text); <code>Channel</code>, <code>Plex</code> (text or number depending on the file)</td>
+<td><code>Sample</code></td>
+</tr>
+<tr>
+<td><code>SpectronautReader.import_design()</code> (ConditionSetup file)</td>
+<td><code>Sample</code>, <code>Replicate</code>, <code>Experiment</code>, <code>Filename</code>, <code>Run label</code> (all text)</td>
+<td><code>Run label</code> (not <code>Sample</code>; see Known inconsistencies)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="contaminants">Contaminants</h2>
+<p>Each reader checks whether a protein entry contains its contaminant tag (<code>"CON__"</code> for <code>MaxQuantReader</code>, <code>"contam_"</code> for <code>FragPipeReader</code> and <code>SpectronautReader</code>).</p>
+<ul>
+<li>In protein tables (all readers) and Spectronaut peptide and ion evidence tables, <code>"Potential contaminant"</code> is a boolean column derived from the representative protein entry. <code>"Leading potential contaminants"</code> holds the corresponding semicolon-separated flags for <code>"Leading proteins"</code>.</li>
+<li>In FragPipe peptide, ion, and evidence tables, <code>"Potential contaminant"</code> is a boolean column derived only from the representative <code>"Protein"</code> entry, not from <code>"Mapped Proteins"</code>.</li>
+<li>In MaxQuant peptide and evidence tables, <code>"Potential contaminant"</code> is MaxQuant's own text column containing <code>"+"</code> or <code>""</code>.</li>
+<li>Protein ID extraction only strips what the FASTA header format implies: if an entry contains two or more <code>|</code> characters, the substring between the first two <code>|</code> is kept. For example, <code>contam_sp|P00761|TRYP_PIG</code> becomes <code>P00761</code> (so the prefix is no longer in the ID and only <code>"Potential contaminant"</code> marks it), whereas <code>sp|contam_P00761|TRYP_PIG</code> becomes <code>contam_P00761</code> and MaxQuant's <code>CON__Q3MHN5</code> stays <code>CON__Q3MHN5</code>.</li>
+</ul>
+<h2 id="known-inconsistencies">Known inconsistencies</h2>
+<ul>
+<li><strong>Contaminant and leading-protein columns differ across table types.</strong> <code>"Potential contaminant"</code> is boolean in protein tables, FragPipe peptide/ion/evidence tables, and Spectronaut peptide/ion evidence tables, but text (<code>"+"</code> / <code>""</code>) in MaxQuant peptide and evidence tables. FragPipe peptide, ion, and evidence tables (and MaxQuant peptide tables) have no <code>"Leading proteins"</code> or <code>"Leading potential contaminants"</code> columns.</li>
+<li><strong>Gene and protein name columns are renamed only for FragPipe.</strong> FragPipe's <code>Gene</code> and <code>Description</code> become <code>"Gene name"</code> and <code>"Protein name"</code>, while MaxQuant's <code>Gene names</code> and <code>Protein names</code> keep their original names.</li>
+<li><strong><code>"Ion ID"</code> differs between FragPipe wide and long ion tables.</strong> <code>FragPipeReader.import_ions</code> builds <code>"Ion ID"</code> from the standardized <code>"Modified sequence"</code>, whereas <code>FragPipeReader.import_ion_evidence</code> builds it from FragPipe's raw <code>"Modified Sequence"</code>. For an N-terminally modified peptide the two differ (e.g. <code>[42.0106]PEPTIDE_c2</code> vs. <code>n[42.0106]PEPTIDE_c2</code>).</li>
+<li><strong>Evidence spectral count column name differs.</strong> <code>MaxQuantReader.import_ion_evidence</code> names the column <code>"Spectral count Combined"</code>, whereas <code>FragPipeReader.import_ion_evidence</code> names it <code>"Spectral count"</code>.</li>
+<li><strong><code>drop_protein_info</code> has different defaults.</strong> It defaults to <code>True</code> for <code>SpectronautReader.import_proteins</code> and <code>False</code> for <code>MaxQuantReader.import_proteins</code> and <code>FragPipeReader.import_proteins</code>.</li>
+<li><strong>Spectronaut design <code>Sample</code> can differ from column names.</strong> <code>SpectronautReader.import_design</code> builds <code>"Sample"</code> as <code>Condition_Replicate</code>, whereas the wide table columns and <code>import_ion_evidence</code> carry the run label (<code>"Run label"</code> in the design table). If run labels differ from <code>Condition_Replicate</code>, the design's <code>"Sample"</code> values will not match the column names.</li>
+<li><strong>FragPipe manifest design repeats fractionated samples.</strong> <code>FragPipeReader.import_design</code> (manifest mode) returns one row per raw file, so a fractionated sample appears once per fraction with the same <code>"Sample"</code>.</li>
+<li><strong>Contaminant prefixes are not stripped uniformly.</strong> See <a href="#contaminants">Contaminants</a> above for examples.</li>
+<li><strong>Annotation functions have mixed return values.</strong> All <code>add_*</code> functions modify the table in place; <code>add_protein_annotation</code>, <code>add_leading_proteins_annotation</code>, and <code>add_protein_site_annotation</code> also return the table, while the others return <code>None</code>. <code>sort_leading_proteins</code> returns a copy.</li>
+<li><strong>Reserved, tag-containing, and (for FragPipe) colliding-suffix sample names corrupt column names.</strong> Sample names such as <code>Total</code> or <code>Combined</code>, names containing a column tag (e.g. <code>Intensity</code>), or for FragPipe names ending with <code>Total</code>, <code>Unique</code>, or <code>MaxLFQ</code> (e.g. <code>HeLa_Total</code> before <code>Spectral Count</code>) produce wrong column names when wide tables are imported. <code>import_design</code> of <code>FragPipeReader</code> and <code>SpectronautReader</code> warns about such names (the colliding-ending case applies only to FragPipe); the table imports and <code>MaxQuantReader</code> do not.</li>
+<li><strong>MaxQuant per-sample sequence coverage keeps <code>[%]</code>.</strong> <code>MaxQuantReader.import_proteins</code> produces columns like <code>"Sequence coverage SampleA_1 [%]"</code>, which do not follow the <code>"&lt;Tag&gt; &lt;sample&gt;"</code> rule.</li>
+<li><strong>Spectronaut <code>"Mapped proteins"</code> is not prepended with the representative protein.</strong> Unlike FragPipe, <code>SpectronautReader</code> only renames <code>PEP.AllOccurringProteinAccessions</code> without adding <code>"Representative protein"</code>.</li>
+<li><strong>Per-sample FragPipe <code>protein.tsv</code> creates sample-like columns.</strong> Calling <code>FragPipeReader.import_proteins(filename="SampleA_1/protein.tsv")</code> produces <code>"Intensity Total"</code>, <code>"Intensity Unique"</code>, <code>"Intensity Razor"</code>, and <code>"Spectral count Razor"</code>, plus <code>"Total spectral count"</code> and <code>"Unique spectral count"</code> without a sample, so <code>Total</code>, <code>Unique</code>, and <code>Razor</code> look like sample names.</li>
+<li><strong>Protein-specific columns become outdated when the representative protein changes.</strong> After <code>propagate_representative_protein</code> or <code>sort_leading_proteins</code> changes <code>"Representative protein"</code>, other protein-specific columns (such as gene name, protein length, or start/end position) are not updated and still describe the previous protein. <code>"Potential contaminant"</code> becomes outdated only after <code>propagate_representative_protein</code>; <code>sort_leading_proteins</code> updates it whenever <code>"Leading potential contaminants"</code> is present.</li>
+<li><strong>All-empty text columns are read as numbers.</strong> A text column that is empty in every row is inferred by pandas as a float column filled with missing values (for example, <code>Mapped Genes</code> in the FragPipe ion table snapshot is <code>float64</code>, while it is <code>object</code> in <code>fragpipe_ion_evidence</code>).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../importing-results/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Importing results">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Importing results
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../api/" class="md-footer__link md-footer__link--next" aria-label="Next: API Overview">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                API Overview
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.top", "navigation.footer", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1373 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../standardized-tables/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Importing results - MsReport documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300i,400,400i,700,700i%7CSource+Code+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans Pro";--md-code-font:"Source Code Pro"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#importing-results" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MsReport documentation" class="md-header__button md-logo" aria-label="MsReport documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MsReport documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Importing results
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/hollenstein/msreport" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hollenstein/msreport
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MsReport documentation" class="md-nav__button md-logo" aria-label="MsReport documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MsReport documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hollenstein/msreport" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hollenstein/msreport
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MsReport documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing results
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#maxquant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MaxQuant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fragpipe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FragPipe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spectronaut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spectronaut
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-files-are-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which files are read
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-spectronaut-reader-expects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the Spectronaut reader expects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-from-a-zip-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading from a zip file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errors-and-warnings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errors and warnings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annotating-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annotating tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sample-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample names
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#supported-software-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported software versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../standardized-tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standardized tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Api
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Api
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/aggregate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggregate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/analyze/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyze
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/fasta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fasta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/helper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/impute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Impute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/isobar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isobar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/normalize/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Normalize
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/peptidoform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peptidoform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/qtable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qtable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/reader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#maxquant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MaxQuant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fragpipe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FragPipe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spectronaut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spectronaut
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-files-are-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which files are read
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-spectronaut-reader-expects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the Spectronaut reader expects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-from-a-zip-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading from a zip file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errors-and-warnings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errors and warnings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annotating-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annotating tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sample-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample names
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#supported-software-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported software versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="importing-results">Importing results</h1>
+<p>The <code>msreport.reader</code> package provides three reader classes—<code>MaxQuantReader</code>, <code>FragPipeReader</code>, and <code>SpectronautReader</code>—that import quantitative proteomics result tables from a result folder (or a zip file) and return pandas DataFrames with standardized column names. See <a href="../standardized-tables/">Standardized tables</a> for the column definitions and known inconsistencies.</p>
+<h2 id="overview">Overview</h2>
+<p>Each reader class is initialized with the path to a result folder (or zip file). Its <code>import_*</code> methods return standardized pandas DataFrames:</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th><code>MaxQuantReader</code></th>
+<th><code>FragPipeReader</code></th>
+<th><code>SpectronautReader</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>design</td>
+<td>none (see <code>msreport.helper.guess_design</code>)</td>
+<td><code>import_design</code> (manifest, or experiment annotation with <code>isobar=True</code>)</td>
+<td><code>import_design</code> (ConditionSetup file)</td>
+</tr>
+<tr>
+<td>proteins</td>
+<td><code>import_proteins</code></td>
+<td><code>import_proteins</code></td>
+<td><code>import_proteins</code></td>
+</tr>
+<tr>
+<td>peptides</td>
+<td><code>import_peptides</code></td>
+<td><code>import_peptides</code></td>
+<td><code>import_peptides</code> (needs <code>filename</code> or <code>filetag</code>)</td>
+</tr>
+<tr>
+<td>ions (wide)</td>
+<td>none</td>
+<td><code>import_ions</code></td>
+<td>not implemented</td>
+</tr>
+<tr>
+<td>ion evidence (long)</td>
+<td><code>import_ion_evidence</code></td>
+<td><code>import_ion_evidence</code></td>
+<td><code>import_ion_evidence</code> (needs <code>filename</code> or <code>filetag</code>)</td>
+</tr>
+<tr>
+<td>PSM evidence (long)</td>
+<td>none</td>
+<td><code>import_psm_evidence</code></td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quick-examples">Quick examples</h2>
+<p>Each example below uses neutral paths in the code; the shown output comes from running the exact calls against the repository's test data (<code>tests/testdata/maxquant</code>, <code>tests/testdata/fragpipe</code>, and <code>tests/testdata/spectronaut_synthetic</code>).</p>
+<h3 id="maxquant">MaxQuant</h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">msreport.reader</span><span class="w"> </span><span class="kn">import</span> <span class="n">MaxQuantReader</span>
+
+<span class="n">reader</span> <span class="o">=</span> <span class="n">MaxQuantReader</span><span class="p">(</span><span class="s2">"data/maxquant_results"</span><span class="p">)</span>
+<span class="n">proteins</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">import_proteins</span><span class="p">()</span>
+<span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Representative protein"</span><span class="p">,</span> <span class="s2">"Total peptides"</span><span class="p">,</span> <span class="s2">"LFQ intensity SampleA_1"</span><span class="p">,</span> <span class="s2">"Potential contaminant"</span><span class="p">]</span>
+<span class="n">proteins</span><span class="p">[</span><span class="n">columns</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>  Representative protein  Total peptides  LFQ intensity SampleA_1  Potential contaminant
+0            CON__Q3MHN5               1                        0                   True
+1            CON__P05784               2                        0                   True
+2            CON__Q2UVX4               1                        0                   True
+</code></pre></div>
+<h3 id="fragpipe">FragPipe</h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">msreport.reader</span><span class="w"> </span><span class="kn">import</span> <span class="n">FragPipeReader</span>
+
+<span class="n">reader</span> <span class="o">=</span> <span class="n">FragPipeReader</span><span class="p">(</span><span class="s2">"data/fragpipe_results"</span><span class="p">)</span>
+<span class="n">design</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">import_design</span><span class="p">()</span>
+<span class="n">proteins</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">import_proteins</span><span class="p">()</span>
+</code></pre></div>
+<p><code>design</code>:</p>
+<div class="highlight"><pre><span></span><code>      Sample Experiment Replicate                                                         Rawfile
+0  SampleA_1    SampleA         1  20220926_E2_RSLC2_FAIMS_PepSep_Q4L_iso_0c4_cgf_4c4_01_CV70.raw
+1  SampleB_1    SampleB         1  20220928_E2_RSLC2_FAIMS_PepSep_Q4L_iso_0c4_cgf_4c4_01_CV70.raw
+</code></pre></div>
+<p>First three rows of selected columns from <code>proteins</code>:</p>
+<div class="highlight"><pre><span></span><code>  Representative protein Gene name  Total peptides  Intensity SampleA_1  Potential contaminant
+0                 O00231    PSMD11               1           11751264.0                  False
+1                 O43615    TIMM44               3           10058111.0                  False
+2                 P00558      PGK1               1           36015552.0                  False
+</code></pre></div>
+<h3 id="spectronaut">Spectronaut</h3>
+<p>The repository's Spectronaut test files (<code>tests/testdata/spectronaut_synthetic</code>) are synthetic files written from the column names expected by the reader code.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">msreport.reader</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpectronautReader</span>
+
+<span class="n">reader</span> <span class="o">=</span> <span class="n">SpectronautReader</span><span class="p">(</span><span class="s2">"data/spectronaut_results"</span><span class="p">)</span>
+<span class="n">design</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">import_design</span><span class="p">()</span>
+<span class="n">proteins</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">import_proteins</span><span class="p">()</span>
+</code></pre></div>
+<p><code>design</code>:</p>
+<div class="highlight"><pre><span></span><code>   Sample Replicate Experiment   Filename Run label
+0  SynA_1         1       SynA  syn_run01    SynA_1
+1  SynA_2         2       SynA  syn_run02    SynA_2
+2  SynB_1         1       SynB  syn_run03    SynB_1
+3  SynB_2         2       SynB  syn_run04    SynB_2
+</code></pre></div>
+<p>First three rows of selected columns from <code>proteins</code>:</p>
+<div class="highlight"><pre><span></span><code>  Representative protein  Total peptides  Intensity SynA_1  Potential contaminant
+0                 SYN001               3            1001.5                  False
+1                 SYN002               2            2001.5                  False
+2                 SYN003               4            3001.5                  False
+</code></pre></div>
+<h2 id="which-files-are-read">Which files are read</h2>
+<p>Every <code>import_*</code> method except <code>FragPipeReader.import_design()</code> accepts a <code>filename</code> argument to override the default file name. For FragPipe design files, use <code>import_manifest(filename=...)</code> or <code>import_experiment_annotation(filename=...)</code>.</p>
+<ul>
+<li><strong><code>MaxQuantReader</code></strong>: <code>default_filenames</code> are <code>proteinGroups.txt</code> (<code>proteins</code>), <code>peptides.txt</code> (<code>peptides</code>), and <code>evidence.txt</code> (<code>ion_evidence</code>). Passing <code>isobar=True</code> has no effect and emits a <code>UserWarning</code>.</li>
+<li><strong><code>FragPipeReader</code></strong>: <code>default_filenames</code> are <code>combined_protein.tsv</code> (<code>proteins</code>), <code>combined_peptide.tsv</code> (<code>peptides</code>), <code>combined_ion.tsv</code> (<code>ions</code>), <code>ion.tsv</code> (<code>ion_evidence</code>), <code>psm.tsv</code> (<code>psm_evidence</code>), <code>fragpipe-files.fp-manifest</code> (<code>manifest</code>), and <code>experiment_annotation.tsv</code> (<code>experiment_annotation</code>).<ul>
+<li>With <code>sil=True</code>, <code>sil_filenames</code> are used instead for wide tables: <code>combined_protein_label_quant.tsv</code>, <code>combined_modified_peptide_label_quant.tsv</code>, and <code>combined_ion_label_quant.tsv</code>.</li>
+<li>With <code>isobar=True</code>, <code>import_design()</code> reads <code>experiment_annotation.tsv</code> instead of <code>fragpipe-files.fp-manifest</code>.</li>
+<li><code>import_ion_evidence()</code> and <code>import_psm_evidence()</code> look for <code>ion.tsv</code> or <code>psm.tsv</code> inside each sample subfolder and stack them in alphabetical order of the folder names.</li>
+</ul>
+</li>
+<li><strong><code>SpectronautReader</code></strong>: files are selected by substring match (<code>filetag</code>, not case sensitive) among files ending in <code>.xls</code>, <code>.tsv</code>, or <code>.csv</code>. <code>default_filetags</code> are <code>"report"</code> (<code>proteins</code>) and <code>"conditionsetup"</code> (<code>design</code>). For <code>import_peptides()</code> and <code>import_ion_evidence()</code>, there is no default file tag, so you must pass <code>filename</code> or <code>filetag</code>.</li>
+</ul>
+<h2 id="what-the-spectronaut-reader-expects">What the Spectronaut reader expects</h2>
+<ul>
+<li><strong>Report types</strong>: protein pivot report (<code>import_proteins</code>), peptide pivot report (<code>import_peptides</code>), long precursor report (<code>import_ion_evidence</code>), and ConditionSetup table (<code>import_design</code>).</li>
+<li><strong>Columns used</strong>:<ul>
+<li>Protein and peptide tables require <code>PG.ProteinAccessions</code> and detect sample columns from the tags listed in <a href="../standardized-tables/#naming-rules">Standardized tables</a>.</li>
+<li>Precursor (long ion evidence) reports require <code>PG.ProteinAccessions</code> and, when <code>rewrite_modifications=True</code> and <code>rename_columns=True</code>, <code>PEP.StrippedSequence</code>, <code>EG.ModifiedSequence</code>, and <code>FG.Charge</code> (or their renamed equivalents). Other columns mapped by the reader include <code>R.Label</code>, <code>R.FileName</code>, <code>EG.PTMLocalizationProbabilities</code>, <code>EG.Qvalue</code>, <code>FG.MS2Quantity</code>, and <code>EG.CompensationVoltage</code>.</li>
+<li>ConditionSetup requires <code>Condition</code>, <code>Replicate</code>, <code>File Name</code>, and <code>Run Label</code>.</li>
+</ul>
+</li>
+<li><strong>File format and delimiter limit</strong>: tab-separated text files (<code>.tsv</code>, <code>.xls</code>, and <code>.txt</code> when passed via <code>filename</code>; <code>filetag</code> only matches <code>.xls</code>, <code>.tsv</code>, and <code>.csv</code>) are supported. For <code>.csv</code> files, the reader checks the first line: if it is empty or contains a tab it reads tabs, otherwise it reads commas. <strong>Semicolon-separated <code>.csv</code> files and decimal-comma number formats are not supported.</strong></li>
+</ul>
+<h2 id="reading-from-a-zip-file">Reading from a zip file</h2>
+<p>All three readers can read results directly from a zip archive without extracting it. You can pass the archive path itself (<code>"results.zip"</code>) or a folder path inside the archive at any depth (<code>"results.zip/project/fragpipe"</code>). Archives are opened and closed on every call, so the file is not locked between calls.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">msreport.reader</span><span class="w"> </span><span class="kn">import</span> <span class="n">FragPipeReader</span>
+
+<span class="n">reader</span> <span class="o">=</span> <span class="n">FragPipeReader</span><span class="p">(</span><span class="s2">"data/results.zip/project/fragpipe"</span><span class="p">)</span>
+<span class="n">proteins</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">import_proteins</span><span class="p">()</span>
+</code></pre></div>
+<p>Output against a zip created from <code>tests/testdata/fragpipe</code>:</p>
+<div class="highlight"><pre><span></span><code>  Representative protein Gene name  Intensity SampleA_1
+0                 O00231    PSMD11           11751264.0
+1                 O43615    TIMM44           10058111.0
+2                 P00558      PGK1           36015552.0
+</code></pre></div>
+<p>Limitations:</p>
+<ul>
+<li>With a zip location, file names are always relative to that location; <strong>absolute paths and <code>..</code> are not supported inside a zip</strong>.</li>
+<li>Nested zip files, password-protected archives, unsupported compression methods (such as Deflate64), and other archive formats are not supported.</li>
+</ul>
+<h2 id="errors-and-warnings">Errors and warnings</h2>
+<ul>
+<li><strong>Result path checked at creation</strong>: all readers check the path when the reader object is created. A missing folder or missing folder inside a zip raises <code>FileNotFoundError</code>, a path to a regular file raises <code>NotADirectoryError</code>, and an invalid zip raises <code>msreport.errors.ReaderInputError</code>. Passing <code>""</code> stays valid and refers to the current working directory. If you pass absolute file paths to an <code>import_*</code> method, the reader's folder must still exist.</li>
+<li><strong><code>ReaderInputError</code></strong>: a <code>ValueError</code> subclass raised when input does not match what the reader expects—for example, several files match a Spectronaut <code>filetag</code>, neither <code>filename</code> nor <code>filetag</code> is given for <code>import_peptides</code> / <code>import_ion_evidence</code>, a FragPipe manifest does not have 4 columns, or no sample subfolder contains <code>ion.tsv</code> / <code>psm.tsv</code>.</li>
+<li><strong><code>MissingColumnsError</code></strong>: a subclass of both <code>ReaderInputError</code> and <code>KeyError</code> raised when a table lacks columns required for the import (for example, a table from the wrong software or report type). Its message names the file, the missing columns, and the first columns found.</li>
+<li><strong>Warnings</strong>: readers emit a <code>UserWarning</code> if no column name contains a recognized quantity tag (note that total columns count too, so a table that lost its per-sample columns but still has total columns with a tag gets no warning), or if <code>EG.PTMLocalizationProbabilities</code> is missing from a Spectronaut precursor report. <code>import_design</code> of <code>FragPipeReader</code> and <code>SpectronautReader</code> warns about problematic sample names or run labels (see below); table imports and <code>MaxQuantReader</code> do not. Annotation functions emit <code>ProteinsNotInFastaWarning</code> when queried proteins are absent from the FASTA database.</li>
+</ul>
+<h2 id="annotating-tables">Annotating tables</h2>
+<p><code>msreport.reader</code> provides functions that annotate imported tables using a <code>ProteinDatabase</code> loaded with <code>msreport.fasta.import_protein_database</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">msreport.fasta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">msreport.reader</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_protein_annotation</span>
+
+<span class="n">protein_db</span> <span class="o">=</span> <span class="n">msreport</span><span class="o">.</span><span class="n">fasta</span><span class="o">.</span><span class="n">import_protein_database</span><span class="p">(</span><span class="s2">"data/example.fasta"</span><span class="p">)</span>
+<span class="n">add_protein_annotation</span><span class="p">(</span><span class="n">proteins</span><span class="p">,</span> <span class="n">protein_db</span><span class="p">,</span> <span class="n">molecular_weight</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">database_origin</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<p>Example output using the first two rows of the FragPipe protein table above (showing selected columns) and a minimal illustrative FASTA (4- and 5-residue sequences with <code>sp|</code> headers):</p>
+<div class="highlight"><pre><span></span><code>  Representative protein  Intensity SampleA_1  Molecular weight [kDa] Database origin
+0                 O00231           11751264.0                    0.39              sp
+1                 O43615           10058111.0                    0.55              sp
+</code></pre></div>
+<p><code>add_protein_annotation</code> replaces existing columns of the same name (for example, passing <code>gene_name=True</code> or <code>protein_length=True</code> overwrites FragPipe's <code>"Gene name"</code> or <code>"Protein length"</code> column).</p>
+<p>Summary of annotation and post-import helpers:</p>
+<ul>
+<li><code>add_protein_annotation</code>: adds FASTA annotations for <code>"Representative protein"</code> (modifies in place and returns the table).</li>
+<li><code>add_leading_proteins_annotation</code>: adds semicolon-separated FASTA annotations for <code>"Leading proteins"</code> (modifies in place and returns the table).</li>
+<li><code>add_protein_site_annotation</code>: adds protein site sequence windows and residue information from a FASTA database (modifies in place and returns the table).</li>
+<li><code>add_protein_site_identifiers</code>: adds a <code>"Protein site identifier"</code> column from a FASTA database (modifies in place, returns <code>None</code>).</li>
+<li><code>add_peptide_positions</code>: adds peptide <code>"Start position"</code> and <code>"End position"</code> from a FASTA database (modifies in place, returns <code>None</code>).</li>
+<li><code>add_protein_modifications</code>: adds a <code>"Protein modifications"</code> column combining peptide positions and modifications (modifies in place, returns <code>None</code>).</li>
+<li><code>add_sequence_coverage</code>: calculates and adds <code>"Sequence coverage"</code> to a protein table from a peptide table (modifies in place, returns <code>None</code>).</li>
+<li><code>add_ibaq_intensities</code>: calculates and adds iBAQ intensity columns from intensity and iBAQ peptide count columns (modifies in place, returns <code>None</code>).</li>
+<li><code>sort_leading_proteins</code>: reorders leading proteins (e.g. penalizing contaminants or prioritizing a database order) and updates <code>"Representative protein"</code> (returns a copy).</li>
+<li><code>propagate_representative_protein</code>: copies <code>"Representative protein"</code> from a source table (e.g. proteins) to a target table (e.g. peptides or ions) (modifies in place, returns <code>None</code>). It does <strong>not</strong> update other protein-specific columns such as gene name, protein length, start/end position, or <code>"Potential contaminant"</code>.</li>
+</ul>
+<h2 id="sample-names">Sample names</h2>
+<p>Use the convention <code>Experiment_Replicate</code> (for example <code>SampleA_1</code>, <code>SampleA_2</code>). Avoid the reserved names <code>Total</code> and <code>Combined</code>, and avoid sample names or Spectronaut run labels that contain a quantity tag such as <code>Intensity</code> or <code>MaxLFQ</code>. For FragPipe, also avoid names that end with <code>Total</code>, <code>Unique</code>, or <code>MaxLFQ</code> (such as <code>HeLa_Total</code>), because they collide with multi-word column tags during renaming. These names interfere with column renaming and sample-column detection. <code>import_design</code> of <code>FragPipeReader</code> and <code>SpectronautReader</code> warns about such names (the colliding-ending case applies only to FragPipe); the table imports and <code>MaxQuantReader</code> do not.</p>
+<h2 id="supported-software-versions">Supported software versions</h2>
+<p>The software versions of the test files are not recorded. The readers are used at the facility with current FragPipe and Spectronaut versions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href=".." class="md-footer__link md-footer__link--prev" aria-label="Previous: MsReport documentation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                MsReport documentation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../standardized-tables/" class="md-footer__link md-footer__link--next" aria-label="Next: Standardized tables">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Standardized tables
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.top", "navigation.footer", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
