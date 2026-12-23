@@ -805,7 +805,7 @@ class FragPipeReader(ResultReader):
             {
                 "Sample": "",
                 "Experiment": fp_manifest["Experiment"],
-                "Replicate": fp_manifest["Bioreplicate"],
+                "Replicate": fp_manifest["Bioreplicate"].map(_normalize_bioreplicate),
                 "Rawfile": fp_manifest["Path"].apply(
                     # Required to handle Windows and Unix style paths on either system
                     lambda x: x.replace("\\", "/").split("/")[-1]
@@ -895,8 +895,10 @@ class FragPipeReader(ResultReader):
             return
         names = ", ".join(repr(name) for name in problematic_names)
         warnings.warn(
-            f"The sample names {names} are reserved words or contain a column tag "
-            "of the FragPipe tables (for example 'Intensity' or 'Spectral Count'). "
+            f"The sample names {names} are reserved words, contain a column tag "
+            "of the FragPipe tables (for example 'Intensity' or 'Spectral Count'), "
+            "or end with a prefix that collides with a multi-word column tag "
+            "(for example 'Total' before 'Spectral Count'). "
             "The columns of these samples get wrong names when a protein, peptide "
             "or ion table is imported, or are not found by functions that select "
             "sample columns by tag. Rename the samples in FragPipe (experiment and "
@@ -2412,3 +2414,9 @@ def _find_problematic_sample_names(
             problematic.append(name)
             seen.add(name)
     return problematic
+
+
+def _normalize_bioreplicate(value: str) -> str:
+    if value.isascii() and value.isdigit():
+        return str(int(value))
+    return value

@@ -145,16 +145,17 @@ class TestImportManifest:
     def test_import_manifest_with_mixed_filled_and_empty_replicates(self, tmp_path):
         manifest_content = "\n".join(
             [
-                "\t".join(["C:\\rawfile1.raw", "001", "1", "DDA"]),
+                "\t".join(["C:\\rawfile1.raw", "001", "01", "DDA"]),
                 "\t".join(["C:\\rawfile2.raw", "SampleB", "", "DDA"]),
+                "\t".join(["C:\\rawfile3.raw", "SampleC", "rep01", "DDA"]),
             ]
         )
         expected_manifest_table = pd.DataFrame(
             {
-                "Sample": ["001_1", "SampleB"],
-                "Experiment": ["001", "SampleB"],
-                "Replicate": ["1", ""],
-                "Rawfile": ["rawfile1.raw", "rawfile2.raw"],
+                "Sample": ["001_1", "SampleB", "SampleC_rep01"],
+                "Experiment": ["001", "SampleB", "SampleC"],
+                "Replicate": ["1", "", "rep01"],
+                "Rawfile": ["rawfile1.raw", "rawfile2.raw", "rawfile3.raw"],
             }
         )
         manifest = self._write_temp_manifest_and_import_with_fragpipereader(tmp_path, manifest_content)
@@ -489,7 +490,7 @@ class TestImportExperimentAnnotation:
         annotation_path = tmp_path / "experiment_annotation.tsv"
         annotation_path.write_text("channel\tsample\tplex\n126\tHeLa_Total\t1\n")
         reader = msreport.reader.FragPipeReader(str(tmp_path))
-        with pytest.warns(UserWarning, match=r"The sample names 'HeLa_Total'"):
+        with pytest.warns(UserWarning, match=r"The sample names 'HeLa_Total'.*end with a prefix that collides"):
             design = reader.import_experiment_annotation(filename=annotation_path.name)
         assert design["Sample"].tolist() == ["HeLa_Total"]
 
